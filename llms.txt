@@ -34,7 +34,7 @@ Source code: https://github.com/lijiannan1241/AudioForge
 - Reports: CSV, JSON, HTML, with waveform, STFT spectrum and six-band energy
 - Local-first: yes, except speech synthesis
 - Privacy: no account, no telemetry, no crash reporting
-- Pricing: one-time purchase, US$16.99 (CN ¥119), 14-day trial; trial limits each batch to 20 files; no credit card, no account
+- Pricing: one-time purchase, US$16.99 (regional Store pricing; prices may change) (CN ¥119), 14-day trial; trial limits each batch to 20 files; no credit card, no account
 - Requirements: Windows 10 version 19041+ (x64); ffmpeg bundled, no separate install
 - Automation: JSON presets, CLI, failure isolation and resume; usable in CI and Wwise / FMOD pipelines
 
