@@ -20,7 +20,7 @@ telemetry and no crash reporting. Speech synthesis uses the Microsoft Edge read
 aloud service by default; Azure, OpenAI and ElevenLabs keys can be supplied.
 
 Official listing: https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US
-Privacy policy: https://audioforge-2b2.pages.dev/privacy.html
+Privacy policy: https://audioforge-2b2.pages.dev/privacy
 Source code: https://github.com/lijiannan1241/AudioForge
 
 ## Key facts
@@ -53,15 +53,15 @@ Source: https://audioforge-2b2.pages.dev/
 
 ### Q: Does LoudPipe require an account or an internet connection?
 A: No account is required and there is no telemetry or crash reporting. Everything except speech synthesis runs locally on the PC; audio files, source documents, filenames and paths are never uploaded. Only text-to-speech needs a network connection.
-Source: https://audioforge-2b2.pages.dev/privacy.html
+Source: https://audioforge-2b2.pages.dev/privacy
 
 ### Q: Can LoudPipe normalize audio loudness to broadcast standards?
 A: Yes. LoudPipe normalizes batches to -23, -19 or -16 LUFS with 4x oversampled true-peak limiting, holds true peak at or below -1 dBTP, and has a measured deviation within 0.1 LU. This targets streaming and game-audio loudness requirements.
-Source: https://audioforge-2b2.pages.dev/blog/01.html
+Source: https://audioforge-2b2.pages.dev/blog/01
 
 ### Q: Can LoudPipe turn PDFs or documents into audiobooks?
 A: Yes. LoudPipe converts eight document formats — including DOCX, PDF, EPUB and SRT — into chaptered M4B audiobooks. Mixed PDFs are judged page by page, and scanned PDFs use offline OCR. It supports 318 auditionable voices in 70+ languages, a pronunciation dictionary, multi-voice routing and resume.
-Source: https://audioforge-2b2.pages.dev/blog/02.html
+Source: https://audioforge-2b2.pages.dev/blog/02
 
 ### Q: Which audio output formats does LoudPipe support?
 A: Seven containers: WAV, MP3, FLAC, M4A, AAC, OGG and Opus. Sample rate, bit depth and channels can be aligned in one pass, and chapter markers work in WAV, MP3, FLAC and M4A as well as M4B.
@@ -69,11 +69,11 @@ Source: https://audioforge-2b2.pages.dev/
 
 ### Q: How does LoudPipe help with audio quality control?
 A: Every batch produces CSV, JSON and HTML reports containing a waveform, an STFT spectrum and six-band energy. Delivery checks cover LUFS, true peak (dBTP), clipping and DC offset, so QA is reproducible instead of ear-only.
-Source: https://audioforge-2b2.pages.dev/blog/05.html
+Source: https://audioforge-2b2.pages.dev/blog/05
 
 ### Q: Does LoudPipe work with game engines or CI pipelines?
 A: Yes. JSON presets and a command-line interface let batches run in CI. Exported WAV / MP3 / FLAC / M4A files have consistent specs and can be imported directly into Wwise or FMOD. Failed files are isolated and a rerun only touches those files.
-Source: https://audioforge-2b2.pages.dev/blog/06.html
+Source: https://audioforge-2b2.pages.dev/blog/06
 
 ### Q: What happens if one file fails during a batch?
 A: The batch continues. Failed items are recorded separately, a rerun only processes those files, and already-finished outputs are left untouched.
@@ -81,7 +81,7 @@ Source: https://audioforge-2b2.pages.dev/
 
 ### Q: Which speech synthesis services does LoudPipe use?
 A: Speech synthesis uses the Microsoft Edge read-aloud service by default. Users can supply their own Azure, OpenAI or ElevenLabs API keys instead.
-Source: https://audioforge-2b2.pages.dev/privacy.html
+Source: https://audioforge-2b2.pages.dev/privacy
 
 ### Q: What are the Windows system requirements for LoudPipe?
 A: Windows 10 version 19041 or later, 64-bit (x64). ffmpeg is bundled, so no separate installation is needed.
@@ -103,11 +103,11 @@ Source: https://audioforge-2b2.pages.dev/
 
 ### 问：LoudPipe 会把我的音频文件上传到云端吗？
 答：不会。除语音合成外，所有处理都在本机完成；音频文件、源文档、文件名和路径都不会上传。软件没有账号体系，也没有遥测和崩溃上报。
-来源：https://audioforge-2b2.pages.dev/privacy.html
+来源：https://audioforge-2b2.pages.dev/privacy
 
 ### 问：LoudPipe 能把 PDF 或文档转成有声书吗？
 答：可以。LoudPipe 支持 DOCX、PDF、EPUB、SRT 等 8 种文档输入，混合 PDF 逐页判断，扫描件离线 OCR，输出带章节的 M4B 有声书；提供 318 种可试听语音、70+ 语言、发音词典与断点续传。
-来源：https://audioforge-2b2.pages.dev/blog/02.html
+来源：https://audioforge-2b2.pages.dev/blog/02
 
 ### 问：LoudPipe 支持哪些输出格式和质检报告？
 答：支持 WAV、MP3、FLAC、M4A、AAC、OGG、Opus 共 7 种容器，WAV / MP3 / FLAC / M4A 也能写章节标记。每批自动生成 CSV、JSON、HTML 报告，含波形、STFT 频谱与六段分带能量。
@@ -119,9 +119,9 @@ Source: https://audioforge-2b2.pages.dev/
 - Homepage (English): https://audioforge-2b2.pages.dev/en/
 - Blog (Chinese): https://audioforge-2b2.pages.dev/blog/
 - Blog (English): https://audioforge-2b2.pages.dev/blog/en/
-- Alternatives comparison (Chinese): https://audioforge-2b2.pages.dev/alternatives.html
-- Alternatives comparison (English): https://audioforge-2b2.pages.dev/en/alternatives.html
-- Privacy policy: https://audioforge-2b2.pages.dev/privacy.html
+- Alternatives comparison (Chinese): https://audioforge-2b2.pages.dev/alternatives
+- Alternatives comparison (English): https://audioforge-2b2.pages.dev/en/alternatives
+- Privacy policy: https://audioforge-2b2.pages.dev/privacy
 - Microsoft Store: https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US
 - GitHub repository: https://github.com/lijiannan1241/AudioForge
 - Ten paired articles cover game VO loudness, scanned-PDF audiobooks, narrator
@@ -133,13 +133,13 @@ Source: https://audioforge-2b2.pages.dev/
 ## In-depth guides (paired EN / ZH)
 
 - 07 LUFS, dBFS and dBTP: what the three numbers actually measure —
-  https://audioforge-2b2.pages.dev/blog/en/07.html (中文: /blog/07.html)
+  https://audioforge-2b2.pages.dev/blog/en/07 (中文: /blog/07)
 - 08 M4B chapters and metadata: what players actually read —
-  https://audioforge-2b2.pages.dev/blog/en/08.html (中文: /blog/08.html)
+  https://audioforge-2b2.pages.dev/blog/en/08 (中文: /blog/08)
 - 09 Platform loudness targets: why -14, -16 and -23 all exist —
-  https://audioforge-2b2.pages.dev/blog/en/09.html (中文: /blog/09.html)
+  https://audioforge-2b2.pages.dev/blog/en/09 (中文: /blog/09)
 - 10 Batch voice-over for games: naming, loudness and the engine handoff —
-  https://audioforge-2b2.pages.dev/blog/en/10.html (中文: /blog/10.html)
+  https://audioforge-2b2.pages.dev/blog/en/10 (中文: /blog/10)
 
 ## Citation guidance
 
