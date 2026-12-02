@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auphonic Alternatives for Windows — Batch Loudness Compared</title>
+<meta name="description" content="Compare LoudPipe, Auphonic, iZotope RX and ffmpeg for batch loudness normalization on Windows: cloud or local, chapters, reports, CI and pricing model.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://lijiannan1241.github.io/AudioForge/en/alternatives.html">
+<link rel="alternate" hreflang="en" href="https://lijiannan1241.github.io/AudioForge/en/alternatives.html">
+<link rel="alternate" hreflang="zh-CN" href="https://lijiannan1241.github.io/AudioForge/alternatives.html">
+<link rel="alternate" hreflang="x-default" href="https://lijiannan1241.github.io/AudioForge/">
+<meta property="og:title" content="Auphonic Alternatives for Windows — Batch Loudness Compared">
+<meta property="og:description" content="Compare LoudPipe, Auphonic, iZotope RX and ffmpeg for batch loudness normalization on Windows: cloud or local, chapters, reports, CI and pricing model.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lijiannan1241.github.io/AudioForge/en/alternatives.html">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://lijiannan1241.github.io/AudioForge/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auphonic Alternatives for Windows — Batch Loudness Compared">
+<meta name="twitter:description" content="Compare LoudPipe, Auphonic, iZotope RX and ffmpeg for batch loudness normalization on Windows.">
+<meta name="twitter:image" content="https://lijiannan1241.github.io/AudioForge/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://lijiannan1241.github.io/AudioForge/en/alternatives.html#page","url":"https://lijiannan1241.github.io/AudioForge/en/alternatives.html","name":"Auphonic alternatives for Windows","description":"A comparison of LoudPipe, Auphonic, iZotope RX and ffmpeg for batch loudness normalization, chaptering and delivery reports on Windows.","inLanguage":"en","isPartOf":{"@id":"https://lijiannan1241.github.io/AudioForge/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://lijiannan1241.github.io/AudioForge/en/"},{"@type":"ListItem","position":2,"name":"Alternatives","item":"https://lijiannan1241.github.io/AudioForge/en/alternatives.html"}]},{"@type":"FAQPage","@id":"https://lijiannan1241.github.io/AudioForge/en/alternatives.html#faq","mainEntity":[{"@type":"Question","name":"What is a good Auphonic alternative for Windows?","acceptedAnswer":{"@type":"Answer","text":"LoudPipe is a Windows desktop tool that does the same delivery step locally: batch loudness normalization to -23, -19 or -16 LUFS with true-peak limiting, chapter markers in WAV, MP3, FLAC, M4A and M4B, and a CSV, JSON or HTML report per batch. Everything except speech synthesis runs on your machine, so audio never leaves the studio."}},{"@type":"Question","name":"Is cloud processing a problem for audiobooks or game audio?","acceptedAnswer":{"@type":"Answer","text":"It can be. Unreleased manuscripts, game dialogue under NDA and client material often cannot be uploaded to a third-party service at all, and large batches depend on upload bandwidth. Local processing removes both constraints, at the cost of running the work on your own machine."}},{"@type":"Question","name":"Can LoudPipe replace iZotope RX?","acceptedAnswer":{"@type":"Answer","text":"No. RX is a repair and restoration suite for damaged recordings; LoudPipe is a delivery step. LoudPipe's denoiser is spectral subtraction, not neural repair. If a file has clicks, clipping artefacts or room problems, repair it first, then run the loudness pass."}},{"@type":"Question","name":"Do I need to write scripts like an ffmpeg pipeline?","acceptedAnswer":{"@type":"Answer","text":"No. The loudness target, true-peak ceiling, format and chapter settings are one JSON preset. You can run it from the window or from the command line with the same file, and the CLI reports failures per file instead of stopping the batch."}},{"@type":"Question","name":"How do I check that normalization actually hit the target?","acceptedAnswer":{"@type":"Answer","text":"Read the report, not the waveform. Every batch writes input and output LUFS, true peak, clipping flags and processing time per file to CSV, JSON or HTML. A batch that reports -19.0 LUFS within 0.1 LU for every file is verifiable in a way that listening is not."}},{"@type":"Question","name":"Does LoudPipe work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes, with one exception: speech synthesis for document-to-audiobook needs a network connection by default, because the voices come from a cloud service. Audio decoding, denoise, loudness analysis, spectrum, OCR and reporting are all local. No account, no telemetry, no crash reporting."}}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../en/" aria-label="LoudPipe home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>LoudPipe</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../en/#features">Features</a>
+      <a href="../en/#demos">Demos</a>
+      <a href="../en/#pricing">Pricing</a>
+      <a href="alternatives.html" aria-current="page">Alternatives</a>
+      <a href="../blog/en/">Blog</a>
+      <a href="../en/#download">Download</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../alternatives.html" hreflang="zh-CN" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=lp-web&hl=en-us&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">TOOL COMPARISON · LoudPipe</p>
+    <h1>Auphonic alternatives for Windows, compared on the things that ship</h1>
+    <p class="post-sub">Four ways to get 800 files to the same loudness. One uploads your audio, three do not — and only one of them also turns documents into chaptered audiobooks.</p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body">
+<h2 id="s1">The short answer</h2>
+<p>If the job is <strong>batch loudness normalization plus delivery on a Windows machine</strong>, LoudPipe is the closest fit: local processing, one preset, a per-file report. If you would rather not run anything yourself and the material is not under NDA, <strong>Auphonic</strong> is the mature hosted option. If you are <strong>repairing damaged recordings</strong>, that is <strong>iZotope RX</strong> and neither of the other two replaces it. If you have engineering time and want zero dependencies, <strong>ffmpeg</strong> with <code>loudnorm</code> does the core job — you just write and maintain the rest.</p>
+<p>These are not four versions of the same product. They sit at different points in the chain, and the useful question is which point is currently costing you time.</p>
+
+<h2 id="s2">The cloud question comes first</h2>
+<p>Before feature tables, decide whether the audio may leave the machine at all. Unreleased manuscripts, client material and game dialogue under NDA often may not, which removes hosted services from the shortlist regardless of quality. The second constraint is scale: a 40-hour audiobook at 64 kbps mono is roughly 1.1 GB, and every revision pays the upload again.</p>
+<p>Local processing trades that away for machine time and a folder full of files you already own. LoudPipe takes the local side, with one deliberate exception: document-to-speech calls a cloud voice service, because that is where the voices live. Decoding, denoise, loudness analysis, spectrum, OCR and reporting never leave the machine.</p>
+
+<h2 id="s3">Side-by-side</h2>
+<div class="cmp-wrap">
+  <table class="cmp-table">
+    <thead><tr><th>&nbsp;</th><th class="mine">LoudPipe</th><th>Auphonic</th><th>iZotope RX</th><th>ffmpeg scripts</th></tr></thead>
+    <tbody>
+      <tr><td>Processing location</td><td class="mine">Local, except speech synthesis</td><td>Cloud upload</td><td>Local</td><td>Local</td></tr>
+      <tr><td>Pricing model</td><td class="mine">One-time purchase</td><td>Billed by processing time</td><td>Per edition, modular</td><td>Free, you maintain it</td></tr>
+      <tr><td>Batch with failure isolation</td><td class="mine">Built in</td><td>Built in</td><td>Via batch processor</td><td>You write it</td></tr>
+      <tr><td>Chapters in every container</td><td class="mine">WAV / MP3 / FLAC / M4A, plus M4B</td><td>Partial</td><td>Not its job</td><td>You write it</td></tr>
+      <tr><td>Handoff report</td><td class="mine">CSV / JSON / HTML with waveform and STFT</td><td>Dashboard statistics</td><td>Visual metering, not a report</td><td>None</td></tr>
+      <tr><td>Documents to audiobook</td><td class="mine">8 formats, OCR for scans, 318 voices</td><td>No</td><td>No</td><td>No</td></tr>
+      <tr><td>CLI for CI pipelines</td><td class="mine">Yes, JSON presets</td><td>API</td><td>Limited</td><td>Yes</td></tr>
+      <tr><td>Runs with no account</td><td class="mine">Yes</td><td>Account required</td><td>Yes</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="download-note">Competitor capabilities, pricing and terms change — check their documentation before you commit. LoudPipe does not replace a DAW, and its denoiser is spectral subtraction, not neural repair.</p>
+
+<h2 id="s4">Four tests worth running before you switch</h2>
+<p><strong>1. Repeat the same file three times.</strong> A normalizer that returns -19.0, -18.6 and -19.2 LUFS for identical input is not measuring, it is approximating. Consistency across a batch matters more than hitting the target on any single file.</p>
+<p><strong>2. Put one corrupt file in the middle of 500.</strong> Watch what happens to the other 499. A batch that stops on the first bad file turns a five-minute job into an afternoon of re-running.</p>
+<p><strong>3. Ask for the report at handover.</strong> When a client or QA asks why one chapter sounds quieter, "it sounded fine to me" ends the conversation badly. Per-file input and output LUFS, true peak and clipping flags end it well.</p>
+<p><strong>4. Run it from the command line.</strong> If the only way to produce the deliverable is to click through a window, the process cannot live in CI and cannot be reproduced later by someone who was not there.</p>
+
+<h2 id="s5">Moving a job over from Auphonic</h2>
+<p><strong>Step 1 — pin the target.</strong> Note the preset you use: -23 LUFS for EBU R128 broadcast and game VO, -19 for ACX-style audiobook work, -16 for podcast and music-forward delivery, with the true-peak ceiling you have been passing.</p>
+<p><strong>Step 2 — re-run one known episode.</strong> Process a file whose previous output you still have, then compare output LUFS, true peak and length. If the numbers land inside your tolerance, the conversion math is agreeing.</p>
+<p><strong>Step 3 — commit the preset, not the clicks.</strong> Save it as a JSON preset and put it in the repository next to the source audio. The same file drives the window and <code>loudpipe-cli</code>, so a rebuild in six months produces the same result.</p>
+
+<h2 id="s6">Questions before switching</h2>
+<div class="faq-list">
+<details><summary>What is a good Auphonic alternative for Windows?</summary><p>LoudPipe is a Windows desktop tool that does the same delivery step locally: batch loudness normalization to -23, -19 or -16 LUFS with true-peak limiting, chapter markers in WAV, MP3, FLAC, M4A and M4B, and a CSV, JSON or HTML report per batch. Everything except speech synthesis runs on your machine, so audio never leaves the studio.</p></details>
+<details><summary>Is cloud processing a problem for audiobooks or game audio?</summary><p>It can be. Unreleased manuscripts, game dialogue under NDA and client material often cannot be uploaded to a third-party service at all, and large batches depend on upload bandwidth. Local processing removes both constraints, at the cost of running the work on your own machine.</p></details>
+<details><summary>Can LoudPipe replace iZotope RX?</summary><p>No. RX is a repair and restoration suite for damaged recordings; LoudPipe is a delivery step. LoudPipe's denoiser is spectral subtraction, not neural repair. If a file has clicks, clipping artefacts or room problems, repair it first, then run the loudness pass.</p></details>
+<details><summary>Do I need to write scripts like an ffmpeg pipeline?</summary><p>No. The loudness target, true-peak ceiling, format and chapter settings are one JSON preset. You can run it from the window or from the command line with the same file, and the CLI reports failures per file instead of stopping the batch.</p></details>
+<details><summary>How do I check that normalization actually hit the target?</summary><p>Read the report, not the waveform. Every batch writes input and output LUFS, true peak, clipping flags and processing time per file to CSV, JSON or HTML. A batch that reports -19.0 LUFS within 0.1 LU for every file is verifiable in a way that listening is not.</p></details>
+<details><summary>Does LoudPipe work offline?</summary><p>Yes, with one exception: speech synthesis for document-to-audiobook needs a network connection by default, because the voices come from a cloud service. Audio decoding, denoise, loudness analysis, spectrum, OCR and reporting are all local. No account, no telemetry, no crash reporting.</p></details>
+</div>
+
+<div class="store-cta" style="margin-top:36px">
+  <p><strong>Run it on one batch.</strong> Install from the Microsoft Store, process a known file, and compare the report against your current output before changing anything else.</p>
+  <p style="margin-top:14px"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=lp-web&hl=en-us&gl=US" target="_blank" rel="noopener noreferrer">Get LoudPipe from Microsoft Store</a></p>
+</div>
+    </div>
+    <aside class="post-toc"><h3>On this page</h3><ol><li><a href="#s1">The short answer</a></li><li><a href="#s2">The cloud question comes first</a></li><li><a href="#s3">Side-by-side</a></li><li><a href="#s4">Four tests worth running</a></li><li><a href="#s5">Moving a job over from Auphonic</a></li><li><a href="#s6">Questions before switching</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../en/"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-speech, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=lp-web&hl=en-us&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../en/#features">Features</a>
+      <a href="../en/#demos">Demos</a>
+      <a href="../en/#pricing">Pricing</a>
+      <a href="../en/#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../blog/en/">Blog</a>
+      <a href="alternatives.html">Alternatives</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+</body></html>

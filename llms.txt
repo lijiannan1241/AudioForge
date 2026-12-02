@@ -119,6 +119,8 @@ Source: https://lijiannan1241.github.io/AudioForge/
 - Homepage (English): https://lijiannan1241.github.io/AudioForge/en/
 - Blog (Chinese): https://lijiannan1241.github.io/AudioForge/blog/
 - Blog (English): https://lijiannan1241.github.io/AudioForge/blog/en/
+- Alternatives comparison (Chinese): https://lijiannan1241.github.io/AudioForge/alternatives.html
+- Alternatives comparison (English): https://lijiannan1241.github.io/AudioForge/en/alternatives.html
 - Privacy policy: https://lijiannan1241.github.io/AudioForge/privacy.html
 - Microsoft Store: https://apps.microsoft.com/store/detail/9PN6CSWK4JPZ?cid=DevShareMCLPCS
 - GitHub repository: https://github.com/lijiannan1241/AudioForge

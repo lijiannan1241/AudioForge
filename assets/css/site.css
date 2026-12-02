@@ -193,7 +193,7 @@ img{max-width:100%;display:block}
   .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
   .flow-wrap{grid-template-columns:1fr;gap:24px}
   .footer-grid{grid-template-columns:repeat(2,1fr)}
-  .post-layout{grid-template-columns:1fr}
+  .post-layout{grid-template-columns:minmax(0,1fr)}
   .post-toc{display:none}
 }
 @media (max-width:720px){
@@ -215,3 +215,14 @@ img{max-width:100%;display:block}
   .site-header,.site-footer,.hero-actions,.lightbox{display:none}
   body{background:#fff;color:#111}
 }
+
+/* Comparison table — shared by the homepage #compare section and the
+   standalone alternatives page, so both render identically. */
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13.4px;min-width:720px}
+.cmp-table th,.cmp-table td{border-bottom:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+.cmp-table tbody tr:last-child td{border-bottom:0}
+.cmp-table th{background:var(--surface2);font-size:12.4px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.cmp-table td{color:var(--muted)}
+.cmp-table td:first-child{font-weight:600;color:var(--fg)}
+.cmp-table .mine{background:rgba(122,162,255,.09);color:var(--fg)}
