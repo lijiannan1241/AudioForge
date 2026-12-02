@@ -19,7 +19,7 @@ documents, filenames and paths are never uploaded. There is no account, no
 telemetry and no crash reporting. Speech synthesis uses the Microsoft Edge read
 aloud service by default; Azure, OpenAI and ElevenLabs keys can be supplied.
 
-Official listing: https://apps.microsoft.com/store/detail/9PN6CSWK4JPZ?cid=DevShareMCLPCS
+Official listing: https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US
 Privacy policy: https://audioforge-2b2.pages.dev/privacy.html
 Source code: https://github.com/lijiannan1241/AudioForge
 
@@ -88,7 +88,7 @@ A: Windows 10 version 19041 or later, 64-bit (x64). ffmpeg is bundled, so no sep
 Source: https://audioforge-2b2.pages.dev/
 
 ### Q: Where can I download or buy LoudPipe?
-A: LoudPipe is distributed through the Microsoft Store: https://apps.microsoft.com/store/detail/9PN6CSWK4JPZ?cid=DevShareMCLPCS . Its source repository is https://github.com/lijiannan1241/AudioForge .
+A: LoudPipe is distributed through the Microsoft Store: https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US . Its source repository is https://github.com/lijiannan1241/AudioForge .
 Source: https://audioforge-2b2.pages.dev/
 
 ### 中文问答 / Chinese Q&A
@@ -122,7 +122,7 @@ Source: https://audioforge-2b2.pages.dev/
 - Alternatives comparison (Chinese): https://audioforge-2b2.pages.dev/alternatives.html
 - Alternatives comparison (English): https://audioforge-2b2.pages.dev/en/alternatives.html
 - Privacy policy: https://audioforge-2b2.pages.dev/privacy.html
-- Microsoft Store: https://apps.microsoft.com/store/detail/9PN6CSWK4JPZ?cid=DevShareMCLPCS
+- Microsoft Store: https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US
 - GitHub repository: https://github.com/lijiannan1241/AudioForge
 - Six paired articles cover game VO loudness, scanned-PDF audiobooks, narrator
   selection, podcast post-production, delivery QA numbers and reproducible CI
