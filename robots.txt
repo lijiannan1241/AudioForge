@@ -3,7 +3,7 @@ Allow: /
 # Search-console verification token: not a content page.
 Disallow: /google62978c85f5e67e5d.html
 
-Sitemap: https://lijiannan1241.github.io/AudioForge/sitemap.xml
+Sitemap: https://audioforge-2b2.pages.dev/sitemap.xml
 
 # Generative engines and crawlers are welcome to quote the factual
 # summary in llms.txt and the structured data on each page.
