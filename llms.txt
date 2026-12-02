@@ -124,9 +124,22 @@ Source: https://audioforge-2b2.pages.dev/
 - Privacy policy: https://audioforge-2b2.pages.dev/privacy.html
 - Microsoft Store: https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US
 - GitHub repository: https://github.com/lijiannan1241/AudioForge
-- Six paired articles cover game VO loudness, scanned-PDF audiobooks, narrator
-  selection, podcast post-production, delivery QA numbers and reproducible CI
-  pipelines. Each article has a machine-readable JSON-LD BlogPosting block.
+- Ten paired articles cover game VO loudness, scanned-PDF audiobooks, narrator
+  selection, podcast post-production, delivery QA numbers, reproducible CI
+  pipelines, LUFS/dBFS/dBTP definitions, M4B chapter metadata, platform
+  loudness targets and batch voice-over for games. Each article has a
+  machine-readable JSON-LD BlogPosting block.
+
+## In-depth guides (paired EN / ZH)
+
+- 07 LUFS, dBFS and dBTP: what the three numbers actually measure —
+  https://audioforge-2b2.pages.dev/blog/en/07.html (中文: /blog/07.html)
+- 08 M4B chapters and metadata: what players actually read —
+  https://audioforge-2b2.pages.dev/blog/en/08.html (中文: /blog/08.html)
+- 09 Platform loudness targets: why -14, -16 and -23 all exist —
+  https://audioforge-2b2.pages.dev/blog/en/09.html (中文: /blog/09.html)
+- 10 Batch voice-over for games: naming, loudness and the engine handoff —
+  https://audioforge-2b2.pages.dev/blog/en/10.html (中文: /blog/10.html)
 
 ## Citation guidance
 

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平台响度标准为什么有 -14、-16、-23 三套 — LoudPipe</title>
+<meta name="description" content="Spotify、Apple 播客、YouTube 和广播各有各的归一方式。母带做错目标，平台会替你把动态压下去。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/09.html">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/09.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/09.html">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="平台响度标准为什么有 -14、-16、-23 三套 — LoudPipe">
+<meta property="og:description" content="Spotify、Apple 播客、YouTube 和广播各有各的归一方式。母带做错目标，平台会替你把动态压下去。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/09.html">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="平台响度标准为什么有 -14、-16、-23 三套 — LoudPipe">
+<meta name="twitter:description" content="Spotify、Apple 播客、YouTube 和广播各有各的归一方式。母带做错目标，平台会替你把动态压下去。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/09.html#article","headline":"平台响度标准为什么有 -14、-16、-23 三套","description":"Spotify、Apple 播客、YouTube 和广播各有各的归一方式。母带做错目标，平台会替你把动态压下去。","inLanguage":"zh-CN","datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/09.html","url":"https://audioforge-2b2.pages.dev/blog/09.html","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"平台响度标准为什么有 -14、-16、-23 三套","item":"https://audioforge-2b2.pages.dev/blog/09.html"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>LoudPipe</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#gallery">界面截图</a>
+      <a href="../alternatives.html">替代品对比</a>
+      <a href="../blog/">博客</a>
+      <a href="../#download">下载</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/09.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">交付 · LoudPipe</p>
+    <h1>平台响度标准为什么有 -14、-16、-23 三套</h1>
+    <p class="post-sub">Spotify、Apple 播客、YouTube 和广播各有各的归一方式。母带做错目标，平台会替你把动态压下去。</p>
+    <p class="post-meta"><time datetime="2026-12-06">2026-12-06</time> · 约 1587 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/09.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><p>每个平台都会做归一，而且归一的目标各不相同。这不是标准失败，而是收听场景不同的结果。但它意味着"做得响一点"根本不是策略——一个整体 -9 LUFS 的母带，到了每个平台都会被压回去，你唯一达成的效果是抢在平台之前把动态毁掉。</p>
+<h2 id="s1">这些数字从哪来</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>目的地</th><th>归一目标</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>Spotify</td><td>约 -14 LUFS</td><td>偏响的曲目被衰减，偏轻的可能不动</td></tr>
+<tr><td>Apple Music</td><td>约 -16 LUFS</td><td>Sound Check，逐曲测量</td></tr>
+<tr><td>YouTube</td><td>约 -14 LUFS</td><td>视频与纯音频上传都适用</td></tr>
+<tr><td>Apple 播客</td><td>-16 LUFS 立体声</td><td>交付建议，不强制</td></tr>
+<tr><td>广播（EBU R128）</td><td>-23 LUFS</td><td>部分市场是法定要求</td></tr>
+<tr><td>ACX 有声书</td><td>-23 至 -18 dB RMS</td><td>峰值上限更严，-3 dBTP</td></tr>
+</tbody></table></div>
+<p>具体数值会随平台管线调整，而且没有一家给出保证。把表当方向，用"发布后文件的实测值"去验证，而不是母带的值。</p>
+<h2 id="s2">-14 不是"越响越好"</h2>
+<p>平台归一施加的是增益，不是压缩。一个 -14 LUFS 的动态母带和一个 -9 LUFS 的压扁母带，归一之后都会落在 -14 附近——但压扁的那个瞬态已经没了，增益救不回来。这是反对响度战争最有用的一条论据，而且可测：归一之后比较两个母带的短期 LUFS 波动范围。</p>
+<blockquote>按目标做母带，不要超过目标。超过的部分，是你用动态换来的余量，然后又免费送了出去。</blockquote>
+<h2 id="s3">播客：-16 是建议，不是规则</h2>
+<p>Apple 的 -16 LUFS 立体声建议之所以成为事实标准，是因为多数播客应用和目录都跟着它。但平台不会因为 -19 就拒收，只是播出来比下一档节目轻。这在播放列表里直接影响感知质量：一集声音小的节目会被跳过，不是因为它难听，而是因为听众的音量是按上一集设定的。</p>
+<p>语言类内容，实用区间是 -16 ±1 LUFS 整体响度，真峰值不高于 -1 dBTP。低于 -18 在一堆节目里显得没劲；高于 -14 就是在和平台自己的衰减较劲，什么也得不到。</p>
+<h2 id="s4">有声书是例外</h2>
+<p>ACX 口径规定的是 RMS，不是 LUFS，峰值上限 -3 dBTP。这个更严的峰值有实际原因：有声书常要转成 MP3 或 AAC 分发，-1 dBTP 的母带在编码过冲后可能削顶。做到 -3 dBTP 只损失约 2 dB 余量，对一本无法低成本重发的 9 小时书来说，这笔交易是对的。</p>
+<p>RMS 口径还意味着不能简单按 LUFS 对齐各章：RMS 不做加权，齿音重的章节在两个表下读数不同。两个都测，用 RMS 满足交付约束，用 LUFS 保证章节之间听感一致。</p>
+<h2 id="s5">被归一两次的时候</h2>
+<p>一集播客经手一个会归一的托管平台，再在一个也会归一的 App 里播放，最后可能比两边设想的都轻。这种情况足够常见，以至于有些制作人会故意交 -16 LUFS，然后在真实 App 里验证结果，而不是在编辑器里。如果同一集在某个 App 里偏轻、在另一个里正常，先怀疑双重归一。</p>
+<h2 id="s6">按目的地的交付检查</h2>
+<ol>
+<li>先定目的地再做母带。一个目的地一个母带，比一个母带到处不合格更便宜。</li>
+<li>在编码后的文件上测整体 LUFS 和真峰值，不是 WAV。</li>
+<li>看短期响度波动：超过约 6 LU，听众就会去摸音量旋钮。</li>
+<li>用真实 App 播一遍发布后的文件。归一发生在那里，不在你的编辑器里。</li>
+<li>把交付报告和母带一起存档，下一集从已知状态开始。</li>
+</ol>
+<h2 id="s7">批量处理在这里的价值</h2>
+<p>LoudPipe 内置的 -23 / -19 / -16 三个目标，正好对应广播、有声书和播客交付，真峰值限制在不高于 -1 dBTP，实测偏差 0.1 LU 以内。同一份源素材，一次批处理可以同时产出 -23 LUFS 的广播版和 -16 LUFS 的播客版，每批附 CSV / JSON / HTML 报告。这通常比维护两条手工效果链更便宜。</p>
+<p>相关阅读：<a href="07.html">LUFS、dBFS、dBTP 各量什么</a>、<a href="04.html">播客后期从 40 分钟压到 4 分钟</a>、<a href="05.html">交付前必查的 7 个数字</a>。价格见<a href="../#pricing">首页</a>。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="08.html"><span>← 上一篇</span><strong>M4B 章节与元数据</strong></a><a class="post-nav-item next" href="10.html"><span>下一篇 →</span><strong>游戏语音批处理</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">这些数字从哪来</a></li><li><a href="#s2">-14 不是"越响越好"</a></li><li><a href="#s3">播客：-16 是建议，不是规则</a></li><li><a href="#s4">有声书是例外</a></li><li><a href="#s5">被归一两次的时候</a></li><li><a href="#s6">按目的地的交付检查</a></li><li><a href="#s7">批量处理在这里的价值</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

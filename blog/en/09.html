@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform loudness targets: why -14, -16 and -23 all exist — LoudPipe</title>
+<meta name="description" content="Spotify, Apple Podcasts, YouTube and broadcast each normalise differently. Master to the wrong target and the platform turns your dynamics down for you.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/09.html">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/09.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/09.html">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Platform loudness targets: why -14, -16 and -23 all exist — LoudPipe">
+<meta property="og:description" content="Spotify, Apple Podcasts, YouTube and broadcast each normalise differently. Master to the wrong target and the platform turns your dynamics down for you.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/09.html">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Platform loudness targets: why -14, -16 and -23 all exist — LoudPipe">
+<meta name="twitter:description" content="Spotify, Apple Podcasts, YouTube and broadcast each normalise differently. Master to the wrong target and the platform turns your dynamics down for you.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch audio loudness normalization, document-to-audiobook and quality reporting tool for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/09.html#article","headline":"Platform loudness targets: why -14, -16 and -23 all exist","description":"Spotify, Apple Podcasts, YouTube and broadcast each normalise differently. Master to the wrong target and the platform turns your dynamics down for you.","inLanguage":"en","datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/09.html","url":"https://audioforge-2b2.pages.dev/blog/en/09.html","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Platform loudness targets: why -14, -16 and -23 all exist","item":"https://audioforge-2b2.pages.dev/blog/en/09.html"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>LoudPipe</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#gallery">Screenshots</a>
+      <a href="../../en/alternatives.html">Alternatives</a>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../#download">Download</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/09.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">DELIVERY · LoudPipe</p>
+    <h1>Platform loudness targets: why -14, -16 and -23 all exist</h1>
+    <p class="post-sub">Spotify, Apple Podcasts, YouTube and broadcast each normalise differently. Master to the wrong target and the platform turns your dynamics down for you.</p>
+    <p class="post-meta"><time datetime="2026-12-06">2026-12-06</time> · 744 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/09.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><p>Every platform normalises, and each one normalises to a different number. That is not a standards failure; it is a consequence of different listening contexts. But it means "master it loud" is not a strategy — a file mastered at -9 LUFS integrated will be turned down by every platform, and the only thing you achieved was destroying the dynamics before the platform did it again.</p>
+<h2 id="s1">The numbers and where they come from</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Destination</th><th>Normalisation target</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Spotify</td><td>about -14 LUFS</td><td>Loud tracks are attenuated; quiet tracks may be left alone</td></tr>
+<tr><td>Apple Music</td><td>about -16 LUFS</td><td>Sound Check; measured per track</td></tr>
+<tr><td>YouTube</td><td>about -14 LUFS</td><td>Applies to video and audio-only uploads</td></tr>
+<tr><td>Apple Podcasts</td><td>-16 LUFS stereo</td><td>Recommendation for delivery, not enforced</td></tr>
+<tr><td>Broadcast (EBU R128)</td><td>-23 LUFS</td><td>Legally enforced in some markets</td></tr>
+<tr><td>ACX audiobooks</td><td>-23 to -18 dB RMS</td><td>Stricter peak ceiling of -3 dBTP</td></tr>
+</tbody></table></div>
+<p>The exact figures shift as platforms change their pipelines, and none of them publish a guarantee. Treat the table as a direction, and verify with a measurement of the published file rather than the master.</p>
+<h2 id="s2">Why -14 is not "louder is better"</h2>
+<p>When a platform normalises, it applies gain, not compression. A dynamic master at -14 LUFS and a squashed master at -9 LUFS will both end up around -14 after normalisation — but the squashed one has already lost its transients, and gain cannot bring them back. This is the single most useful argument against the loudness war, and it is measurable: compare the short-term LUFS range of the two masters after normalisation.</p>
+<blockquote>Master for the target, not above it. Everything above the target is headroom you paid for with dynamics and then gave away for free.</blockquote>
+<h2 id="s3">Podcasts: -16 is a recommendation, not a rule</h2>
+<p>Apple's -16 LUFS stereo guidance is the de facto default because most podcast apps and directories follow it. But the platform does not reject a file at -19; it just plays it quieter than the next show. That matters for perceived quality in a playlist: a quiet episode gets skipped, not because it sounds bad but because the listener's volume is set by the previous episode.</p>
+<p>For spoken-word content, the practical range is -16 ±1 LUFS integrated with true peak at or below -1 dBTP. Below -18 the show feels weak next to others; above -14 you are fighting the platform's own attenuation and gaining nothing.</p>
+<h2 id="s4">Audiobooks are the exception</h2>
+<p>ACX-style requirements specify RMS, not LUFS, and a -3 dBTP ceiling. That stricter peak matters because audiobooks are often encoded to MP3 or AAC for distribution, and encoding overshoot on a -1 dBTP master can clip. Mastering to -3 dBTP costs about 2 dB of headroom and is the right trade for a 9-hour file that cannot be redelivered cheaply.</p>
+<p>The RMS specification also means you cannot simply match LUFS across chapters: RMS is unweighted, so sibilant-heavy chapters read differently under the two meters. Measure both, and use RMS as the constraint while using LUFS to keep chapters even.</p>
+<h2 id="s5">When the platform normalises twice</h2>
+<p>A podcast delivered through a host that normalises, then played in an app that normalises again, can end up quieter than either intended. This is common enough that some producers deliberately deliver at -16 LUFS and check the result in the actual app, not in the editor. If your show sounds quiet on one app and normal on another, double normalisation is the first hypothesis.</p>
+<h2 id="s6">A delivery checklist by destination</h2>
+<ol>
+<li>Decide the destination before mastering; one master per destination is cheaper than one master that fails everywhere.</li>
+<li>Measure integrated LUFS and true peak on the encoded file, not the WAV.</li>
+<li>Check the short-term range: if it varies by more than about 6 LU, the listener will reach for the volume knob.</li>
+<li>Play the published file through the actual app once. Normalisation happens there, not in your editor.</li>
+<li>Keep the delivery report with the master, so the next episode starts from a known state.</li>
+</ol>
+<h2 id="s7">Where the batch comes in</h2>
+<p>LoudPipe's three built-in targets — -23, -19 and -16 LUFS — map to broadcast, audiobook and podcast delivery, with true-peak limiting at or below -1 dBTP and a measured deviation within 0.1 LU. One batch can produce a -23 LUFS broadcast set and a -16 LUFS podcast set from the same source, with a CSV / JSON / HTML report per run. That is usually cheaper than maintaining two hand-built chains.</p>
+<p>Related reading: <a href="07.html">LUFS, dBFS and dBTP explained</a>, <a href="04.html">cutting podcast post from 40 minutes to 4</a>, and <a href="09.html">the seven delivery checks</a>. Pricing on the <a href="../../#pricing">home page</a>.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="08.html"><span>← Previous</span><strong>M4B chapters and metadata</strong></a><a class="post-nav-item next" href="10.html"><span>Next →</span><strong>Batch voice-over for games</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">The numbers and where they come from</a></li><li><a href="#s2">Why -14 is not "louder is better"</a></li><li><a href="#s3">Podcasts: -16 is a recommendation, not a rule</a></li><li><a href="#s4">Audiobooks are the exception</a></li><li><a href="#s5">When the platform normalises twice</a></li><li><a href="#s6">A delivery checklist by destination</a></li><li><a href="#s7">Where the batch comes in</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-speech, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

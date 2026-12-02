@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏语音批处理：命名、响度与交给引擎之前的那一步 — LoudPipe</title>
+<meta name="description" content="四种语言八百条台词，是管线问题不是录音问题。这套目录约定能让 Wwise 和 FMOD 的导入不再返工。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/10.html">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/10.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/10.html">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="游戏语音批处理：命名、响度与交给引擎之前的那一步 — LoudPipe">
+<meta property="og:description" content="四种语言八百条台词，是管线问题不是录音问题。这套目录约定能让 Wwise 和 FMOD 的导入不再返工。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/10.html">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="游戏语音批处理：命名、响度与交给引擎之前的那一步 — LoudPipe">
+<meta name="twitter:description" content="四种语言八百条台词，是管线问题不是录音问题。这套目录约定能让 Wwise 和 FMOD 的导入不再返工。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/10.html#article","headline":"游戏语音批处理：命名、响度与交给引擎之前的那一步","description":"四种语言八百条台词，是管线问题不是录音问题。这套目录约定能让 Wwise 和 FMOD 的导入不再返工。","inLanguage":"zh-CN","datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/10.html","url":"https://audioforge-2b2.pages.dev/blog/10.html","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"游戏语音批处理：命名、响度与交给引擎之前的那一步","item":"https://audioforge-2b2.pages.dev/blog/10.html"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>LoudPipe</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#gallery">界面截图</a>
+      <a href="../alternatives.html">替代品对比</a>
+      <a href="../blog/">博客</a>
+      <a href="../#download">下载</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/10.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">游戏音频 · LoudPipe</p>
+    <h1>游戏语音批处理：命名、响度与交给引擎之前的那一步</h1>
+    <p class="post-sub">四种语言八百条台词，是管线问题不是录音问题。这套目录约定能让 Wwise 和 FMOD 的导入不再返工。</p>
+    <p class="post-meta"><time datetime="2026-12-08">2026-12-08</time> · 约 1528 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/10.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><p>游戏语音的失败方式很固定：音频不差，演员不差，导入一塌糊涂。文件三种命名混着来，一半台词比其余响 4 LU，本地化批次把原文覆盖了，因为有人复用了同一个目录。这些都不是表演问题，是约定问题。</p>
+<h2 id="s1">目录与命名的约定</h2>
+<p>在录第一句之前就定好，并写在音频负责人和本地化供应商都能看到的地方。一份能扛住真实项目的约定大约长这样：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>要素</th><th>示例</th><th>为什么重要</th></tr></thead>
+<tbody>
+<tr><td>事件 id</td><td><code>vo_ch03_gate_guard_001</code></td><td>引擎与台本共同引用的稳定键</td></tr>
+<tr><td>语言</td><td><code>vo_ch03_gate_guard_001_zh-CN.wav</code></td><td>防止本地化文件覆盖原文</td></tr>
+<tr><td>条次</td><td><code>..._take02.wav</code></td><td>备选留在导入目录之外</td></tr>
+<tr><td>目录</td><td><code>/vo/ch03/zh-CN/</code></td><td>批次范围按场景划分，而不是按演员</td></tr>
+</tbody></table></div>
+<p>最值钱的一条规则是语言后缀。没有它，第一次本地化就会悄悄替换掉英文那一批，直到某个英文关卡里出现中文守卫才有人发现。</p>
+<h2 id="s2">响度一致是按场景决定的</h2>
+<p>对白要在音乐和音效之下，所以目标取决于混音，而不是一个通用数字。游戏对白的可用默认值是 -23 至 -19 LUFS 整体响度、真峰值不高于 -1 dBTP，再在引擎总线上做按场景的偏移。归一源素材的目的不是让每句一样响，而是消掉录音场次带来的 10 dB 落差，让剩下的差异变成有意的。</p>
+<p>两件事会破坏这个目标。喊叫和耳语本来就是不同电平，归一到同一 LUFS 会毁掉表演；不同房间录的台词底噪不同，对齐响度会让房间声一跳一跳。先解决房间，再对齐电平。</p>
+<blockquote>整批归一是基线，例外要显式标出来。十二句"故意很响"的清单是可控的；一锅没人知道是哪十二句的混音不是。</blockquote>
+<h2 id="s3">引擎真正需要什么</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>要求</th><th>Wwise</th><th>FMOD</th></tr></thead>
+<tbody>
+<tr><td>采样率一致</td><td>工程设置决定；不一致会在导入时重采样</td><td>同样；重采样增加加载时间</td></tr>
+<tr><td>声道数</td><td>3D 定位语音用单声道</td><td>3D 事件用单声道</td></tr>
+<tr><td>命名</td><td>导入即对象名，之后再改会断事件</td><td>事件路径跟随文件或目录名</td></tr>
+<tr><td>响度</td><td>尽量在总线归一，而不是逐文件</td><td>同样</td></tr>
+</tbody></table></div>
+<p>单声道比想象中重要：一条立体声语音做 3D 定位，要么在导入时塌成单声道，要么用两倍内存换零空间收益。在批处理里转单声道，不要留给引擎。</p>
+<h2 id="s4">本地化会把一切放大</h2>
+<p>四种语言意味着四批文件、四套发音问题和四份台词长度。两个实际后果：文本膨胀会改变台词时长（德语和俄语通常比英语长），所以字幕和口型要按语言单独留预算；音色必须按语言选，一个英文里显得权威的声音，放到日语里可能完全不合适。</p>
+<p>LoudPipe 对应的是 318 种可试听语音、覆盖 70 多种语言，按项目维护的发音词典，以及多语音路由——一份文档可以给旁白和角色分配不同声音。最省时间的是词典：缩写、型号和自造名词，正是通用 TTS 最容易念错的部分。</p>
+<h2 id="s5">失败隔离是一项功能</h2>
+<p>800 条的批次一定会有失败：源文件损坏、生僻字符、语音服务超时。关键在于整批会不会停。失败隔离加断点续传意味着重跑只碰失败的那几条，已经完成的 780 个文件时间戳不变——在引擎已经导入过一轮之后，这一点很值钱。</p>
+<h2 id="s6">导入前的检查</h2>
+<ol>
+<li>每个文件都符合命名规则，包括语言后缀。</li>
+<li>采样率、位深、声道数在全批次完全一致。</li>
+<li>同一场景内的响度落差在 2 LU 以内，例外有记录。</li>
+<li>首尾静音裁剪一致；一半文件多 300 毫秒前导，在对话里听得出来。</li>
+<li>批次报告随构建归档，日后回归能追到具体哪一次运行。</li>
+</ol>
+<h2 id="s7">LoudPipe 在其中的位置</h2>
+<p>LoudPipe 负责批处理这一侧：7 种输出容器并统一采样率与声道，LUFS 归一加真峰值限制，发音词典，每批一份 CSV / JSON / HTML 报告。JSON 预设与 CLI 让同一份作业能在 CI 里复现，导出的 WAV 可以直接进 Wwise 或 FMOD，不需要二次转换。</p>
+<p>相关阅读：<a href="01.html">游戏语音为什么忽大忽小</a>、<a href="07.html">LUFS、dBFS、dBTP</a>、<a href="06.html">把批处理写进 CI</a>。价格见<a href="../#pricing">首页</a>。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="09.html"><span>← 上一篇</span><strong>平台响度标准</strong></a><span class="post-nav-item next"></span></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">目录与命名的约定</a></li><li><a href="#s2">响度一致是按场景决定的</a></li><li><a href="#s3">引擎真正需要什么</a></li><li><a href="#s4">本地化会把一切放大</a></li><li><a href="#s5">失败隔离是一项功能</a></li><li><a href="#s6">导入前的检查</a></li><li><a href="#s7">LoudPipe 在其中的位置</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

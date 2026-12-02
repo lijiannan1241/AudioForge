@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch voice-over for games: naming, loudness and the engine handoff — LoudPipe</title>
+<meta name="description" content="Eight hundred lines in four languages is a pipeline problem, not a recording problem. Here is the folder contract that keeps Wwise and FMOD imports sane.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/10.html">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/10.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/10.html">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Batch voice-over for games: naming, loudness and the engine handoff — LoudPipe">
+<meta property="og:description" content="Eight hundred lines in four languages is a pipeline problem, not a recording problem. Here is the folder contract that keeps Wwise and FMOD imports sane.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/10.html">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Batch voice-over for games: naming, loudness and the engine handoff — LoudPipe">
+<meta name="twitter:description" content="Eight hundred lines in four languages is a pipeline problem, not a recording problem. Here is the folder contract that keeps Wwise and FMOD imports sane.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch audio loudness normalization, document-to-audiobook and quality reporting tool for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/10.html#article","headline":"Batch voice-over for games: naming, loudness and the engine handoff","description":"Eight hundred lines in four languages is a pipeline problem, not a recording problem. Here is the folder contract that keeps Wwise and FMOD imports sane.","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/10.html","url":"https://audioforge-2b2.pages.dev/blog/en/10.html","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Batch voice-over for games: naming, loudness and the engine handoff","item":"https://audioforge-2b2.pages.dev/blog/en/10.html"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>LoudPipe</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#gallery">Screenshots</a>
+      <a href="../../en/alternatives.html">Alternatives</a>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../#download">Download</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/10.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">GAME AUDIO · LoudPipe</p>
+    <h1>Batch voice-over for games: naming, loudness and the engine handoff</h1>
+    <p class="post-sub">Eight hundred lines in four languages is a pipeline problem, not a recording problem. Here is the folder contract that keeps Wwise and FMOD imports sane.</p>
+    <p class="post-meta"><time datetime="2026-12-08">2026-12-08</time> · 765 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/10.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><p>Game voice-over fails in a specific way: the audio is good, the actors were good, and the import is a mess. Files are named three different ways, half the lines are 4 LU louder than the rest, and the localization batch overwrote the original because someone reused a folder. None of this is an acting problem; it is a contract problem.</p>
+<h2 id="s1">The folder and naming contract</h2>
+<p>Decide the convention before the first line is recorded, and write it down where the audio lead and the localization vendor can both see it. A convention that survives contact with a real project looks roughly like this:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Element</th><th>Example</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Event id</td><td><code>vo_ch03_gate_guard_001</code></td><td>Stable key the engine and the script both reference</td></tr>
+<tr><td>Language</td><td><code>vo_ch03_gate_guard_001_zh-CN.wav</code></td><td>Prevents a localized file from overwriting the original</td></tr>
+<tr><td>Take</td><td><code>..._take02.wav</code></td><td>Keeps alternates out of the import folder</td></tr>
+<tr><td>Folder</td><td><code>/vo/ch03/zh-CN/</code></td><td>Batch scope matches the scene, not the actor</td></tr>
+</tbody></table></div>
+<p>The single most valuable rule is the language suffix. Without it, the first localization pass silently replaces the English set, and nobody notices until a build ships with Chinese guards in an English level.</p>
+<h2 id="s2">Loudness consistency is a per-scene decision</h2>
+<p>Dialogue sits under music and effects, so the target depends on the mix, not on a universal number. A workable default for game dialogue is -23 to -19 LUFS integrated with true peak at or below -1 dBTP, then a per-scene offset applied in the engine's bus. The point of normalising the source is not to make every line identical — it is to remove the 10 dB spread that comes from recording sessions, so the remaining variation is intentional.</p>
+<p>Two things break this. Shouted lines and whispered lines are performed at different levels on purpose; normalising them to the same LUFS destroys the performance. And lines recorded in different rooms have different noise floors, so matching loudness makes the room tone jump. Fix the room, then match the level.</p>
+<blockquote>Normalise the batch, then mark the exceptions explicitly. A list of twelve intentionally loud lines is manageable; a mix where nobody knows which twelve is not.</blockquote>
+<h2 id="s3">What the engine actually needs</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Requirement</th><th>Wwise</th><th>FMOD</th></tr></thead>
+<tbody>
+<tr><td>Consistent sample rate</td><td>Project setting; mismatches are resampled on import</td><td>Same; resampling costs load time</td></tr>
+<tr><td>Channel count</td><td>Mono for 3D-positioned VO</td><td>Mono for 3D events</td></tr>
+<tr><td>Naming</td><td>Imported as object names; renaming later breaks events</td><td>Event paths follow file or folder names</td></tr>
+<tr><td>Loudness</td><td>Normalise at the bus, not per file, where possible</td><td>Same</td></tr>
+</tbody></table></div>
+<p>Mono matters more than people expect: a stereo voice file positioned in 3D either collapses to mono at import or costs twice the memory for no spatial benefit. Convert to mono in the batch, not in the engine.</p>
+<h2 id="s4">Localization multiplies everything</h2>
+<p>Four languages means four batches, four pronunciation problems and four sets of line lengths. Two practical consequences: text expansion changes line duration (German and Russian run longer than English), so subtitles and lip sync need a per-language budget; and voice selection has to be done per language, because a voice that sounds authoritative in English can sound wrong in Japanese.</p>
+<p>LoudPipe addresses this with 318 auditionable voices across 70+ languages, a pronunciation dictionary per project, and multi-voice routing so one document can assign different voices to narrator and characters. The dictionary is the part that saves the most time: acronyms, model numbers and invented names are exactly what a general TTS engine gets wrong.</p>
+<h2 id="s5">Failure isolation is a feature</h2>
+<p>A 800-line batch will have failures: a corrupt source, an unsupported character, a voice that times out. What matters is whether the batch stops. Failure isolation plus resume means a rerun touches only the failed lines, and the 780 finished files keep their timestamps — which matters when the engine has already imported them.</p>
+<h2 id="s6">A pre-import checklist</h2>
+<ol>
+<li>Every file matches the naming pattern, including the language suffix.</li>
+<li>Sample rate, bit depth and channel count are identical across the batch.</li>
+<li>Loudness spread within a scene is under about 2 LU, with exceptions documented.</li>
+<li>Silence at the head and tail is trimmed consistently; a 300 ms lead-in on half the files is audible in conversation.</li>
+<li>The batch report is archived with the build, so a later regression can be traced to a specific run.</li>
+</ol>
+<h2 id="s7">Where LoudPipe sits in this</h2>
+<p>LoudPipe handles the batch side: seven output containers with aligned sample rate and channel count, LUFS normalisation with true-peak limiting, a pronunciation dictionary, and a CSV / JSON / HTML report per batch. JSON presets and the CLI make the same job reproducible in CI, and the exported WAV files drop into Wwise or FMOD without a second conversion step.</p>
+<p>Related reading: <a href="01.html">why game voice sounds uneven</a>, <a href="07.html">LUFS, dBFS and dBTP</a>, and <a href="06.html">putting the batch into CI</a>. Pricing on the <a href="../../#pricing">home page</a>.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="09.html"><span>← Previous</span><strong>Platform loudness targets</strong></a><span class="post-nav-item next"></span></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">The folder and naming contract</a></li><li><a href="#s2">Loudness consistency is a per-scene decision</a></li><li><a href="#s3">What the engine actually needs</a></li><li><a href="#s4">Localization multiplies everything</a></li><li><a href="#s5">Failure isolation is a feature</a></li><li><a href="#s6">A pre-import checklist</a></li><li><a href="#s7">Where LoudPipe sits in this</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-speech, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

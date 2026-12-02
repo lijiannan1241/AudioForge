@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUFS、dBFS、dBTP 到底各量的是什么？三个数字别再用混 — LoudPipe</title>
+<meta name="description" content="整体响度、采样峰值、真峰值回答的是三个不同问题。混着用，就会出现「明明归一过了，听起来还是忽大忽小」。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/07.html">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/07.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/07.html">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="LUFS、dBFS、dBTP 到底各量的是什么？三个数字别再用混 — LoudPipe">
+<meta property="og:description" content="整体响度、采样峰值、真峰值回答的是三个不同问题。混着用，就会出现「明明归一过了，听起来还是忽大忽小」。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/07.html">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LUFS、dBFS、dBTP 到底各量的是什么？三个数字别再用混 — LoudPipe">
+<meta name="twitter:description" content="整体响度、采样峰值、真峰值回答的是三个不同问题。混着用，就会出现「明明归一过了，听起来还是忽大忽小」。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/07.html#article","headline":"LUFS、dBFS、dBTP 到底各量的是什么？三个数字别再用混","description":"整体响度、采样峰值、真峰值回答的是三个不同问题。混着用，就会出现「明明归一过了，听起来还是忽大忽小」。","inLanguage":"zh-CN","datePublished":"2026-12-02","dateModified":"2026-12-02","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/07.html","url":"https://audioforge-2b2.pages.dev/blog/07.html","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"]},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"LUFS、dBFS、dBTP 到底各量的是什么？三个数字别再用混","item":"https://audioforge-2b2.pages.dev/blog/07.html"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>LoudPipe</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#gallery">界面截图</a>
+      <a href="../alternatives.html">替代品对比</a>
+      <a href="../blog/">博客</a>
+      <a href="../#download">下载</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/07.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">响度 · LoudPipe</p>
+    <h1>LUFS、dBFS、dBTP 到底各量的是什么？三个数字别再用混</h1>
+    <p class="post-sub">整体响度、采样峰值、真峰值回答的是三个不同问题。混着用，就会出现「明明归一过了，听起来还是忽大忽小」。</p>
+    <p class="post-meta"><time datetime="2026-12-02">2026-12-02</time> · 约 1743 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/07.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><p>三个表，三个差一个字母的名字，音频交付里的大部分混乱就藏在这个缝里。一个文件可以精确落在 -16 LUFS 上，编码后依然削顶；也可以峰值只有 -1 dBFS，真峰值却超过 -1 dBTP。搞清楚哪个数字回答哪个问题，决定了一张检查表是真能用，还是只是看起来严谨。</p>
+<h2 id="s1">LUFS 量的是感知响度，不是电平</h2>
+<p>LUFS（相对满刻度的响度单位）是带感知加权的测量：先用 K 加权滤波近似人耳对不同频率的响应，再对功率做时间平均。所以两个采样峰值完全相同的文件，读数可以差 4 LU——一个是密集的混音，另一个只有一个瞬态和大量静音。</p>
+<p>它有三个时间窗，不能互换：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>指标</th><th>时间窗</th><th>用来做什么</th></tr></thead>
+<tbody>
+<tr><td>整体 Integrated</td><td>整段，带门限</td><td>交付目标值，平台归一就是按它算</td></tr>
+<tr><td>短期 Short-term</td><td>3 秒</td><td>定位某一段偏响或偏轻</td></tr>
+<tr><td>瞬时 Momentary</td><td>400 毫秒</td><td>实时监看；做交付判断太跳</td></tr>
+</tbody></table></div>
+<p>整体响度里的门限（gating）比多数人以为的更重要：相对门限以下的静音和极轻段落会被排除，所以长停顿多的文件不会因此被整体推高。如果两个工具报出的数差 2 LU，先查门限实现，再怀疑音频本身。</p>
+<h2 id="s2">dBFS 量的是采样电平，而且会对峰值撒谎</h2>
+<p>dBFS 就是文件里最大的采样值相对满刻度的比值。它精确、便宜，但对采样点之间发生的事完全无知。波形可以在两个采样点之间穿过 0 dBFS，而两个采样点本身都没到——这就是为什么一个读数是 -0.2 dBFS 的文件，播放时依然会失真。</p>
+<h2 id="s3">dBTP 量的是重建后的波形</h2>
+<p>真峰值（dBTP）会对信号做过采样（通常是 4 倍），估算重建出的模拟波形峰值。那才是真正打到转换器或是有损编码器上的峰值。采样峰值和真峰值通常差得不多，但在密集、明亮的内容上可以超过 1 dB——而这 1 dB 恰好就是你以为自己留着的余量。</p>
+<blockquote>如果这篇只带走一个习惯：母带卡 -1 dBTP，不是 -1 dBFS。代价是零点几 dB 的余量，收益是 MP3 和 AAC 编码不会把你推进削波。</blockquote>
+<h2 id="s4">目标值怎么选</h2>
+<p>目标值是约定，不是物理定律。真正重要的是整批用同一个，而且是对的目的地要的那个：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>交付场景</th><th>常见目标</th><th>峰值上限</th></tr></thead>
+<tbody>
+<tr><td>广播（EBU R128）</td><td>-23 LUFS</td><td>-1 dBTP</td></tr>
+<tr><td>有声书（ACX 口径）</td><td>-23 至 -18 dB RMS</td><td>-3 dBTP</td></tr>
+<tr><td>播客（Apple）</td><td>-16 LUFS 立体声</td><td>-1 dBTP</td></tr>
+<tr><td>流媒体音乐</td><td>-14 LUFS</td><td>-1 dBTP</td></tr>
+<tr><td>游戏语音 / 对白</td><td>-23 至 -19 LUFS</td><td>-1 dBTP</td></tr>
+</tbody></table></div>
+<p>注意有声书那一行：ACX 规定的是 RMS，不是 LUFS，而且峰值上限更严。RMS 不做加权，所以一个文件可以通过 RMS 检查，听感依然不匀。客户要求 ACX 合规时两个都测，并把 RMS 当约束，而不是质量目标。</p>
+<h2 id="s5">为什么归一过了还是忽大忽小</h2>
+<p>三个原因，按出现频率排：</p>
+<ol>
+<li><strong>素材本身的动态不同。</strong>归一只是把整个文件搬到目标值，不会压缩"某几章离话筒近了 12 dB"这种表演差异。第 3 章录得更近，对齐 LUFS 之后依然更响，因为频谱平衡变了。</li>
+<li><strong>内容不同，数字相同。</strong>一个 80% 是语音的文件和一个 40% 是静音的文件，都可以读作 -19 LUFS，听感完全不同。</li>
+<li><strong>先限幅再对齐响度。</strong>顺序反了，安静的文件会被无缘无故限幅。正确顺序是：先对齐响度，再限幅。</li>
+</ol>
+<h2 id="s6">十分钟能做完的测量流程</h2>
+<ol>
+<li>测每个文件的整体 LUFS，按列排序，看离散度而不是平均值。</li>
+<li>测真峰值，超过上限的直接拦下。</li>
+<li>数削波样本，必须为 0，这一条没有讨论空间。</li>
+<li>把章节时长和字符数对照，一本 40 分钟的书里出现 3 分钟的章节，是分章 bug，不是短章节。</li>
+<li>听每批的头 20 秒和尾 20 秒。表不会告诉你剪辑点放错了。</li>
+</ol>
+<h2 id="s7">LoudPipe 在这里做什么</h2>
+<p>LoudPipe 把整批对齐到 -23 / -19 / -16 LUFS，用 4 倍过采样做真峰值限制，真峰值不高于 -1 dBTP，实测偏差在 0.1 LU 以内。每一批还会输出 CSV / JSON / HTML 报告，逐文件给出 LUFS、真峰值、削波样本和 DC 偏移——上面五步从五个工具变成一次运行。</p>
+<p>相关阅读：<a href="05.html">有声书交付前必查的 7 个数字</a>、<a href="01.html">游戏语音为什么总被说忽大忽小</a>、<a href="09.html">各平台响度目标</a>。价格与 14 天试用见<a href="../#pricing">首页定价区</a>，与同类工具的差异见<a href="../alternatives.html">替代品对比</a>。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="06.html"><span>← 上一篇</span><strong>把 500 个文件的批处理写进 CI</strong></a><a class="post-nav-item next" href="08.html"><span>下一篇 →</span><strong>M4B 章节与元数据</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">LUFS 量的是感知响度，不是电平</a></li><li><a href="#s2">dBFS 量的是采样电平，而且会对峰值撒谎</a></li><li><a href="#s3">dBTP 量的是重建后的波形</a></li><li><a href="#s4">目标值怎么选</a></li><li><a href="#s5">为什么归一过了还是忽大忽小</a></li><li><a href="#s6">十分钟能做完的测量流程</a></li><li><a href="#s7">LoudPipe 在这里做什么</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
