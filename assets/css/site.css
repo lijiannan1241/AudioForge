@@ -243,9 +243,6 @@ img{max-width:100%;display:block}
 .price-card li{padding-left:20px;position:relative;margin:6px 0}
 .price-card li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
 .price-card .btn{margin-top:auto;width:100%}
-.price-after{margin-top:18px;background:var(--surface2);border:1px solid var(--line);
-  border-radius:12px;padding:14px 18px;font-size:13.6px;color:var(--muted)}
-.price-after b{color:var(--fg)}
 @media (max-width:900px){.price-grid{grid-template-columns:1fr}}
 
 /* ---------- answer block (GEO) ---------- */
