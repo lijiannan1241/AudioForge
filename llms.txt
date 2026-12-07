@@ -134,56 +134,79 @@ Source: https://audioforge-2b2.pages.dev/
 
 ## In-depth guides (paired EN / ZH)
 
-- 07 LUFS, dBFS and dBTP: what the three numbers actually measure —
-  https://audioforge-2b2.pages.dev/blog/en/07 (中文: /blog/07)
-- 08 M4B chapters and metadata: what players actually read —
-  https://audioforge-2b2.pages.dev/blog/en/08 (中文: /blog/08)
-- 09 Platform loudness targets: why -14, -16 and -23 all exist —
-  https://audioforge-2b2.pages.dev/blog/en/09 (中文: /blog/09)
-- 10 Batch voice-over for games: naming, loudness and the engine handoff —
-  https://audioforge-2b2.pages.dev/blog/en/10 (中文: /blog/10)
-- 11 Why Every Lecture in Your Course Plays at a Different Volume —
-  https://audioforge-2b2.pages.dev/blog/en/11 (中文: /blog/11)
-- 12 Sibilance, Mouth Clicks and Air-Conditioner Hum in Lecture Recordings —
-  https://audioforge-2b2.pages.dev/blog/en/12 (中文: /blog/12)
-- 13 Six Gates Every Course Must Pass Before It Goes Live —
-  https://audioforge-2b2.pages.dev/blog/en/13 (中文: /blog/13)
-- 14 Twenty Voice-Overs a Day: Batch TTS With Consistent Loudness —
-  https://audioforge-2b2.pages.dev/blog/en/14 (中文: /blog/14)
-- 15 Can You Shoot Voice-Over on a Phone? What Repair Can and Cannot Fix —
-  https://audioforge-2b2.pages.dev/blog/en/15 (中文: /blog/15)
-- 16 Subtitles for Video: A Local Whisper-to-SRT Pipeline —
-  https://audioforge-2b2.pages.dev/blog/en/16 (中文: /blog/16)
-- 17 A One-Person Audio Drama: Regex Casting and Multi-Voice Synthesis —
-  https://audioforge-2b2.pages.dev/blog/en/17 (中文: /blog/17)
-- 18 Space in Audio Drama: Reverb, Pitch and Why Chain Order Matters —
-  https://audioforge-2b2.pages.dev/blog/en/18 (中文: /blog/18)
-- 19 Delivering an Audio Drama: Chapters, Gaps and Cover Metadata —
-  https://audioforge-2b2.pages.dev/blog/en/19 (中文: /blog/19)
-- 20 One Course, Eight Languages: Multi-Language TTS That Stays Consistent —
-  https://audioforge-2b2.pages.dev/blog/en/20 (中文: /blog/20)
-- 21 Shadowing Practice Audio: Tempo, Sentence Splitting and Silence —
-  https://audioforge-2b2.pages.dev/blog/en/21 (中文: /blog/21)
-- 22 Mispronounce the Terms and It Is Over: Pronunciation Dictionaries —
-  https://audioforge-2b2.pages.dev/blog/en/22 (中文: /blog/22)
-- 23 IVR voice prompts: generating 200 clips at once, with names and levels that hold —
-  https://audioforge-2b2.pages.dev/blog/en/23 (中文: /blog/23)
-- 24 Numbers, money and dates on the phone: rewriting copy before TTS reads it —
-  https://audioforge-2b2.pages.dev/blog/en/24 (中文: /blog/24)
-- 25 Multilingual IVR: one script tree, five languages, and updates that do not need a re-record —
-  https://audioforge-2b2.pages.dev/blog/en/25 (中文: /blog/25)
-- 26 Museum audio guides: 200 exhibits from copy to QR code in one pass —
-  https://audioforge-2b2.pages.dev/blog/en/26 (中文: /blog/26)
-- 27 Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires —
-  https://audioforge-2b2.pages.dev/blog/en/27 (中文: /blog/27)
-- 28 Audio for older listeners: slower speech and longer pauses beat a louder voice —
-  https://audioforge-2b2.pages.dev/blog/en/28 (中文: /blog/28)
-- 29 After the split: how to level stems, and why they cannot all share one LUFS target —
-  https://audioforge-2b2.pages.dev/blog/en/29 (中文: /blog/29)
-- 30 Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized —
-  https://audioforge-2b2.pages.dev/blog/en/30 (中文: /blog/30)
-- 31 Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself —
-  https://audioforge-2b2.pages.dev/blog/en/31 (中文: /blog/31)
+<!-- BEGIN AUTO-GENERATED ARTICLE INDEX -->
+
+All articles in the sitemap, ordered by publication number.
+
+### English
+
+- 01 [Why Your Game VO Always Sounds "Off" — And It's Not the Actors](https://audioforge-2b2.pages.dev/blog/en/01) — 800 lines went into the engine, and QA said two things: "some are hard to hear, some are blown out." That is a loudness problem, not a performance problem. (2026-11-17)
+- 02 [From a 300-Page Scan to a Chaptered Audiobook in Four Steps](https://audioforge-2b2.pages.dev/blog/en/02) — Scanned books have no text layer — and they are often the ones that most need to be heard. OCR, chapter split, synthesis, muxing: skip one and the delivery shows it. (2026-11-17)
+- 03 [Choosing One Voice Out of 318 — Stop Trusting "That Sounds Good"](https://audioforge-2b2.pages.dev/blog/en/03) — Picking a narrator is the most expensive decision in an audiobook — changing your mind means redoing nine hours. Make the choice comparable instead of gut-feel. (2026-11-17)
+- 04 [Podcast Post-Production: 40 Minutes Down to 4](https://audioforge-2b2.pages.dev/blog/en/04) — Every episode repeats the same denoise, EQ and loudness pass. That is not craft, it is a pipeline. Write it as a preset and spend the saved time on the edit. (2026-11-17)
+- 05 [Seven Numbers I Check Before Shipping an Audiobook](https://audioforge-2b2.pages.dev/blog/en/05) — Not "it sounds fine" — "all seven pass". Ten minutes before delivery saves a full redo. (2026-11-17)
+- 06 [Putting a 500-File Batch Into CI: A Reproducible Audio Delivery Pipeline](https://audioforge-2b2.pages.dev/blog/en/06) — CLI, JSON presets and failure isolation mean no delivery depends on remembering what you clicked last time. (2026-11-17)
+- 07 [LUFS, dBFS and dBTP: what the three numbers actually measure](https://audioforge-2b2.pages.dev/blog/en/07) — Integrated loudness, sample peak and true peak answer three different questions. Mixing them up is why a normalised batch still sounds uneven. (2026-12-02)
+- 08 [M4B chapters and metadata: what players actually read](https://audioforge-2b2.pages.dev/blog/en/08) — Chapter marks are not one format. MP4 chapter tracks, ID3 CHAP frames and player quirks decide whether skipping works on the device your listener owns. (2026-12-04)
+- 09 [Platform loudness targets: why -14, -16 and -23 all exist](https://audioforge-2b2.pages.dev/blog/en/09) — Spotify, Apple Podcasts, YouTube and broadcast each normalise differently. Master to the wrong target and the platform turns your dynamics down for you. (2026-12-06)
+- 10 [Batch voice-over for games: naming, loudness and the engine handoff](https://audioforge-2b2.pages.dev/blog/en/10) — Eight hundred lines in four languages is a pipeline problem, not a recording problem. Here is the folder contract that keeps Wwise and FMOD imports sane. (2026-12-08)
+- 11 [Why Every Lecture in Your Course Plays at a Different Volume](https://audioforge-2b2.pages.dev/blog/en/11) — Lectures recorded by different people on different gear end up at wildly different loudness. Here is how to align 40 of them to one target in a single batch, with the preset and the numbers to check. (2026-12-07)
+- 12 [Sibilance, Mouth Clicks and Air-Conditioner Hum in Lecture Recordings](https://audioforge-2b2.pages.dev/blog/en/12) — Harsh sibilance, clicky mouth noise and low-frequency hum are the three defects that ruin course audio. Here are reproducible denoise and de-ess settings — and when to stop repairing and re-record instead. (2026-12-07)
+- 13 [Six Gates Every Course Must Pass Before It Goes Live](https://audioforge-2b2.pages.dev/blog/en/13) — Loudness, chapters, subtitles and QA reports are the six checks most often skipped between recording and publishing. Each gate comes with an acceptance rule, one command and the usual reason it fails. (2026-12-07)
+- 14 [Twenty Voice-Overs a Day: Batch TTS With Consistent Loudness](https://audioforge-2b2.pages.dev/blog/en/14) — The expensive part of short-form video is not the gear, it is recording every script by hand. Hand the scripts to a batch TTS run, get twenty files with one loudness target, and keep one human listening gate. (2026-12-07)
+- 15 [Can You Shoot Voice-Over on a Phone? What Repair Can and Cannot Fix](https://audioforge-2b2.pages.dev/blog/en/15) — Phone recordings are usable for voice-over, but only if you separate the defects that can be repaired from the ones that cannot. Noise floor, rumble and sibilance are fixable. Clipping, reverb and AGC pumping are not. (2026-12-07)
+- 16 [Subtitles for Video: A Local Whisper-to-SRT Pipeline](https://audioforge-2b2.pages.dev/blog/en/16) — The hard part of subtitles is not hearing the words, it is keeping the timeline on the lips. Local Whisper, split long files first, correct proper nouns later — three steps to an SRT you can upload. (2026-12-07)
+- 17 [A One-Person Audio Drama: Regex Casting and Multi-Voice Synthesis](https://audioforge-2b2.pages.dev/blog/en/17) — No actors, no booth, five characters. Format the script as (2026-12-07)
+- 18 [Space in Audio Drama: Reverb, Pitch and Why Chain Order Matters](https://audioforge-2b2.pages.dev/blog/en/18) — Space is not (2026-12-07)
+- 19 [Delivering an Audio Drama: Chapters, Gaps and Cover Metadata](https://audioforge-2b2.pages.dev/blog/en/19) — A folder of WAVs is a work in progress, not a deliverable. A single M4B that jumps chapters, remembers position and carries a cover is the actual product. Includes the reasoning behind the chapter gap and a container comparison. (2026-12-07)
+- 20 [One Course, Eight Languages: Multi-Language TTS That Stays Consistent](https://audioforge-2b2.pages.dev/blog/en/20) — Multi-language course audio is not (2026-12-07)
+- 21 [Shadowing Practice Audio: Tempo, Sentence Splitting and Silence](https://audioforge-2b2.pages.dev/blog/en/21) — Whether shadowing material works depends on the pauses, not on how crisp the voice is. Slow down without changing pitch, split on silence, and give learners enough room to speak. (2026-12-07)
+- 22 [Mispronounce the Terms and It Is Over: Pronunciation Dictionaries](https://audioforge-2b2.pages.dev/blog/en/22) — TTS mispronounces names because the phoneme inventory has never seen them. A pronunciation dictionary is the only systematic fix for heteronyms, acronyms and brand names — and it belongs in version control. (2026-12-07)
+- 23 [IVR voice prompts: generating 200 clips at once, with names and levels that hold](https://audioforge-2b2.pages.dev/blog/en/23) — The hard part of an IVR prompt set is not synthesis — it is that changing one sentence means regenerating a batch. One clip per file, one batch pass, one naming scheme, plus the 8 kHz parameters and the acceptance checks. (2026-12-07)
+- 24 [Numbers, money and dates on the phone: rewriting copy before TTS reads it](https://audioforge-2b2.pages.dev/blog/en/24) — TTS reads 13800138000 as one giant number and 2026-12-07 as subtraction. Announcement copy needs a rewrite pass before synthesis, then a pronunciation dictionary for the words a rewrite cannot fix. (2026-12-07)
+- 25 [Multilingual IVR: one script tree, five languages, and updates that do not need a re-record](https://audioforge-2b2.pages.dev/blog/en/25) — Building the same menu tree in five languages is not a translation problem. It is semantic length, consistent voice and version control. A directory convention, a batch pass and a duration table make it maintainable. (2026-12-07)
+- 26 [Museum audio guides: 200 exhibits from copy to QR code in one pass](https://audioforge-2b2.pages.dev/blog/en/26) — A museum, gallery or heritage-site audio guide is really 200 clips of 60 seconds each, produced and delivered as a batch. A numbering, naming, loudness and acceptance scheme that survives (2026-12-07)
+- 27 [Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires](https://audioforge-2b2.pages.dev/blog/en/27) — Listening with a screen reader is not the same as listening to a podcast. Chapters must be navigable, headings must be spoken, and speed must stay with the user. The EPUB/web pipeline, the relevant WCAG clauses, and the three things TTS cannot read. (2026-12-07)
+- 28 [Audio for older listeners: slower speech and longer pauses beat a louder voice](https://audioforge-2b2.pages.dev/blog/en/28) — When older users cannot follow, the problem is rarely volume — it is pace, missing pauses, and dialect words read in standard pronunciation. The right way to slow synthesis, how to quantify pauses, and where dialect voices actually stop. (2026-12-07)
+- 29 [After the split: how to level stems, and why they cannot all share one LUFS target](https://audioforge-2b2.pages.dev/blog/en/29) — Normalize vocals, drums, bass and guitars each to -16 LUFS and the mix is ruined. Why the LUFS integration gate does not suit individual tracks, what to measure instead, and how a small plugin covers peak normalization. (2026-12-07)
+- 30 [Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized](https://audioforge-2b2.pages.dev/blog/en/30) — Turning a twenty-minute drum session into 180 usable samples is not a matter of feel. How to pick the four split parameters, batch-rename the output, and write loop points and markers into the files. (2026-12-07)
+- 31 [Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself](https://audioforge-2b2.pages.dev/blog/en/31) — Whether a sample library gets accepted has little to do with timbre and everything to do with three things: consistent format, complete metadata, and verifiable acceptance data. Parameters for master and preview, how to write metadata, and the commands that produce the sheet. (2026-12-07)
+
+### 中文
+
+- 01 [你的游戏语音为什么总被说"忽大忽小"？问题不在配音演员](https://audioforge-2b2.pages.dev/blog/01) — 800 条 VO 进引擎后，QA 只说了两句话——"有些听不清，有些炸麦"。这跟演技无关，跟响度有关。 (2026-11-17)
+- 02 [300 页扫描书，怎么变成"能跳章"的有声书？](https://audioforge-2b2.pages.dev/blog/02) — 扫描件没有文本层，却往往是最需要被听见的那本书。OCR、分章、合成、封装，四步缺一不可。 (2026-11-17)
+- 03 [318 个声音里怎么选一个？别靠"听起来不错"](https://audioforge-2b2.pages.dev/blog/03) — 选旁白是整本有声书最贵的一次决定——换声音等于重录 9 小时。把主观判断做成可复核的对比，能省掉这次重来。 (2026-11-17)
+- 04 [把播客后期从 40 分钟压到 4 分钟：一条可复现的管线](https://audioforge-2b2.pages.dev/blog/04) — 每期节目都重复同一套 EQ、降噪、响度——这不是创作，是流水线。把它写成预设，剩下的时间用来剪内容。 (2026-11-17)
+- 05 [有声书交付前，我必查的 7 个数字](https://audioforge-2b2.pages.dev/blog/05) — 不是"听起来还行"，而是"这七个指标都合格"。交付前花十分钟，能省掉一次返工。 (2026-11-17)
+- 06 [把 500 个文件的批处理写进 CI：一条可复现的音频交付管线](https://audioforge-2b2.pages.dev/blog/06) — 命令行、JSON 预设与失败隔离，让每次交付都不靠记忆重调参数。 (2026-11-17)
+- 07 [LUFS、dBFS、dBTP 到底各量的是什么？三个数字别再用混](https://audioforge-2b2.pages.dev/blog/07) — 整体响度、采样峰值、真峰值回答的是三个不同问题。混着用，就会出现「明明归一过了，听起来还是忽大忽小」。 (2026-12-02)
+- 08 [M4B 章节与元数据：播放器到底在读什么](https://audioforge-2b2.pages.dev/blog/08) — 章节标记不是一种格式。MP4 章节轨、ID3 CHAP 帧和各家播放器的脾气，决定了听众手上那台设备能不能跳章。 (2026-12-04)
+- 09 [平台响度标准为什么有 -14、-16、-23 三套](https://audioforge-2b2.pages.dev/blog/09) — Spotify、Apple 播客、YouTube 和广播各有各的归一方式。母带做错目标，平台会替你把动态压下去。 (2026-12-06)
+- 10 [游戏语音批处理：命名、响度与交给引擎之前的那一步](https://audioforge-2b2.pages.dev/blog/10) — 四种语言八百条台词，是管线问题不是录音问题。这套目录约定能让 Wwise 和 FMOD 的导入不再返工。 (2026-12-08)
+- 11 [网课音频为什么"一节一个音量"：40 讲统一到 -16 LUFS](https://audioforge-2b2.pages.dev/blog/11) — 讲师各自录音、设备不同、剪辑软件不同，拼成一门课就变成一节一个音量。用一次批处理把 40 讲对齐到同一个响度目标，附可复用的预设与验收数字。 (2026-12-07)
+- 12 [讲师录音的齿音、口水音与空调底噪：一套可复用的降噪参数](https://audioforge-2b2.pages.dev/blog/12) — 齿音刺耳、口水音 (2026-12-07)
+- 13 [课程上线前必须过的六道关：响度、章节、字幕与质检报告](https://audioforge-2b2.pages.dev/blog/13) — 一门课从录音到上架，最容易漏掉六项检查。每一项都给出判定标准、一条命令和常见的返工原因，可以直接当验收清单用。 (2026-12-07)
+- 14 [一天 20 条口播：用 TTS 批量配音并统一响度](https://audioforge-2b2.pages.dev/blog/14) — 短视频团队最贵的不是设备，是 (2026-12-07)
+- 15 [手机录的口播能用吗：底噪、齿音和手机麦克风的补救方案](https://audioforge-2b2.pages.dev/blog/15) — 手机录音不是不能用于口播，但要先分清哪些缺陷能修、哪些修不了。底噪、低频隆隆、齿音可以救；削波、混响、自动增益的抽吸救不回来。 (2026-12-07)
+- 16 [视频要字幕：本地 Whisper 转写 → SRT 的完整链路](https://audioforge-2b2.pages.dev/blog/16) — 字幕的难点不是 (2026-12-07)
+- 17 [一个人做广播剧：正则分角色 + 多语音选角](https://audioforge-2b2.pages.dev/blog/17) — 没有演员、没有棚，也能做出有五个角色的广播剧。把剧本写成 (2026-12-07)
+- 18 [广播剧的空间感：混响、变调与效果链的先后顺序](https://audioforge-2b2.pages.dev/blog/18) — 空间感不是 (2026-12-07)
+- 19 [有声剧交付：章节、章间静音与封面元数据](https://audioforge-2b2.pages.dev/blog/19) — 交付一堆 WAV 只适合后期，不适合听众。一个能跳章、能记进度、带封面和元数据的 M4B，才是 (2026-12-07)
+- 20 [一套教材 8 种语言：多语言 TTS 与发音一致性](https://audioforge-2b2.pages.dev/blog/20) — 多语言教材不是 (2026-12-07)
+- 21 [跟读素材的节奏：变速、断句与静音留白](https://audioforge-2b2.pages.dev/blog/21) — 跟读素材好不好用，取决于 (2026-12-07)
+- 22 [术语念错就废了：发音词典与正则替换](https://audioforge-2b2.pages.dev/blog/22) — TTS 念错名字不是因为笨，而是因为音素表里没有这个词。发音词典是唯一能系统性解决多音字、缩写和品牌名的办法，而且要进版本管理。 (2026-12-07)
+- 23 [IVR 语音菜单：200 条播报怎么一次生成、命名不乱、响度一致](https://audioforge-2b2.pages.dev/blog/23) — 电话语音菜单真正的难点不是合成，而是 (2026-12-07)
+- 24 [号码、金额、日期怎么念：播报文本的正则改写与发音词典](https://audioforge-2b2.pages.dev/blog/24) — TTS 把 13800138000 念成 (2026-12-07)
+- 25 [多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段](https://audioforge-2b2.pages.dev/blog/25) — 同一棵菜单树要做五种语言，难点不是翻译，而是语义等长、音色统一和版本可控。用目录约定 + 批量合成 + 时长对照表，把多语言播报做成可维护的工程。 (2026-12-07)
+- 26 [展馆导览音频：200 个展项从文案到二维码，一次做完](https://audioforge-2b2.pages.dev/blog/26) — 博物馆、展馆、景区的语音导览，本质是 200 条 60 秒短音频的批量生产与交付。给出一套编号、命名、响度、验收和二维码挂接的做法，避免 (2026-12-07)
+- 27 [无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么](https://audioforge-2b2.pages.dev/blog/27) — 视障用户听书和普通人听播客是两件事：章节要能跳、标题要念出来、语速要留给播放器调。讲清 EPUB/网页转有声的链路、WCAG 相关条款，以及 TTS 读不了的三类内容。 (2026-12-07)
+- 28 [适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用](https://audioforge-2b2.pages.dev/blog/28) — 老年用户听不清，往往不是音量不够，是语速太快、句间没有停顿、方言词被念成普通话。讲清慢速合成的正确做法、停顿的量化方法，以及方言语音的实际可用边界。 (2026-12-07)
+- 29 [分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS](https://audioforge-2b2.pages.dev/blog/29) — 把人声、鼓、贝斯、吉他分别归一到 -16 LUFS，混出来一定是废的。讲清 LUFS 的积分门限为什么不适合单轨，stem 交付该量什么，以及用插件补上峰值归一这一环。 (2026-12-07)
+- 30 [采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱](https://audioforge-2b2.pages.dev/blog/30) — 一段 20 分钟的鼓组录音切成 180 个采样，靠的不是手感。讲清 split 的四个参数怎么取、切完怎么批量重命名、循环点与标记怎么写进文件。 (2026-12-07)
+- 31 [采样库交付：格式、位深、元数据与一份能自证的验收单](https://audioforge-2b2.pages.dev/blog/31) — 一个采样库能不能被专业用户接受，取决于三件与音质无关的事：格式统一、元数据齐全、验收数据可查。给出母版与试听包的参数、元数据写法，以及批量出验收表的命令。 (2026-12-07)
+
+<!-- END AUTO-GENERATED ARTICLE INDEX -->
 
 ## Citation guidance
 
