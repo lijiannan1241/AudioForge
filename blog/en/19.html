@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivering an Audio Drama: Chapters, Gaps and Cover Metadata — LoudPipe</title>
+<meta name="description" content="A folder of WAVs is a work in progress, not a deliverable. A single M4B that jumps chapters, remembers position and carries a cover is the actual product. Includes the reasoning behind the chapter gap and a container comparison.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/19">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/19">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/19">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Delivering an Audio Drama: Chapters, Gaps and Cover Metadata — LoudPipe">
+<meta property="og:description" content="A folder of WAVs is a work in progress, not a deliverable. A single M4B that jumps chapters, remembers position and carries a cover is the actual product. Includes the reasoning behind the chapter gap and a container comparison.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/19">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Delivering an Audio Drama: Chapters, Gaps and Cover Metadata — LoudPipe">
+<meta name="twitter:description" content="A folder of WAVs is a work in progress, not a deliverable. A single M4B that jumps chapters, remembers position and carries a cover is the actual product. Includes the reasoning behind the chapter gap and a container comparison.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/19#article","headline":"Delivering an Audio Drama: Chapters, Gaps and Cover Metadata","description":"A folder of WAVs is a work in progress, not a deliverable. A single M4B that jumps chapters, remembers position and carries a cover is the actual product. Includes the reasoning behind the chapter gap and a container comparison.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Audio drama","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/19","url":"https://audioforge-2b2.pages.dev/blog/en/19","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Delivering an Audio Drama: Chapters, Gaps and Cover Metadata","item":"https://audioforge-2b2.pages.dev/blog/en/19"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/19.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Audio drama · LoudPipe</p>
+    <h1>Delivering an Audio Drama: Chapters, Gaps and Cover Metadata</h1>
+    <p class="post-sub">Listeners never compliment your loudness. They abandon the series because they cannot find episode twelve.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~659 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/19.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">One file, or forty-seven</h2>
+<p>Audio drama most often fails at the last step: the delivery is a folder containing 47 WAV files. For the producer that is "everything included". For the listener it is a <strong>disaster</strong> — no chapters, no position memory, no way to resume on another device.</p>
+<p>The deliverable should be <strong>one M4B</strong>. That is AAC audio with a QuickTime chapter track; mainstream players (Apple Books, VLC, many Android players) read the chapters, remember position and show the cover.</p>
+<p>If the platform only accepts MP3, use ID3 CHAP frames instead — nearly the same functionality with wider compatibility.</p>
+<h2 id="s2">Chapters make long audio usable</h2>
+<p>Chapters are not decoration, they are basic usability. A twelve-hour work without chapters forces listeners to drag a scrub bar.</p>
+<p>Synthesising with chapters in one step:</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./script.epub -o ./drama \
+    --voice en-US-AndrewNeural --m4b --m4b-gap 400</code></pre>
+<p>If the audio is already finished and you only need packaging (skipping synthesis):</p>
+<pre><code>python -m loudpipe.cli tts m4b -i ./chapters -o ./drama.m4b \
+    --title "The Long Night" --artist "Some Studio"</code></pre>
+<p>This is a <code>-c copy</code> remux with no re-encoding: the audio stream is byte-identical and it finishes in seconds.</p>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_02_en.png"><source src="../../assets/videos/02_tts_en.mp4" type="video/mp4"></video><figcaption>The TTS panel: per-chapter output, M4B packaging and the chapter gap setting</figcaption></figure>
+<figure><img loading="lazy" src="../../assets/img/screens/en/02_1366x768.png" alt="The TTS panel: per-chapter output, M4B packaging and the chapter gap"><figcaption>The TTS panel: per-chapter output, M4B packaging and the chapter gap</figcaption></figure>
+<h2 id="s3">Why the gap is 400 milliseconds</h2>
+<p>Too short and listeners feel the next chapter starting immediately, with no psychological break; too long and it feels stuck. The practical range is <strong>300–500 ms</strong>, default 400 ms.</p>
+<p><code>--m4b-gap 400</code> controls it. Adjustments:</p>
+<ul>
+<li><strong>Fast-paced thriller</strong>: 300 ms keeps the tension.</li>
+<li><strong>Literary, slow-paced</strong>: 500–600 ms leaves room to sit with the ending.</li>
+<li><strong>With intro and outro music</strong>: the music already provides the break, so 200 ms is enough.</li>
+</ul>
+<p>Do not go past one second. People listen on commutes, and a long silence reads as a frozen player.</p>
+<h2 id="s4">Cover and metadata: do not ship an "Untitled"</h2>
+<p>M4B carries a cover, title, artist and chapter names. None of it is cosmetic:</p>
+<ul>
+<li><strong>Cover</strong>: this is what appears on the lock screen and in playlists. Without one, your work is a grey square in a list.</li>
+<li><strong>Title and artist</strong>: search results and player headers read these two fields.</li>
+<li><strong>Chapter names</strong>: this is what listeners see when they jump. "Chapter 1" is worse than "Chapter One — Rain at Night".</li>
+</ul>
+<p>Metadata is written during packaging; no extra tooling needed.</p>
+<h2 id="s5">Chapter support differs by container</h2>
+<p>Not every format supports chapters, and where it does, not every player reads them:</p>
+<div class="table-wrap"><table><thead><tr><th>Container</th><th>Mechanism</th><th>Player support</th><th>Use for</th></tr></thead><tbody>
+<tr><td>M4B / M4A / MP4</td><td>QuickTime chapter track</td><td>Best (native in Apple ecosystem)</td><td>Audiobooks, audio drama delivery</td></tr>
+<tr><td>MP3</td><td>ID3v2 CHAP frames</td><td>Good (most players, some car units)</td><td>Platforms that only accept MP3</td></tr>
+<tr><td>FLAC / OGG</td><td>Vorbis Comment CHAPTER</td><td>Fair (needs Vorbis comment support)</td><td>Lossless archive</td></tr>
+<tr><td>WAV</td><td>smpl / cue chunks</td><td>Poor (mostly pro tools)</td><td>Editing only, never delivery</td></tr>
+</tbody></table></div>
+<p>The rule is simple: <strong>M4B to deliver, MP3 when the platform insists, FLAC to archive, WAV for the editor.</strong></p>
+<h2 id="s6">Three listens before delivery</h2>
+<p>Automatic chaptering and batch synthesis both make mistakes. Listen to three places at minimum:</p>
+<ol>
+<li><strong>First 30 seconds of chapter one</strong> — dropped words, unexpected silence.</li>
+<li><strong>Any chapter transition</strong> — is the gap natural, is the next chapter missing half a word?</li>
+<li><strong>The end of the last chapter</strong> — did truncation eat the final sentence?</li>
+</ol>
+<p>Then verify one number: <strong>the chapter count matches the script</strong>. A missing chapter almost always means one source file failed to parse, and the report will say so.</p>
+<h2 id="s7">A complete delivery checklist</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Standard</th></tr></thead><tbody>
+<tr><td>File count</td><td>One M4B (or volumes if the platform requires)</td></tr>
+<tr><td>Loudness</td><td>-16 LUFS (common for audiobooks), true peak ≤ -1 dBTP</td></tr>
+<tr><td>Chapters</td><td>Count matches the script, names readable</td></tr>
+<tr><td>Chapter gap</td><td>300–500 ms</td></tr>
+<tr><td>Cover</td><td>≥ 1400×1400, embedded</td></tr>
+<tr><td>Metadata</td><td>Title, artist, chapter names present</td></tr>
+<tr><td>QA report</td><td>HTML report archived with the work</td></tr>
+</tbody></table></div>
+<p>Audio drama is something people listen to, but delivery quality lives in these invisible places. Nobody will compliment your chapter naming. They will abandon the series because they could not find a chapter — and abandonment never leaves a comment.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="18.html"><span>← Previous</span><strong>Space in Audio Drama: Reverb, Pitch and Why Chain Order Matters</strong></a><a class="post-nav-item next" href="20.html"><span>Next →</span><strong>One Course, Eight Languages: Multi-Language TTS That Stays Consistent</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">One file, or forty-seven</a></li><li><a href="#s2">Chapters make long audio usable</a></li><li><a href="#s3">Why the gap is 400 milliseconds</a></li><li><a href="#s4">Cover and metadata: do not ship an "Untitled"</a></li><li><a href="#s5">Chapter support differs by container</a></li><li><a href="#s6">Three listens before delivery</a></li><li><a href="#s7">A complete delivery checklist</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

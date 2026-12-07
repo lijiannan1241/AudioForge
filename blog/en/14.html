@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty Voice-Overs a Day: Batch TTS With Consistent Loudness — LoudPipe</title>
+<meta name="description" content="The expensive part of short-form video is not the gear, it is recording every script by hand. Hand the scripts to a batch TTS run, get twenty files with one loudness target, and keep one human listening gate.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/14">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/14">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/14">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Twenty Voice-Overs a Day: Batch TTS With Consistent Loudness — LoudPipe">
+<meta property="og:description" content="The expensive part of short-form video is not the gear, it is recording every script by hand. Hand the scripts to a batch TTS run, get twenty files with one loudness target, and keep one human listening gate.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/14">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Twenty Voice-Overs a Day: Batch TTS With Consistent Loudness — LoudPipe">
+<meta name="twitter:description" content="The expensive part of short-form video is not the gear, it is recording every script by hand. Hand the scripts to a batch TTS run, get twenty files with one loudness target, and keep one human listening gate.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/14#article","headline":"Twenty Voice-Overs a Day: Batch TTS With Consistent Loudness","description":"The expensive part of short-form video is not the gear, it is recording every script by hand. Hand the scripts to a batch TTS run, get twenty files with one loudness target, and keep one human listening gate.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Short video","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/14","url":"https://audioforge-2b2.pages.dev/blog/en/14","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Twenty Voice-Overs a Day: Batch TTS With Consistent Loudness","item":"https://audioforge-2b2.pages.dev/blog/en/14"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/14.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Short video · LoudPipe</p>
+    <h1>Twenty Voice-Overs a Day: Batch TTS With Consistent Loudness</h1>
+    <p class="post-sub">The hard part of batch voice-over is not synthesis. It is making twenty files sound like one voice, in one booth.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~805 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/14.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">When to use TTS, and when not to</h2>
+<p>Set the boundary first, so you do not waste a week.</p>
+<p><strong>Good fit</strong>: explainers, product walkthroughs, listicles, scripted voice-over, multilingual versions, and A/B tests where the copy changes weekly. In these, the script leads and the voice is a carrier.</p>
+<p><strong>Bad fit</strong>: personality-led channels, drama that needs emotional range, dialect jokes, anything that depends on improvisation. TTS pronounces correctly; it cannot perform *a person*.</p>
+<p>A practical test: if the audience remembers the content, use TTS. If the audience remembers the person, record it yourself.</p>
+<h2 id="s2">Turn scripts into a batch</h2>
+<p>The batch entry point is a directory or a zip, one script per file:</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./scripts -o ./voiceover --voice zh-CN-XiaoxiaoNeural</code></pre>
+<p>Put twenty txt (or md/docx) files in <code>./scripts</code> and you get twenty audio files, names inherited. Three details decide whether the rest of the day goes smoothly:</p>
+<ul>
+<li><strong>One script per file.</strong> Stuffing twenty scripts into one txt produces a single eight-minute file, and splitting it costs more than re-recording.</li>
+<li><strong>The filename prefix is the sort order.</strong> <code>01_intro.txt</code>, <code>02_tips.txt</code>, and the output stays ordered.</li>
+<li><strong>No stage directions in the copy.</strong> <code>(pause)</code> or <code>[sfx]</code> will be read aloud. Use punctuation for pauses.</li>
+</ul>
+<p>If the copy contains ambiguous characters or brand names, build a pronunciation dictionary first — otherwise all twenty files will be wrong in exactly the same way:</p>
+<pre><code>python -m loudpipe.cli dict init -o my.json
+python -m loudpipe.cli dict check -f my.json -t "LoudPipe normalises to -16 LUFS"</code></pre>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_02_en.png"><source src="../../assets/videos/02_tts_en.mp4" type="video/mp4"></video><figcaption>The TTS panel: batch directory, voice picker, pronunciation dictionary and resume on one screen</figcaption></figure>
+<h2 id="s3">Pick one voice and freeze it</h2>
+<p>LoudPipe ships 300+ voices across 70+ languages, loaded at startup. Do not choose from a list of names — run an A/B:</p>
+<pre><code>python -m loudpipe.cli tts ab -t "A representative line, with 30% and a brand name in it." \
+    -v en-US-AvaNeural,en-US-AndrewNeural,en-US-EmmaNeural -o ./ab</code></pre>
+<p>The A/B synthesises the same text with several voices, <strong>aligns loudness first</strong> (default -16 LUFS) and lets you switch at the same position. Comparing voices at different loudness is meaningless: the ear reads "louder" as "better".</p>
+<p>Once chosen, write the voice name into your script or preset and <strong>do not change it across a series</strong>. Change it once and the audience notices a different person.</p>
+<figure><img loading="lazy" src="../../assets/img/screens/en/03_1366x768.png" alt="Voice library: 318 voices filterable by language and gender, previews cached"><figcaption>Voice library: 318 voices filterable by language and gender, previews cached</figcaption></figure>
+<h2 id="s4">Synthesis is only half the job</h2>
+<p>TTS output does not automatically match short-video platform habits. The common target is around <strong>-14 LUFS</strong> with true peak at -1 dBTP. Run the batch through the loudness pipeline:</p>
+<pre><code>python -m loudpipe.cli run -p podcast_16_lufs -i ./voiceover -o ./final \
+    --format m4a --audio-codec aac --audio-bitrate 128k -j 4 --retries 2</code></pre>
+<p>For a strict -14 target, run <code>analyze --target -14</code> first to see where you are, then decide between a global gain change and a different preset. <strong>Consistency across the twenty matters more than the absolute number</strong> — a viewer scrolling three clips in a row hears inconsistency immediately.</p>
+<h2 id="s5">Resume: what if one of twenty fails</h2>
+<p>The common failure is not "everything broke", it is "number 13 is stuck". Re-running the whole batch is the wasteful answer. Synthesis is chunked by sentence with checkpoints:</p>
+<ul>
+<li>completed chunks are not re-synthesised;</li>
+<li>failed chunks retry on their own with backoff;</li>
+<li>after an interruption, a re-run only fills the gaps.</li>
+</ul>
+<p>A three-minute script is a few dozen chunks, so getting stuck on the last one costs almost nothing to recover.</p>
+<h2 id="s6">Cloud engines versus local: choose by sensitivity</h2>
+<p>By default LoudPipe uses the Edge speech service — free, no key. For higher quality or stability you can switch to Azure, OpenAI or ElevenLabs by pasting your own key in settings; the CLI accepts <code>--engine</code> too.</p>
+<p><strong>Know the trade-off</strong>: cloud engines send the text to the provider, bill per character, and OpenAI/ElevenLabs do not support pitch (rate is only approximated). For unreleased scripts, NDA material or internal training content, <strong>use the offline path</strong>. Do not trade confidentiality for a slightly nicer timbre.</p>
+<h2 id="s7">The last gate is a human listen</h2>
+<p>Synthesis plus batch processing guarantees that everything is *correct*. It does not guarantee that everything is *good*. Before publishing, listen for three things:</p>
+<ol>
+<li><strong>Numbers and units</strong> — does <code>30%</code>, <code>1.5x</code>, <code>2026</code> read the way a person would say it?</li>
+<li><strong>Proper nouns</strong> — brand names, people, acronyms; are any of them pronounced as a different word?</li>
+<li><strong>Sentence endings</strong> — batch synthesis tends to rush or drag the last few words, which is what makes it sound inhuman.</li>
+</ol>
+<p>Listening to twenty clips takes about twenty minutes. That is far cheaper than learning from the comments that a word was mispronounced.</p>
+<p>Twenty voice-overs a day is not about typing speed. It is about turning script → synthesis → loudness → naming → listen into a fixed pipeline. Once the pipeline is stable, more volume just means waiting a few more minutes.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="13.html"><span>← Previous</span><strong>Six Gates Every Course Must Pass Before It Goes Live</strong></a><a class="post-nav-item next" href="15.html"><span>Next →</span><strong>Can You Shoot Voice-Over on a Phone? What Repair Can and Cannot Fix</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">When to use TTS, and when not to</a></li><li><a href="#s2">Turn scripts into a batch</a></li><li><a href="#s3">Pick one voice and freeze it</a></li><li><a href="#s4">Synthesis is only half the job</a></li><li><a href="#s5">Resume: what if one of twenty fails</a></li><li><a href="#s6">Cloud engines versus local: choose by sensitivity</a></li><li><a href="#s7">The last gate is a human listen</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

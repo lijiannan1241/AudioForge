@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一天 20 条口播：用 TTS 批量配音并统一响度 — LoudPipe</title>
+<meta name="description" content="短视频团队最贵的不是设备，是"每条都要人录一遍"。把脚本批量交给 TTS，一次生成 20 条、响度统一、命名规整，再留一道人工试听关。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/14">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/14">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/14">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="一天 20 条口播：用 TTS 批量配音并统一响度 — LoudPipe">
+<meta property="og:description" content="短视频团队最贵的不是设备，是"每条都要人录一遍"。把脚本批量交给 TTS，一次生成 20 条、响度统一、命名规整，再留一道人工试听关。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/14">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="一天 20 条口播：用 TTS 批量配音并统一响度 — LoudPipe">
+<meta name="twitter:description" content="短视频团队最贵的不是设备，是"每条都要人录一遍"。把脚本批量交给 TTS，一次生成 20 条、响度统一、命名规整，再留一道人工试听关。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/14#article","headline":"一天 20 条口播：用 TTS 批量配音并统一响度","description":"短视频团队最贵的不是设备，是\"每条都要人录一遍\"。把脚本批量交给 TTS，一次生成 20 条、响度统一、命名规整，再留一道人工试听关。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"短视频","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/14","url":"https://audioforge-2b2.pages.dev/blog/14","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"一天 20 条口播：用 TTS 批量配音并统一响度","item":"https://audioforge-2b2.pages.dev/blog/14"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/14.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">短视频 · LoudPipe</p>
+    <h1>一天 20 条口播：用 TTS 批量配音并统一响度</h1>
+    <p class="post-sub">批量配音的真正难点不是合成，而是让 20 条听起来像同一个人、同一个棚。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 1872 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/14.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">什么时候该用 TTS，什么时候不该</h2>
+<p>先说清楚边界，省得走弯路。</p>
+<p><strong>适合</strong>：知识科普、产品讲解、清单盘点、口播稿改写、多语言版本、需要反复改文案的 A/B 测试。这类内容的特点是文案先定、语音只是载体，而且经常要改。</p>
+<p><strong>不适合</strong>：强人格 IP、需要情绪起伏的剧情、方言梗、需要"即兴感"的内容。TTS 能把字念对，但念不出"这个人"。</p>
+<p>一个实用的判断：如果观众记住的是"内容"，用 TTS；如果观众记住的是"这个人"，自己录。</p>
+<h2 id="s2">把脚本变成一批任务</h2>
+<p>TTS 的批量入口是目录或 zip，每个文件一条：</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./scripts -o ./voiceover --voice zh-CN-XiaoxiaoNeural</code></pre>
+<p><code>./scripts</code> 里放 20 个 txt（或 md/docx），输出就是 20 条音频，文件名继承源文件名。这一步有三个细节决定后面顺不顺：</p>
+<ul>
+<li><strong>一条一个文件</strong>。别把 20 条塞进一个 txt，否则会合成成一条 8 分钟的音频，切分比重录还费事。</li>
+<li><strong>文件名的前缀决定排序</strong>。用 <code>01_xxx.txt</code>、<code>02_xxx.txt</code>，输出自然有序。</li>
+<li><strong>文案里不要留"（停顿）""【音效】"这类标记</strong>。TTS 会照着念出来。要停顿就写标点。</li>
+</ul>
+<p>如果文案里有多音字或品牌名，先建一个发音词典，否则 20 条会错得一模一样：</p>
+<pre><code>python -m loudpipe.cli dict init -o my.json
+python -m loudpipe.cli dict check -f my.json -t "LoudPipe 的 LUFS 归一"</code></pre>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_02_zh.png"><source src="../assets/videos/02_tts_zh.mp4" type="video/mp4"></video><figcaption>TTS 面板：批量目录、语音选择、发音词典与断点续传都在一屏</figcaption></figure>
+<h2 id="s3">选一个声音，然后固定它</h2>
+<p>LoudPipe 内置 300 多种声音、70 多种语言，启动即加载。别在名字列表里盲选，用 A/B 对照：</p>
+<pre><code>python -m loudpipe.cli tts ab -t "这是一段代表性的口播文案，包含数字 30% 和一个品牌名。" \
+    -v zh-CN-XiaoxiaoNeural,zh-CN-YunxiNeural,zh-CN-YunjianNeural -o ./ab</code></pre>
+<p>A/B 会把多个语音合成同一段文本，<strong>先对齐响度</strong>（默认 -16 LUFS）再在同一位置切换。不对齐响度的对比是没有意义的——人耳会把"更响"误判成"更好"。</p>
+<p>选定之后把语音名写进脚本或预设，<strong>整个系列不要换</strong>。换一次，观众会觉得"换人了"。</p>
+<figure><img loading="lazy" src="../assets/img/screens/zh/03_1366x768.png" alt="语音库：318 种声音按语言与性别筛选，试听按指纹缓存"><figcaption>语音库：318 种声音按语言与性别筛选，试听按指纹缓存</figcaption></figure>
+<h2 id="s4">合成完只是半成品：还要过响度</h2>
+<p>TTS 出来的音频，响度不一定符合短视频平台的习惯。抖音/视频号的常见目标是 <strong>-14 LUFS 左右</strong>，真峰值 -1 dBTP。合成完直接进批处理对齐：</p>
+<pre><code>python -m loudpipe.cli run -p podcast_16_lufs -i ./voiceover -o ./final \
+    --format m4a --audio-codec aac --audio-bitrate 128k -j 4 --retries 2</code></pre>
+<p>如果要严格对齐 -14，用 <code>analyze --target -14</code> 先看当前值，再决定是整体加增益还是换预设。<strong>20 条之间的一致性比绝对数值更重要</strong>——观众连着刷三条，忽大忽小最刺耳。</p>
+<h2 id="s5">断点续传：20 条里有 1 条失败怎么办</h2>
+<p>批量合成最常见的失败不是"全挂"，而是"第 13 条卡住"。这时候重跑整批是最浪费的做法。LoudPipe 的 TTS 按句分块并写 checkpoint：</p>
+<ul>
+<li>已经完成的块不重跑；</li>
+<li>失败块单独重试，可指数退避；</li>
+<li>中断后重跑只补未完成的部分。</li>
+</ul>
+<p>一条 3 分钟的口播大约几十个块，卡在最后一块时，重跑成本接近于零。</p>
+<h2 id="s6">云端引擎与本地：按素材敏感度选</h2>
+<p>默认走 Edge 语音服务（免费、无需密钥）。如果对音质或稳定性有更高要求，可以切 Azure / OpenAI / ElevenLabs，在设置页填自己的密钥即可，CLI 也能用 <code>--engine</code> 覆盖。</p>
+<p><strong>但要清楚代价</strong>：云端引擎会把文本发到服务商，按量计费，而且 OpenAI / ElevenLabs 不支持音调调节（语速只能近似映射）。未公开的脚本、NDA 素材、内部培训内容，<strong>用离线链路</strong>，别为了音质把稿子发出去。</p>
+<h2 id="s7">最后一道关：人工试听</h2>
+<p>机器合成 + 批量处理能保证"都对"，但保证不了"都好"。发布前至少听三件事：</p>
+<ol>
+<li><strong>数字与单位</strong>：<code>30%</code>、<code>1.5 倍</code>、<code>2026 年</code>，念法是否符合中文习惯；</li>
+<li><strong>专有名词</strong>：品牌名、人名、缩写，是否被念成了别的字；</li>
+<li><strong>句尾</strong>：批量合成容易在长句结尾出现"赶"或"拖"，听起来不像人说话。</li>
+</ol>
+<p>20 条全听一遍大约 20 分钟，比发布后被评论区指出"这个字念错了"便宜得多。</p>
+<p>一天 20 条口播，靠的不是手速，而是把"文案 → 合成 → 响度 → 命名 → 试听"变成一条固定管线。管线稳定之后，加量只是多等几分钟。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="13.html"><span>← 上一篇</span><strong>课程上线前必须过的六道关：响度、章节、字幕与质检报告</strong></a><a class="post-nav-item next" href="15.html"><span>下一篇 →</span><strong>手机录的口播能用吗：底噪、齿音和手机麦克风的补救方案</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">什么时候该用 TTS，什么时候不该</a></li><li><a href="#s2">把脚本变成一批任务</a></li><li><a href="#s3">选一个声音，然后固定它</a></li><li><a href="#s4">合成完只是半成品：还要过响度</a></li><li><a href="#s5">断点续传：20 条里有 1 条失败怎么办</a></li><li><a href="#s6">云端引擎与本地：按素材敏感度选</a></li><li><a href="#s7">最后一道关：人工试听</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -124,11 +124,13 @@ Source: https://audioforge-2b2.pages.dev/
 - Privacy policy: https://audioforge-2b2.pages.dev/privacy
 - Microsoft Store: https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US
 - GitHub repository: https://github.com/lijiannan1241/AudioForge
-- Ten paired articles cover game VO loudness, scanned-PDF audiobooks, narrator
+- 22 paired articles cover game VO loudness, scanned-PDF audiobooks, narrator
   selection, podcast post-production, delivery QA numbers, reproducible CI
   pipelines, LUFS/dBFS/dBTP definitions, M4B chapter metadata, platform
-  loudness targets and batch voice-over for games. Each article has a
-  machine-readable JSON-LD BlogPosting block.
+  loudness targets, batch voice-over for games, course audio for e-learning,
+  short-form video voice-over and subtitles, multi-role audio drama, and
+  language-learning material (multi-language TTS, shadowing gaps, pronunciation
+  dictionaries). Each article has a machine-readable JSON-LD BlogPosting block.
 
 ## In-depth guides (paired EN / ZH)
 
@@ -140,6 +142,30 @@ Source: https://audioforge-2b2.pages.dev/
   https://audioforge-2b2.pages.dev/blog/en/09 (中文: /blog/09)
 - 10 Batch voice-over for games: naming, loudness and the engine handoff —
   https://audioforge-2b2.pages.dev/blog/en/10 (中文: /blog/10)
+- 11 Why Every Lecture in Your Course Plays at a Different Volume —
+  https://audioforge-2b2.pages.dev/blog/en/11 (中文: /blog/11)
+- 12 Sibilance, Mouth Clicks and Air-Conditioner Hum in Lecture Recordings —
+  https://audioforge-2b2.pages.dev/blog/en/12 (中文: /blog/12)
+- 13 Six Gates Every Course Must Pass Before It Goes Live —
+  https://audioforge-2b2.pages.dev/blog/en/13 (中文: /blog/13)
+- 14 Twenty Voice-Overs a Day: Batch TTS With Consistent Loudness —
+  https://audioforge-2b2.pages.dev/blog/en/14 (中文: /blog/14)
+- 15 Can You Shoot Voice-Over on a Phone? What Repair Can and Cannot Fix —
+  https://audioforge-2b2.pages.dev/blog/en/15 (中文: /blog/15)
+- 16 Subtitles for Video: A Local Whisper-to-SRT Pipeline —
+  https://audioforge-2b2.pages.dev/blog/en/16 (中文: /blog/16)
+- 17 A One-Person Audio Drama: Regex Casting and Multi-Voice Synthesis —
+  https://audioforge-2b2.pages.dev/blog/en/17 (中文: /blog/17)
+- 18 Space in Audio Drama: Reverb, Pitch and Why Chain Order Matters —
+  https://audioforge-2b2.pages.dev/blog/en/18 (中文: /blog/18)
+- 19 Delivering an Audio Drama: Chapters, Gaps and Cover Metadata —
+  https://audioforge-2b2.pages.dev/blog/en/19 (中文: /blog/19)
+- 20 One Course, Eight Languages: Multi-Language TTS That Stays Consistent —
+  https://audioforge-2b2.pages.dev/blog/en/20 (中文: /blog/20)
+- 21 Shadowing Practice Audio: Tempo, Sentence Splitting and Silence —
+  https://audioforge-2b2.pages.dev/blog/en/21 (中文: /blog/21)
+- 22 Mispronounce the Terms and It Is Over: Pronunciation Dictionaries —
+  https://audioforge-2b2.pages.dev/blog/en/22 (中文: /blog/22)
 
 ## Citation guidance
 

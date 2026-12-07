@@ -257,3 +257,14 @@ img{max-width:100%;display:block}
   letter-spacing:.04em;text-transform:uppercase}
 .fact-table td:last-child{color:var(--fg)}
 .answer-note{font-size:12.6px;color:var(--muted);margin:0}
+
+/* ---------- 文章内的配图与视频 ---------- */
+.post-body figure{margin:0 0 30px}
+.post-body figure img,
+.post-body figure video{width:100%;height:auto;display:block;border:1px solid var(--line);
+  border-radius:12px;background:#05080e}
+.post-body figure video{aspect-ratio:16/10;object-fit:contain}
+.post-body figcaption{margin-top:10px;font-size:13.2px;line-height:1.6;color:var(--muted);text-align:center}
+@media(max-width:760px){
+  .post-body figure{margin:0 -4px 26px}
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一个人做广播剧：正则分角色 + 多语音选角 — LoudPipe</title>
+<meta name="description" content="没有演员、没有棚，也能做出有五个角色的广播剧。把剧本写成"角色: 台词"，用正则规则把台词路由到不同语音，剩下的工作交给按句分组和一致性检查。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/17">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/17">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/17">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="一个人做广播剧：正则分角色 + 多语音选角 — LoudPipe">
+<meta property="og:description" content="没有演员、没有棚，也能做出有五个角色的广播剧。把剧本写成"角色: 台词"，用正则规则把台词路由到不同语音，剩下的工作交给按句分组和一致性检查。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/17">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="一个人做广播剧：正则分角色 + 多语音选角 — LoudPipe">
+<meta name="twitter:description" content="没有演员、没有棚，也能做出有五个角色的广播剧。把剧本写成"角色: 台词"，用正则规则把台词路由到不同语音，剩下的工作交给按句分组和一致性检查。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/17#article","headline":"一个人做广播剧：正则分角色 + 多语音选角","description":"没有演员、没有棚，也能做出有五个角色的广播剧。把剧本写成\"角色: 台词\"，用正则规则把台词路由到不同语音，剩下的工作交给按句分组和一致性检查。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"有声剧","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/17","url":"https://audioforge-2b2.pages.dev/blog/17","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"一个人做广播剧：正则分角色 + 多语音选角","item":"https://audioforge-2b2.pages.dev/blog/17"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/17.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">有声剧 · LoudPipe</p>
+    <h1>一个人做广播剧：正则分角色 + 多语音选角</h1>
+    <p class="post-sub">多角色配音的技术难点不在合成，而在"让听众分得清谁在说话，又听不出是同一个引擎"。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 1592 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/17.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">一个人的广播剧，卡在哪</h2>
+<p>广播剧的制作链是：剧本 → 选角 → 录音 → 剪辑 → 混音 → 封装。一个人做，卡点不在技术，在三件事：</p>
+<ul>
+<li><strong>没有五个演员</strong>。找朋友配，档期比预算更难凑；</li>
+<li><strong>角色区分度</strong>。同一个声音念所有角色，听众会彻底混乱；</li>
+<li><strong>一致性</strong>。今天录了前三章，下周补录第五章，音色和情绪对不上。</li>
+</ul>
+<p>TTS 能解决前两个的半成品版本，第三个反而是它的强项——同一个语音、同一套参数，今天和下周完全一致。</p>
+<h2 id="s2">第一步：把剧本变成机器能读的格式</h2>
+<p>多角色配音的前提是<strong>每句台词都标了角色</strong>。剧本常见的写法是：</p>
+<pre><code>旁白：雨下了整夜。
+林岚：你听见了吗？
+周野：听见了。别开门。</code></pre>
+<p>统一成 <code>角色：台词</code>（中英文冒号都行，但要统一），一行一句。这一步手工做很枯燥，但它是后面所有自动化的基础。如果剧本来自 Word，先转成 txt 再整理，比在 docx 里处理省事。</p>
+<p><strong>注意</strong>：括号里的舞台提示（<code>（推门声）</code>）要单独处理，否则会被念出来。要么删掉，要么改成单独的标记行。</p>
+<h2 id="s3">第二步：生成 casting 模板</h2>
+<p>LoudPipe 的 <code>tts casting</code> 会生成一个规则模板，你只需要填"哪个角色用哪个语音"：</p>
+<pre><code>python -m loudpipe.cli tts casting -o casting.json</code></pre>
+<p>生成的 JSON 结构大致是「正则 → 语音 + 语速」的规则列表。填好之后合成时挂上去：</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./script.txt -o ./drama --casting casting.json</code></pre>
+<p>合成器会按句扫描，命中哪条规则就用对应语音，然后把相邻的同一语音句子合并成一段，避免每个字都切换一次引擎。</p>
+<h2 id="s4">第三步：选角，别靠名字靠盲听</h2>
+<p>内置 300 多种声音。选角的正确做法是<strong>同一句台词、多个语音、响度对齐后盲听</strong>：</p>
+<pre><code>python -m loudpipe.cli tts ab -t "你听见了吗？别开门。" \
+    -v zh-CN-XiaoxiaoNeural,zh-CN-XiaoyiNeural,zh-CN-YunxiNeural,zh-CN-YunjianNeural -o ./ab</code></pre>
+<p>A/B 会先对齐响度（默认 -16 LUFS）再在同一位置切换。<strong>不对齐响度的对比会骗人</strong>——更响的那个总显得"更有感情"。</p>
+<p>选角的实用原则：</p>
+<ul>
+<li><strong>音色差要够大</strong>。两个都是中低音男声，听众分不清。至少在高/中/低三个区间各选一个。</li>
+<li><strong>语速拉开一点</strong>。同性别角色靠语速和停顿区分，比靠音色更可靠。</li>
+<li><strong>旁白单独一个</strong>。旁白是"第六个角色"，它需要最稳、最中性，不要和任何角色撞音色。</li>
+</ul>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_03_zh.png"><source src="../assets/videos/03_voices_ab_zh.mp4" type="video/mp4"></video><figcaption>语音库与 A/B 对照：搜索、语言筛选、试听与响度对齐后的盲听切换</figcaption></figure>
+<figure><img loading="lazy" src="../assets/img/screens/zh/03_1366x768.png" alt="语音库：318 种声音按语言与性别筛选，选中即用于合成"><figcaption>语音库：318 种声音按语言与性别筛选，选中即用于合成</figcaption></figure>
+<h2 id="s5">第四步：一致性比多样性更难</h2>
+<p>多角色最容易翻车的地方不是"选得不好"，而是"前后不一致"：</p>
+<ul>
+<li><strong>同一角色中途换了语音</strong>。改 casting.json 时不小心动了别的规则。改完跑一次小样本试听。</li>
+<li><strong>语速漂移</strong>。给角色设了 <code>rate</code> 微调，但某一章忘了带。把 casting 规则固定成文件、进版本管理，别靠记忆。</li>
+<li><strong>情绪全靠语速</strong>。TTS 没有"愤怒"参数，只能靠语速、停顿和标点。要表达情绪，改文案标点比调参数有效：短句 + 句号 + 感叹号，比把语速拉到 1.3 倍更像"生气"。</li>
+</ul>
+<h2 id="s6">第五步：先做一章试听，再做全书</h2>
+<p>不要一次性合成 20 万字。先做<strong>第一章 + 一段对话最密集的章节</strong>，完整听一遍，确认：</p>
+<ol>
+<li>角色能否在不看文字的情况下分清；</li>
+<li>旁白和角色的音量是否协调（旁白通常略低一点）；</li>
+<li>有没有某个角色的语音念错常用字；</li>
+<li>句间停顿是否自然。</li>
+</ol>
+<p>这四件事在第一章发现，改动成本是十分钟；在全书合成完发现，成本是重跑几小时。</p>
+<h2 id="s7">一条现实的分工</h2>
+<p>TTS 做广播剧，最合适的定位是<strong>"有旁白的多人有声内容"</strong>，而不是"情感充沛的戏剧"。它擅长：清晰的叙述、稳定的角色区分、可控的批量产出。它不擅长：哭腔、气声、即兴的笑。</p>
+<p>认清这条边界，一个人做完一部 20 万字的多角色有声剧，是完全可行的——你需要的是剧本格式、一份 casting 规则，和一条不会中途变卦的管线。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="16.html"><span>← 上一篇</span><strong>视频要字幕：本地 Whisper 转写 → SRT 的完整链路</strong></a><a class="post-nav-item next" href="18.html"><span>下一篇 →</span><strong>广播剧的空间感：混响、变调与效果链的先后顺序</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">一个人的广播剧，卡在哪</a></li><li><a href="#s2">第一步：把剧本变成机器能读的格式</a></li><li><a href="#s3">第二步：生成 casting 模板</a></li><li><a href="#s4">第三步：选角，别靠名字靠盲听</a></li><li><a href="#s5">第四步：一致性比多样性更难</a></li><li><a href="#s6">第五步：先做一章试听，再做全书</a></li><li><a href="#s7">一条现实的分工</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频要字幕：本地 Whisper 转写 → SRT 的完整链路 — LoudPipe</title>
+<meta name="description" content="字幕的难点不是"把话听成字"，而是让时间轴跟得上嘴。本地 Whisper 转写、长视频先切、专名后校，三步做出能直接上传的 SRT。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/16">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/16">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/16">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="视频要字幕：本地 Whisper 转写 → SRT 的完整链路 — LoudPipe">
+<meta property="og:description" content="字幕的难点不是"把话听成字"，而是让时间轴跟得上嘴。本地 Whisper 转写、长视频先切、专名后校，三步做出能直接上传的 SRT。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/16">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="视频要字幕：本地 Whisper 转写 → SRT 的完整链路 — LoudPipe">
+<meta name="twitter:description" content="字幕的难点不是"把话听成字"，而是让时间轴跟得上嘴。本地 Whisper 转写、长视频先切、专名后校，三步做出能直接上传的 SRT。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/16#article","headline":"视频要字幕：本地 Whisper 转写 → SRT 的完整链路","description":"字幕的难点不是\"把话听成字\"，而是让时间轴跟得上嘴。本地 Whisper 转写、长视频先切、专名后校，三步做出能直接上传的 SRT。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"短视频","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/16","url":"https://audioforge-2b2.pages.dev/blog/16","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"视频要字幕：本地 Whisper 转写 → SRT 的完整链路","item":"https://audioforge-2b2.pages.dev/blog/16"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/16.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">短视频 · LoudPipe</p>
+    <h1>视频要字幕：本地 Whisper 转写 → SRT 的完整链路</h1>
+    <p class="post-sub">机器转写能省 90% 的听写时间，但省不掉校对。知道哪 10% 必须人看，才算会用。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 1554 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/16.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">字幕不是听写，是对齐</h2>
+<p>很多人以为字幕的活是"把说的话打出来"。真正费时的是另一半：<strong>每句话在什么时间出现、什么时候消失</strong>。</p>
+<p>一条 8 分钟的视频，人工听写加打轴大约 2 小时；纯听写 40 分钟，剩下 80 分钟都在调时间轴。机器转写把这两件事一起做了，但会引入新的错误类型——断句位置不对、专有名词拼错、数字写成阿拉伯数字还是汉字不统一。</p>
+<p>所以正确的预期不是"一键出字幕"，而是"机器出草稿，人做三处修正"。</p>
+<h2 id="s2">为什么用本地转写</h2>
+<p>云端字幕服务便宜、快、准，但有两个绕不开的问题：<strong>音频要上传</strong>，以及<strong>按分钟计费</strong>。</p>
+<p>本地转写（Whisper）把音频留在自己机器上，适合三类素材：未公开的产品演示、客户访谈、涉及个人信息或商业条款的内容。代价是要装依赖、首次下载模型，以及吃 CPU/GPU。</p>
+<p>LoudPipe 的 <code>transcribe</code> 走本地 Whisper，需要自行安装后端：</p>
+<pre><code>python -m pip install faster-whisper
+python -m loudpipe.cli transcribe -i ./out/05.mp3 -o ./out/05.srt</code></pre>
+<p>首次运行会下载模型权重，之后可完全离线。未安装时命令会给出明确错误和安装指引，而不是静默失败。</p>
+<h2 id="s3">长视频先切再转</h2>
+<p>Whisper 对超长音频的处理会变慢，而且一旦中途失败，整段白跑。更稳的做法是先按静音切段，再逐段转写：</p>
+<pre><code>python -m loudpipe.cli split -i ./long_video_audio.wav -o ./segments \
+    --min-silence 400 --json</code></pre>
+<p><code>--min-silence 400</code> 表示静音超过 400 毫秒才切，避免把句子中间的换气切断。切完的段可以并发转写，失败只重跑那一段。</p>
+<p>转完再把 SRT 拼回去，注意<strong>时间轴要加上每段的偏移量</strong>——<code>split --json</code> 的输出里带每段的起始时间，拼的时候用它，不要从 0 重新计时。</p>
+<h2 id="s4">转写之后必须做的三件事</h2>
+<p>机器结果直接上传，几乎一定会被观众挑错。三处必看：</p>
+<p><strong>一、专有名词</strong>。品牌名、人名、缩写、产品型号，机器基本靠猜。把整篇 SRT 用搜索过一遍这些词，比逐句读快得多。</p>
+<p><strong>二、断句与行长</strong>。一行字幕超过 20 个汉字，手机上会折成两行挡住画面；一句话被切成三段，眼睛跟不上。规则：<strong>一行不超过 16–18 字，一句话最多两行，两句之间至少留 2 帧空隙</strong>。</p>
+<p><strong>三、数字与单位</strong>。<code>30%</code>、<code>1.5 倍</code>、<code>2026 年</code>、<code>3.5 毫米</code>——写成阿拉伯数字还是汉字，同一支视频里必须统一。</p>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_02_zh.png"><source src="../assets/videos/02_tts_zh.mp4" type="video/mp4"></video><figcaption>文档转语音面板：按章输出与报告，转写前后的音频处理都在同一条管线上</figcaption></figure>
+<figure><img loading="lazy" src="../assets/img/screens/zh/05_1366x768.png" alt="波形与频谱：时间轴、句界与静音段都能在波形上核对"><figcaption>波形与频谱：时间轴、句界与静音段都能在波形上核对</figcaption></figure>
+<h2 id="s5">字幕和音频一起验收</h2>
+<p>字幕错位有时不是字幕的问题，是音频的问题。两个高频原因：</p>
+<ul>
+<li><strong>响度不一致导致播放器行为差异</strong>。有些平台会对响度做自动归一，归一后音频被整体延迟几毫秒，字幕就"总是差一点"。把音频统一到 -16 LUFS 再上传，能避免这类玄学问题。</li>
+<li><strong>开头有静音</strong>。视频开头 1.5 秒黑屏静音，转写会把它算进时间轴，字幕整体提前。先 <code>crop</code> 掉开头静音，再转写：</li>
+</ul>
+<pre><code>python -m loudpipe.cli crop -i ./raw.wav -o ./trimmed.wav --start 1.5</code></pre>
+<p>验收标准很简单：<strong>随机挑三个时间点，暂停，看字幕和嘴型是否对得上</strong>。三个都对，基本可以上传。</p>
+<h2 id="s6">一条能复用的流程</h2>
+<ol>
+<li>提取音频（或直接用成品音轨）；</li>
+<li><code>crop</code> 去掉开头静音；</li>
+<li>长视频 <code>split</code> 按静音切段；</li>
+<li>逐段 <code>transcribe</code> 出 SRT；</li>
+<li>用 <code>split --json</code> 的偏移量拼接时间轴；</li>
+<li>人工校对专名、断句、数字；</li>
+<li>抽查三个时间点。</li>
+</ol>
+<p>这套流程的价值在于每一步都可重跑。改了文案重录一版，只有第 4 步之后要重做，前面的切片和裁剪可以复用。</p>
+<p>字幕做到"能用"只要半小时，做到"看不出来是机器做的"要两小时。多数情况下，前者就够了——观众在意的是能不能看懂，不是你用了什么工具。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="15.html"><span>← 上一篇</span><strong>手机录的口播能用吗：底噪、齿音和手机麦克风的补救方案</strong></a><a class="post-nav-item next" href="17.html"><span>下一篇 →</span><strong>一个人做广播剧：正则分角色 + 多语音选角</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">字幕不是听写，是对齐</a></li><li><a href="#s2">为什么用本地转写</a></li><li><a href="#s3">长视频先切再转</a></li><li><a href="#s4">转写之后必须做的三件事</a></li><li><a href="#s5">字幕和音频一起验收</a></li><li><a href="#s6">一条能复用的流程</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

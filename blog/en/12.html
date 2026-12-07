@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sibilance, Mouth Clicks and Air-Conditioner Hum in Lecture Recordings — LoudPipe</title>
+<meta name="description" content="Harsh sibilance, clicky mouth noise and low-frequency hum are the three defects that ruin course audio. Here are reproducible denoise and de-ess settings — and when to stop repairing and re-record instead.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/12">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/12">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/12">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Sibilance, Mouth Clicks and Air-Conditioner Hum in Lecture Recordings — LoudPipe">
+<meta property="og:description" content="Harsh sibilance, clicky mouth noise and low-frequency hum are the three defects that ruin course audio. Here are reproducible denoise and de-ess settings — and when to stop repairing and re-record instead.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/12">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sibilance, Mouth Clicks and Air-Conditioner Hum in Lecture Recordings — LoudPipe">
+<meta name="twitter:description" content="Harsh sibilance, clicky mouth noise and low-frequency hum are the three defects that ruin course audio. Here are reproducible denoise and de-ess settings — and when to stop repairing and re-record instead.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/12#article","headline":"Sibilance, Mouth Clicks and Air-Conditioner Hum in Lecture Recordings","description":"Harsh sibilance, clicky mouth noise and low-frequency hum are the three defects that ruin course audio. Here are reproducible denoise and de-ess settings — and when to stop repairing and re-record instead.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"E-learning","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/12","url":"https://audioforge-2b2.pages.dev/blog/en/12","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Sibilance, Mouth Clicks and Air-Conditioner Hum in Lecture Recordings","item":"https://audioforge-2b2.pages.dev/blog/en/12"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/12.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">E-learning · LoudPipe</p>
+    <h1>Sibilance, Mouth Clicks and Air-Conditioner Hum in Lecture Recordings</h1>
+    <p class="post-sub">Repair saves about 80% of material. The other 20% gets worse the harder you try.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~774 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/12.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">Three defects, three causes</h2>
+<p>The sounds that make learners wince during a lecture land in three different places, for three different reasons:</p>
+<ul>
+<li><strong>Sibilance</strong> — short bursts of energy at 5–8 kHz from s, sh and z sounds. It is not noise; it is part of speech, amplified by a microphone placed too close to the mouth.</li>
+<li><strong>Mouth clicks</strong> — the sticky sound of the tongue separating from the soft palate, usually at phrase ends or on breaths. It is broadband with no fixed centre frequency.</li>
+<li><strong>Air-conditioning hum</strong> — 50/60 Hz mains harmonics plus broadband fan noise, continuous, heaviest at the bottom.</li>
+</ul>
+<p>Using the wrong tool is the classic mistake: denoising a sibilance problem leaves the voice muffled, and EQ-ing a hum problem removes the low end while the buzz stays.</p>
+<h2 id="s2">Look at band energy before touching anything</h2>
+<p>The band-energy audit splits each file into sub / low / mid / presence / sibilance / air, with a peak frequency. It is the fastest way to decide which stage to touch:</p>
+<pre><code>python -m loudpipe.cli spectrum -i ./lectures/03.wav -o ./spectra --json</code></pre>
+<p>Two comparisons tell you most of what you need:</p>
+<ul>
+<li><code>sibilance</code> (roughly 5–8 kHz) sitting well above <code>presence</code> means the sibilance is heavy — de-ess.</li>
+<li><code>sub</code> / <code>low</code> staying high during the pauses between sentences means continuous noise — denoise, do not de-ess.</li>
+</ul>
+<p>If both are high, denoise first and de-ess second. Denoising changes the high-frequency energy distribution, so doing it the other way round invalidates your de-ess decision.</p>
+<figure><img loading="lazy" src="../../assets/img/screens/en/05_1366x768.png" alt="Band energy and spectrogram: where sibilance and low-frequency hum actually sit"><figcaption>Band energy and spectrogram: where sibilance and low-frequency hum actually sit</figcaption></figure>
+<h2 id="s3">Start conservative with the numbers</h2>
+<p>Both stages live in the same batch pipeline, so you do not need a separate pass:</p>
+<pre><code>python -m loudpipe.cli run -p podcast_16_lufs -i ./lectures -o ./out \
+    --denoise 12 --deess 10</code></pre>
+<p>Those two numbers are attenuation strength, not on/off switches. Practical ranges:</p>
+<ul>
+<li><code>--deess 8~12</code> — mild to moderate sibilance. Above 15 the voice goes dull and s sounds turn into th.</li>
+<li><code>--denoise 10~14</code> — removes steady air-conditioner and fan noise. Above 18 it starts eating breaths and word tails, and the result sounds underwater.</li>
+</ul>
+<p><strong>Run one lecture at two or three strengths, A/B them, fix the value</strong>, then apply it to the whole batch. Adjusting by ear per file guarantees 40 lectures with 40 different timbres.</p>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_01_en.png"><source src="../../assets/videos/01_batch_en.mp4" type="video/mp4"></video><figcaption>The batch panel: denoise, de-ess and the effect chain on one fixed pipeline</figcaption></figure>
+<h2 id="s4">When you have a noise sample, use it</h2>
+<p>If you have three seconds or more of pure room noise — the silence the instructor left before recording — a noise profile is far more accurate:</p>
+<pre><code>python -m loudpipe.cli noise-profile -i ./room_noise.wav -o noise.json
+python -m loudpipe.cli run -p game_vo_clean -i ./lectures -o ./out --noise-profile noise.json</code></pre>
+<p>This is the equivalent of SoX <code>noiseprof</code> / <code>noisered</code>: learn the spectrum from the sample and subtract only that, which damages speech far less than generic spectral subtraction. The catch is that the noise must be steady. If the air conditioner cycles on and off, the generic parameters are safer.</p>
+<h2 id="s5">When to stop repairing and re-record</h2>
+<p>Three cases should go back to the microphone, because repair only makes them sound fake:</p>
+<ol>
+<li><strong>Clipping.</strong> <code>clipped samples &gt; 0</code> in the QA report means the waveform tops are already flattened and the information is gone. Lowering gain makes the crackle quieter, not the words clearer.</li>
+<li><strong>Too little headroom over the noise floor.</strong> If the gap between speech and the noise in the pauses is under about 15 dB, denoising will inevitably damage the voice.</li>
+<li><strong>Microphone too far from the mouth.</strong> Room reverberation dominates and the recording sounds hollow. Denoising cannot remove reverb.</li>
+</ol>
+<p>You do not need trained ears for this — one <code>stats</code> run gives you the numbers:</p>
+<pre><code>python -m loudpipe.cli stats -i ./lectures --json</code></pre>
+<p>Watch <code>crest factor</code>: below about 8 dB usually means over-compression or heavy reverb. A <code>DC offset</code> that is clearly non-zero points at the interface or cabling — fix the hardware before discussing repair.</p>
+<h2 id="s6">A process you can copy</h2>
+<p>Chained together, these steps are the same for every course:</p>
+<ol>
+<li><code>analyze</code> everything and check whether loudness is already consistent;</li>
+<li><code>spectrum</code> on three lectures to decide whether denoise and de-ess are needed at all;</li>
+<li>try parameters on one lecture and A/B them;</li>
+<li>run the batch with <code>-j 4 --retries 2</code>;</li>
+<li>read true peak, clipping and duration outliers in the report;</li>
+<li>spot-check phrase ends and breaths in three lectures to confirm nothing sounds underwater.</li>
+</ol>
+<p>The value here is not clever parameter tuning. It is that <strong>the process is identical every time</strong>. The real risk in audio repair is not a lack of skill; it is adjusting differently today and tomorrow until the course sounds stitched together from different rooms.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="11.html"><span>← Previous</span><strong>Why Every Lecture in Your Course Plays at a Different Volume</strong></a><a class="post-nav-item next" href="13.html"><span>Next →</span><strong>Six Gates Every Course Must Pass Before It Goes Live</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">Three defects, three causes</a></li><li><a href="#s2">Look at band energy before touching anything</a></li><li><a href="#s3">Start conservative with the numbers</a></li><li><a href="#s4">When you have a noise sample, use it</a></li><li><a href="#s5">When to stop repairing and re-record</a></li><li><a href="#s6">A process you can copy</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitles for Video: A Local Whisper-to-SRT Pipeline — LoudPipe</title>
+<meta name="description" content="The hard part of subtitles is not hearing the words, it is keeping the timeline on the lips. Local Whisper, split long files first, correct proper nouns later — three steps to an SRT you can upload.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/16">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/16">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/16">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Subtitles for Video: A Local Whisper-to-SRT Pipeline — LoudPipe">
+<meta property="og:description" content="The hard part of subtitles is not hearing the words, it is keeping the timeline on the lips. Local Whisper, split long files first, correct proper nouns later — three steps to an SRT you can upload.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/16">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subtitles for Video: A Local Whisper-to-SRT Pipeline — LoudPipe">
+<meta name="twitter:description" content="The hard part of subtitles is not hearing the words, it is keeping the timeline on the lips. Local Whisper, split long files first, correct proper nouns later — three steps to an SRT you can upload.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/16#article","headline":"Subtitles for Video: A Local Whisper-to-SRT Pipeline","description":"The hard part of subtitles is not hearing the words, it is keeping the timeline on the lips. Local Whisper, split long files first, correct proper nouns later — three steps to an SRT you can upload.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Short video","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/16","url":"https://audioforge-2b2.pages.dev/blog/en/16","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Subtitles for Video: A Local Whisper-to-SRT Pipeline","item":"https://audioforge-2b2.pages.dev/blog/en/16"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/16.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Short video · LoudPipe</p>
+    <h1>Subtitles for Video: A Local Whisper-to-SRT Pipeline</h1>
+    <p class="post-sub">Machine transcription saves about 90% of the typing and none of the proofreading. Know which 10% needs a human.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~688 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/16.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">Subtitles are alignment, not dictation</h2>
+<p>Most people assume subtitles are "typing out what was said". The time-consuming half is the other thing: <strong>when each line appears and when it disappears</strong>.</p>
+<p>An eight-minute video takes roughly two hours by hand — forty minutes of typing and eighty minutes of nudging the timeline. Machine transcription does both at once but introduces its own error classes: wrong sentence breaks, misspelled proper nouns, inconsistent number formatting.</p>
+<p>So the right expectation is not "one-click subtitles". It is "machine draft, three human corrections".</p>
+<h2 id="s2">Why transcribe locally</h2>
+<p>Cloud subtitle services are cheap, fast and accurate, but two things are unavoidable: <strong>the audio gets uploaded</strong>, and <strong>you pay per minute</strong>.</p>
+<p>Local Whisper keeps audio on your machine, which matters for three kinds of material: unreleased product demos, client interviews, and anything containing personal data or commercial terms. The cost is installing a backend, downloading a model once, and using your own CPU or GPU.</p>
+<p>LoudPipe's <code>transcribe</code> runs local Whisper and needs the backend installed:</p>
+<pre><code>python -m pip install faster-whisper
+python -m loudpipe.cli transcribe -i ./out/05.mp3 -o ./out/05.srt</code></pre>
+<p>The first run downloads model weights; after that it works fully offline. If the backend is missing, the command fails with an explicit message and install instructions instead of failing silently.</p>
+<h2 id="s3">Split long video before transcribing</h2>
+<p>Whisper slows down on very long audio, and a mid-run failure wastes the whole file. Splitting on silence first is more robust:</p>
+<pre><code>python -m loudpipe.cli split -i ./long_video_audio.wav -o ./segments \
+    --min-silence 400 --json</code></pre>
+<p><code>--min-silence 400</code> only cuts where the gap exceeds 400 ms, so breaths inside a sentence stay intact. The segments can then be transcribed in parallel, and a failure only costs one segment.</p>
+<p>When you stitch the SRTs back together, <strong>add each segment's offset to its timeline</strong>. <code>split --json</code> reports the start time of every segment — use it, do not restart the clock from zero.</p>
+<h2 id="s4">Three corrections the machine cannot make</h2>
+<p>Uploading raw output almost guarantees a comment pointing out an error. Three checks:</p>
+<p><strong>One: proper nouns.</strong> Brand names, people, acronyms, model numbers — the model guesses. Search the whole SRT for those terms; far faster than reading every line.</p>
+<p><strong>Two: line breaks and length.</strong> A line over about 20 characters wraps on a phone and covers the picture; a single sentence cut into three fragments is impossible to follow. Rule of thumb: <strong>16–18 characters per line, at most two lines per cue, at least two frames of gap between cues</strong>.</p>
+<p><strong>Three: numbers and units.</strong> <code>30%</code>, <code>1.5x</code>, <code>2026</code>, <code>3.5 mm</code> — Arabic numerals or spelled out, but consistent within one video.</p>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_02_en.png"><source src="../../assets/videos/02_tts_en.mp4" type="video/mp4"></video><figcaption>The TTS panel: per-chapter output and reports, on the same pipeline as transcription</figcaption></figure>
+<figure><img loading="lazy" src="../../assets/img/screens/en/05_1366x768.png" alt="Waveform and spectrogram: timeline, sentence boundaries and silence are all checkable on the waveform"><figcaption>Waveform and spectrogram: timeline, sentence boundaries and silence are all checkable on the waveform</figcaption></figure>
+<h2 id="s5">Accept subtitles together with the audio</h2>
+<p>Subtitle drift is sometimes not a subtitle problem but an audio one. Two frequent causes:</p>
+<ul>
+<li><strong>Loudness differences changing player behaviour.</strong> Some platforms apply automatic loudness normalisation, which delays the audio by a few milliseconds, so subtitles are "always slightly off". Normalising to -16 LUFS before upload removes this class of ghost problem.</li>
+<li><strong>Leading silence.</strong> A video that opens with 1.5 seconds of black and silence gets that silence counted into the timeline, so every subtitle arrives early. Crop the head before transcribing:</li>
+</ul>
+<pre><code>python -m loudpipe.cli crop -i ./raw.wav -o ./trimmed.wav --start 1.5</code></pre>
+<p>Acceptance is simple: <strong>pick three random timestamps, pause, and check that the subtitle matches the lips</strong>. Three out of three and you can upload.</p>
+<h2 id="s6">A pipeline you can reuse</h2>
+<ol>
+<li>Extract the audio (or use the finished track);</li>
+<li><code>crop</code> the leading silence;</li>
+<li><code>split</code> long files on silence;</li>
+<li><code>transcribe</code> each segment to SRT;</li>
+<li>stitch timelines using the offsets from <code>split --json</code>;</li>
+<li>human review for nouns, line breaks and numbers;</li>
+<li>spot-check three timestamps.</li>
+</ol>
+<p>The value is that every step can be re-run. If the script changes and you re-record, only step 4 onward needs repeating — the cropping and segmenting are reusable.</p>
+<p>Usable subtitles take half an hour. Subtitles that do not look machine-made take two hours. Most of the time the first is enough: viewers care whether they can follow, not which tool you used.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="15.html"><span>← Previous</span><strong>Can You Shoot Voice-Over on a Phone? What Repair Can and Cannot Fix</strong></a><a class="post-nav-item next" href="17.html"><span>Next →</span><strong>A One-Person Audio Drama: Regex Casting and Multi-Voice Synthesis</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">Subtitles are alignment, not dictation</a></li><li><a href="#s2">Why transcribe locally</a></li><li><a href="#s3">Split long video before transcribing</a></li><li><a href="#s4">Three corrections the machine cannot make</a></li><li><a href="#s5">Accept subtitles together with the audio</a></li><li><a href="#s6">A pipeline you can reuse</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
