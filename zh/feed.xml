@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
+  <link href="https://audioforge-2b2.pages.dev/zh/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://audioforge-2b2.pages.dev/" rel="alternate" type="text/html" hreflang="zh-Hans" />
+  <id>https://audioforge-2b2.pages.dev/zh/feed.xml</id>
+  <title type="text">LoudPipe 中文 — 音频处理与有声书指南</title>
+  <subtitle type="text">响度归一、文档转有声书、配音与质检报告的实战指南。</subtitle>
+  <updated>2026-12-08T00:00:00+00:00</updated>
+  <author><name>LoudPipe</name><uri>https://audioforge-2b2.pages.dev/</uri></author>
+  <rights type="text">© LoudPipe。文章可引用，请注明出处并附原文链接。</rights>
+  <entry>
+    <title type="text">游戏语音批处理：命名、响度与交给引擎之前的那一步</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/10" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/10</id>
+    <published>2026-12-08T00:00:00+00:00</published>
+    <updated>2026-12-08T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">四种语言八百条台词，是管线问题不是录音问题。这套目录约定能让 Wwise 和 FMOD 的导入不再返工。</summary>
+  </entry>
+  <entry>
+    <title type="text">采样库交付：格式、位深、元数据与一份能自证的验收单</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/31" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/31</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">一个采样库能不能被专业用户接受，取决于三件与音质无关的事：格式统一、元数据齐全、验收数据可查。给出母版与试听包的参数、元数据写法，以及批量出验收表的命令。</summary>
+  </entry>
+  <entry>
+    <title type="text">采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/30" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/30</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">一段 20 分钟的鼓组录音切成 180 个采样，靠的不是手感。讲清 split 的四个参数怎么取、切完怎么批量重命名、循环点与标记怎么写进文件。</summary>
+  </entry>
+  <entry>
+    <title type="text">分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/29" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/29</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">把人声、鼓、贝斯、吉他分别归一到 -16 LUFS，混出来一定是废的。讲清 LUFS 的积分门限为什么不适合单轨，stem 交付该量什么，以及用插件补上峰值归一这一环。</summary>
+  </entry>
+  <entry>
+    <title type="text">适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/28" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/28</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">老年用户听不清，往往不是音量不够，是语速太快、句间没有停顿、方言词被念成普通话。讲清慢速合成的正确做法、停顿的量化方法，以及方言语音的实际可用边界。</summary>
+  </entry>
+  <entry>
+    <title type="text">无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/27" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/27</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">视障用户听书和普通人听播客是两件事：章节要能跳、标题要念出来、语速要留给播放器调。讲清 EPUB/网页转有声的链路、WCAG 相关条款，以及 TTS 读不了的三类内容。</summary>
+  </entry>
+  <entry>
+    <title type="text">展馆导览音频：200 个展项从文案到二维码，一次做完</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/26" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/26</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">博物馆、展馆、景区的语音导览，本质是 200 条 60 秒短音频的批量生产与交付。给出一套编号、命名、响度、验收和二维码挂接的做法，避免</summary>
+  </entry>
+  <entry>
+    <title type="text">多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/25" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/25</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">同一棵菜单树要做五种语言，难点不是翻译，而是语义等长、音色统一和版本可控。用目录约定 + 批量合成 + 时长对照表，把多语言播报做成可维护的工程。</summary>
+  </entry>
+  <entry>
+    <title type="text">号码、金额、日期怎么念：播报文本的正则改写与发音词典</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/24" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/24</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">TTS 把 13800138000 念成</summary>
+  </entry>
+  <entry>
+    <title type="text">IVR 语音菜单：200 条播报怎么一次生成、命名不乱、响度一致</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/23" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/23</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">电话语音菜单真正的难点不是合成，而是</summary>
+  </entry>
+  <entry>
+    <title type="text">术语念错就废了：发音词典与正则替换</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/22" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/22</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">TTS 念错名字不是因为笨，而是因为音素表里没有这个词。发音词典是唯一能系统性解决多音字、缩写和品牌名的办法，而且要进版本管理。</summary>
+  </entry>
+  <entry>
+    <title type="text">跟读素材的节奏：变速、断句与静音留白</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/21" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/21</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">跟读素材好不好用，取决于</summary>
+  </entry>
+  <entry>
+    <title type="text">一套教材 8 种语言：多语言 TTS 与发音一致性</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/20" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/20</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">多语言教材不是</summary>
+  </entry>
+  <entry>
+    <title type="text">有声剧交付：章节、章间静音与封面元数据</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/19" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/19</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">交付一堆 WAV 只适合后期，不适合听众。一个能跳章、能记进度、带封面和元数据的 M4B，才是</summary>
+  </entry>
+  <entry>
+    <title type="text">广播剧的空间感：混响、变调与效果链的先后顺序</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/18" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/18</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">空间感不是</summary>
+  </entry>
+  <entry>
+    <title type="text">一个人做广播剧：正则分角色 + 多语音选角</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/17" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/17</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">没有演员、没有棚，也能做出有五个角色的广播剧。把剧本写成</summary>
+  </entry>
+  <entry>
+    <title type="text">视频要字幕：本地 Whisper 转写 → SRT 的完整链路</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/16" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/16</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">字幕的难点不是</summary>
+  </entry>
+  <entry>
+    <title type="text">手机录的口播能用吗：底噪、齿音和手机麦克风的补救方案</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/15" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/15</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">手机录音不是不能用于口播，但要先分清哪些缺陷能修、哪些修不了。底噪、低频隆隆、齿音可以救；削波、混响、自动增益的抽吸救不回来。</summary>
+  </entry>
+  <entry>
+    <title type="text">一天 20 条口播：用 TTS 批量配音并统一响度</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/14" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/14</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">短视频团队最贵的不是设备，是</summary>
+  </entry>
+  <entry>
+    <title type="text">课程上线前必须过的六道关：响度、章节、字幕与质检报告</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/13" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/13</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">一门课从录音到上架，最容易漏掉六项检查。每一项都给出判定标准、一条命令和常见的返工原因，可以直接当验收清单用。</summary>
+  </entry>
+  <entry>
+    <title type="text">讲师录音的齿音、口水音与空调底噪：一套可复用的降噪参数</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/12" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/12</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">齿音刺耳、口水音</summary>
+  </entry>
+  <entry>
+    <title type="text">网课音频为什么&quot;一节一个音量&quot;：40 讲统一到 -16 LUFS</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/11" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/11</id>
+    <published>2026-12-07T00:00:00+00:00</published>
+    <updated>2026-12-07T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">讲师各自录音、设备不同、剪辑软件不同，拼成一门课就变成一节一个音量。用一次批处理把 40 讲对齐到同一个响度目标，附可复用的预设与验收数字。</summary>
+  </entry>
+  <entry>
+    <title type="text">平台响度标准为什么有 -14、-16、-23 三套</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/09" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/09</id>
+    <published>2026-12-06T00:00:00+00:00</published>
+    <updated>2026-12-06T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">Spotify、Apple 播客、YouTube 和广播各有各的归一方式。母带做错目标，平台会替你把动态压下去。</summary>
+  </entry>
+  <entry>
+    <title type="text">M4B 章节与元数据：播放器到底在读什么</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/08" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/08</id>
+    <published>2026-12-04T00:00:00+00:00</published>
+    <updated>2026-12-04T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">章节标记不是一种格式。MP4 章节轨、ID3 CHAP 帧和各家播放器的脾气，决定了听众手上那台设备能不能跳章。</summary>
+  </entry>
+  <entry>
+    <title type="text">LUFS、dBFS、dBTP 到底各量的是什么？三个数字别再用混</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/07" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/07</id>
+    <published>2026-12-02T00:00:00+00:00</published>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">整体响度、采样峰值、真峰值回答的是三个不同问题。混着用，就会出现「明明归一过了，听起来还是忽大忽小」。</summary>
+  </entry>
+  <entry>
+    <title type="text">把 500 个文件的批处理写进 CI：一条可复现的音频交付管线</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/06" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/06</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">命令行、JSON 预设与失败隔离，让每次交付都不靠记忆重调参数。</summary>
+  </entry>
+  <entry>
+    <title type="text">有声书交付前，我必查的 7 个数字</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/05" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/05</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">不是&quot;听起来还行&quot;，而是&quot;这七个指标都合格&quot;。交付前花十分钟，能省掉一次返工。</summary>
+  </entry>
+  <entry>
+    <title type="text">把播客后期从 40 分钟压到 4 分钟：一条可复现的管线</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/04" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/04</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">每期节目都重复同一套 EQ、降噪、响度——这不是创作，是流水线。把它写成预设，剩下的时间用来剪内容。</summary>
+  </entry>
+  <entry>
+    <title type="text">318 个声音里怎么选一个？别靠&quot;听起来不错&quot;</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/03" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/03</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">选旁白是整本有声书最贵的一次决定——换声音等于重录 9 小时。把主观判断做成可复核的对比，能省掉这次重来。</summary>
+  </entry>
+  <entry>
+    <title type="text">300 页扫描书，怎么变成&quot;能跳章&quot;的有声书？</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/02" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/02</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">扫描件没有文本层，却往往是最需要被听见的那本书。OCR、分章、合成、封装，四步缺一不可。</summary>
+  </entry>
+  <entry>
+    <title type="text">你的游戏语音为什么总被说&quot;忽大忽小&quot;？问题不在配音演员</title>
+    <link href="https://audioforge-2b2.pages.dev/blog/01" rel="alternate" type="text/html" />
+    <id>https://audioforge-2b2.pages.dev/blog/01</id>
+    <published>2026-11-17T00:00:00+00:00</published>
+    <updated>2026-11-17T00:00:00+00:00</updated>
+    <author><name>LoudPipe</name></author>
+    <summary type="text">800 条 VO 进引擎后，QA 只说了两句话——&quot;有些听不清，有些炸麦&quot;。这跟演技无关，跟响度有关。</summary>
+  </entry>
+</feed>

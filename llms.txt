@@ -131,6 +131,9 @@ Source: https://audioforge-2b2.pages.dev/
   short-form video voice-over and subtitles, multi-role audio drama, and
   language-learning material (multi-language TTS, shadowing gaps, pronunciation
   dictionaries). Each article has a machine-readable JSON-LD BlogPosting block.
+- [English Atom feed](https://audioforge-2b2.pages.dev/feed.xml) — 31 English guides
+- [中文 Atom feed](https://audioforge-2b2.pages.dev/zh/feed.xml) — 31 篇中文指南
+- [Sitemap](https://audioforge-2b2.pages.dev/sitemap.xml) — all indexable URLs
 
 ## In-depth guides (paired EN / ZH)
 
