@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么 — LoudPipe</title>
+<meta name="description" content="视障用户听书和普通人听播客是两件事：章节要能跳、标题要念出来、语速要留给播放器调。讲清 EPUB/网页转有声的链路、WCAG 相关条款，以及 TTS 读不了的三类内容。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/27">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/27">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/27">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么 — LoudPipe">
+<meta property="og:description" content="视障用户听书和普通人听播客是两件事：章节要能跳、标题要念出来、语速要留给播放器调。讲清 EPUB/网页转有声的链路、WCAG 相关条款，以及 TTS 读不了的三类内容。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/27">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么 — LoudPipe">
+<meta name="twitter:description" content="视障用户听书和普通人听播客是两件事：章节要能跳、标题要念出来、语速要留给播放器调。讲清 EPUB/网页转有声的链路、WCAG 相关条款，以及 TTS 读不了的三类内容。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/27#article","headline":"无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么","description":"视障用户听书和普通人听播客是两件事：章节要能跳、标题要念出来、语速要留给播放器调。讲清 EPUB/网页转有声的链路、WCAG 相关条款，以及 TTS 读不了的三类内容。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"无障碍","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/27","url":"https://audioforge-2b2.pages.dev/blog/27","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么","item":"https://audioforge-2b2.pages.dev/blog/27"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/27.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">无障碍 · LoudPipe</p>
+    <h1>无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么</h1>
+    <p class="post-sub">无障碍不是"加个朗读按钮"，是让内容在看不见屏幕时依然成立。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 2422 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/27.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">先说清"无障碍音频"和"有声书"的差别</h2>
+<p>两者都产出音频，但要求不同：</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>有声书</th><th>无障碍阅读</th></tr></thead><tbody>
+<tr><td>章节结构</td><td>有更好</td><td><strong>必须有</strong>，否则无法定位</td></tr>
+<tr><td>标题播报</td><td>可省</td><td><strong>必须念出来</strong>，这是导航</td></tr>
+<tr><td>语速</td><td>由制作方定</td><td><strong>由用户定</strong>，源文件应是常速</td></tr>
+<tr><td>表格与公式</td><td>可跳过</td><td>需要口语化改写</td></tr>
+<tr><td>图片</td><td>配图可省</td><td>必须有替代文本，且要念</td></tr>
+</tbody></table></div>
+<p>最后一行是关键：有声书可以忽略图，无障碍阅读不能。一张没有替代文本的图表，对视障用户就是一段空白——而这段空白在音频里连"这里有一张图"都不会提示。</p>
+<h2 id="s2">EPUB → 有声：章节是唯一重要的东西</h2>
+<p><code>tts synth</code> 支持 epub，章节切分走的是"书签优先 → 正文标题 → 按页兜底"三级策略：</p>
+<pre><code>python -m loudpipe.cli tts synth -d book.epub -o ./audiobook \
+  --voice zh-CN-XiaoxiaoNeural --m4b --m4b-gap 600 --m4b-cover cover.jpg</code></pre>
+<p>三个参数对无障碍场景的意义不一样：</p>
+<ul>
+<li><strong><code>--m4b</code></strong>：导出带章节标记的 M4B。播放器能跳章、能记忆进度。<strong>没有章节标记的音频，对视障用户等于一卷磁带</strong>——想回看上一节，只能拖进度条盲找。</li>
+<li><strong><code>--m4b-gap 600</code></strong>：章间静音 600 ms。普通有声书 300–400 ms 就够，无障碍场景建议给到 600 ms，因为它承担了"章节结束"的听觉提示。</li>
+<li><strong><code>--m4b-cover</code></strong>：封面不只是好看。部分播放器和辅助技术在切换文件时会朗读标题与作者元数据，封面缺失常常连带元数据缺失。</li>
+</ul>
+<p>EPUB 的章节识别质量取决于源文件。如果是扫描转来的 EPUB、或者用 Word 直接导出的"假 EPUB"（整本书一个 HTML），三级兜底会退化成"按页切"，章节名变成"第 1 页"。这种情况先在源文件里补标题层级，比在音频端补救有效得多。</p>
+<h2 id="s3">网页 → 有声：先去掉导航，再合成</h2>
+<p><code>tts synth</code> 也能吃 html，但直接喂一个网页会得到一堆"首页 产品 关于我们 联系我们"。合成前要做正文提取：</p>
+<ul>
+<li>去掉 <code>nav</code>、<code>footer</code>、<code>aside</code>、cookie 提示、相关阅读；</li>
+<li>保留 <code>h1</code>–<code>h3</code>，它们是听觉导航；</li>
+<li>表格改写成句子，不要指望 TTS 念 <code>&lt;table&gt;</code>；</li>
+<li>图片的 <code>alt</code> 要变成可朗读的句子，而不是"图1"。</li>
+</ul>
+<p>一个务实的做法：先用浏览器阅读模式或正文提取库拿到干净正文，存成 md，再交给 <code>tts synth</code>。<strong>多一步转换，少 30% 的废音频。</strong></p>
+<h2 id="s4">WCAG 里真正相关的几条</h2>
+<p>不用通读整份规范，和音频直接相关的就这几条：</p>
+<div class="table-wrap"><table><thead><tr><th>条款</th><th>要求</th><th>落到音频上</th></tr></thead><tbody>
+<tr><td>1.4.2 音频控制</td><td>自动播放超过 3 秒的音频，必须提供暂停/停止/音量控制</td><td>页面里的朗读器不能自动播；要有明显控件</td></tr>
+<tr><td>1.2.1 预录纯音频</td><td>纯音频内容需提供文字替代</td><td>音频和原文要能互相对应</td></tr>
+<tr><td>1.2.2 预录字幕</td><td>预录视频需字幕</td><td>视频类内容另配 SRT</td></tr>
+<tr><td>1.2.5 音频描述</td><td>视频需音频描述</td><td>画面信息要单独念出来</td></tr>
+<tr><td>2.2.1 时间可调</td><td>时间限制可关闭/延长</td><td>朗读器不要设自动翻页超时</td></tr>
+</tbody></table></div>
+<p>最容易被违反的是 1.4.2。很多"无障碍朗读"页面一进去就自动播放，用户找不到暂停按钮——这比没有朗读功能更糟。</p>
+<h2 id="s5">语速：源文件必须是常速</h2>
+<p>这是无障碍音频最常被做错的一点。制作方为了让"听起来舒服"，把语速调到 -10%，结果视障用户的第一反应是"太慢了"，然后去播放器里开到 2 倍速——此时音高和音质都已经劣化。</p>
+<p>正确的做法是：</p>
+<ul>
+<li><strong>源音频用常速</strong>（或最多 -3%），把调速权交给播放器；</li>
+<li>不要用 <code>tempo</code> 效果做变速后再交付，那是不可逆的音质损失；</li>
+<li>如果必须做慢速版本，<strong>单独出一版</strong>并明确标注，不要替换常速版。</li>
+</ul>
+<pre><code># 常速版（默认交付）
+python -m loudpipe.cli tts synth -d book.epub -o ./audiobook --voice zh-CN-XiaoxiaoNeural --m4b
+
+# 慢速版（单独交付，供老年用户或初学者）
+python -m loudpipe.cli tts synth -d book.epub -o ./audiobook-slow --voice zh-CN-XiaoxiaoNeural --rate "-15%" --m4b</code></pre>
+<p><code>--rate</code> 是 TTS 引擎原生参数，改的是合成时的发音节奏，不是事后变速，音质不受损。这也是为什么慢速版要重新合成，而不是拿常速版跑一遍 <code>tempo</code>。</p>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_02_zh.png"><source src="../assets/videos/02_tts_zh.mp4" type="video/mp4"></video><figcaption>文档转语音：EPUB 章节识别、断点续传与 M4B 封装在同一条命令里完成</figcaption></figure>
+<figure><img loading="lazy" src="../assets/img/screens/zh/02_1366x768.png" alt="文档转语音面板：一条文档进去，章节音频与 QA 报告一起出来"><figcaption>文档转语音面板：一条文档进去，章节音频与 QA 报告一起出来</figcaption></figure>
+<h2 id="s6">TTS 读不了的三类内容</h2>
+<p>必须承认边界，否则交付出去的东西会坑人：</p>
+<ol>
+<li><strong>表格</strong>。TTS 会把表格念成一串没有结构的词。解决方式是在源文件里改写成句子："2020 年是 120 万，2021 年是 180 万，增长 50%。"</li>
+<li><strong>公式与符号</strong>。<code>E=mc²</code> 会被念成"E 等于 mc 平方"或更糟。需要人工写成口语形式。</li>
+<li><strong>图片里的信息</strong>。流程图、地图、界面截图，<code>alt</code> 写得再好也只能描述"是什么"，说不清"关系是什么"。这类内容需要额外的音频描述。</li>
+</ol>
+<p>一个诚实的判断标准：<strong>如果这段内容删掉图之后读者会误解，那它就不能只靠 TTS 交付。</strong></p>
+<h2 id="s7">验收：无障碍场景要多查两项</h2>
+<p>除了常规的响度与时长，还要查：</p>
+<pre><code>python -m loudpipe.cli stats -i ./audiobook/chapters --json &gt; qa.json</code></pre>
+<ul>
+<li><strong>章节数是否等于源文件的章节数</strong>。少一章意味着某段正文被当成页眉丢掉了。</li>
+<li><strong>每章开头是否念出了标题</strong>。这是听觉导航的锚点，缺了就等于没有章节。</li>
+<li><strong>静音占比是否异常</strong>。无障碍音频里超过 15% 的静音通常是结构错误（比如整段空白被当成一章）。</li>
+<li><strong>单章时长是否离群</strong>。一章 8 分钟、下一章 40 秒，多半是切分错了。</li>
+</ul>
+<h2 id="s8">交付清单</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>要求</th></tr></thead><tbody>
+<tr><td>容器</td><td>M4B（章节标记）或 MP3（章节写 CHAP）</td></tr>
+<tr><td>响度</td><td>-19 LUFS（ACX 基线）或按平台要求</td></tr>
+<tr><td>真峰值</td><td>不高于 -3 dBTP（有声书惯例）</td></tr>
+<tr><td>章间静音</td><td>400–600 ms</td></tr>
+<tr><td>元数据</td><td>标题、作者、章节名、封面齐全</td></tr>
+<tr><td>文字稿</td><td>与音频一一对应，可检索</td></tr>
+</tbody></table></div>
+<p>最后一项常被忽略：<strong>音频必须配一份可检索的文字稿</strong>。对视障用户来说，"搜到那句话再定位到音频"是基本能力，而只有音频没有文字，等于把内容锁在一个不可搜索的容器里。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="26.html"><span>← 上一篇</span><strong>展馆导览音频：200 个展项从文案到二维码，一次做完</strong></a><a class="post-nav-item next" href="28.html"><span>下一篇 →</span><strong>适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">先说清"无障碍音频"和"有声书"的差别</a></li><li><a href="#s2">EPUB → 有声：章节是唯一重要的东西</a></li><li><a href="#s3">网页 → 有声：先去掉导航，再合成</a></li><li><a href="#s4">WCAG 里真正相关的几条</a></li><li><a href="#s5">语速：源文件必须是常速</a></li><li><a href="#s6">TTS 读不了的三类内容</a></li><li><a href="#s7">验收：无障碍场景要多查两项</a></li><li><a href="#s8">交付清单</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

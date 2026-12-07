@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段 — LoudPipe</title>
+<meta name="description" content="同一棵菜单树要做五种语言，难点不是翻译，而是语义等长、音色统一和版本可控。用目录约定 + 批量合成 + 时长对照表，把多语言播报做成可维护的工程。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/25">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/25">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/25">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段 — LoudPipe">
+<meta property="og:description" content="同一棵菜单树要做五种语言，难点不是翻译，而是语义等长、音色统一和版本可控。用目录约定 + 批量合成 + 时长对照表，把多语言播报做成可维护的工程。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/25">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段 — LoudPipe">
+<meta name="twitter:description" content="同一棵菜单树要做五种语言，难点不是翻译，而是语义等长、音色统一和版本可控。用目录约定 + 批量合成 + 时长对照表，把多语言播报做成可维护的工程。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/25#article","headline":"多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段","description":"同一棵菜单树要做五种语言，难点不是翻译，而是语义等长、音色统一和版本可控。用目录约定 + 批量合成 + 时长对照表，把多语言播报做成可维护的工程。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"企业播报","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/25","url":"https://audioforge-2b2.pages.dev/blog/25","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段","item":"https://audioforge-2b2.pages.dev/blog/25"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/25.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">企业播报 · LoudPipe</p>
+    <h1>多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段</h1>
+    <p class="post-sub">翻译只花一天，维护要花三年——多语言播报的成败在版本管理，不在配音。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 2857 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/25.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">多语言 IVR 的三个真问题</h2>
+<p>做过一次就知道，翻译本身是最简单的一步。真正让人返工的是这三件事：</p>
+<ol>
+<li><strong>语义等长</strong>。中文"按 1 查询余额"是 8 个字，德语说完要 4 秒。同一个按键窗口，中文用户听完了，德语用户还在听前半句，按键就被吞了。</li>
+<li><strong>音色不统一</strong>。五种语言各找一个人录，风格必然不同；用 TTS 各挑一个声音，年龄和气质也会打架。</li>
+<li><strong>版本失控</strong>。改了一句中文，忘了同步其他四种；或者五种都改了，只有三种上线了。</li>
+</ol>
+<p>下面这套做法，是围绕这三个问题来的。</p>
+<h2 id="s2">目录约定：语言是一层，不是后缀</h2>
+<pre><code>ivr-scripts/
+├── zh/
+│   ├── 0101_greet.txt
+│   ├── 0102_menu.txt
+│   └── 0201_balance.txt
+├── en/
+│   ├── 0101_greet.txt
+│   ├── 0102_menu.txt
+│   └── 0201_balance.txt
+├── ja/
+└── de/</code></pre>
+<p>文件名（<code>0101_greet</code>）在所有语言里保持一致，只有目录不同。这样做的好处很直接：</p>
+<ul>
+<li>改一个分支，五种语言的对应文件一眼能找到；</li>
+<li>缺哪个语言的哪一条，<code>diff</code> 目录就出来了；</li>
+<li>输出路径可预测，IVR 后台的引用配置一次写好不用改。</li>
+</ul>
+<p>反过来，用 <code>0101_greet_zh.txt</code>、<code>0101_greet_en.txt</code> 平铺在一个目录里，语言一多就变成 200 个文件的平铺列表，谁缺了看不出来。</p>
+<h2 id="s3">一次合成五种语言</h2>
+<p><code>tts synth</code> 的输入是目录，所以每种语言跑一次，用同一个语音"档位"选型：</p>
+<pre><code>for lang in zh en ja de; do
+  python -m loudpipe.cli tts synth -d ./ivr-scripts/$lang -o ./ivr-raw/$lang \
+    --voice $(python -c "import json;print(json.load(open('voices.json'))['$lang'])")
+done</code></pre>
+<p><code>voices.json</code> 里存每种语言选定的语音 ID，选型过程用 A/B 对照完成，不要凭名字挑：</p>
+<pre><code>python -m loudpipe.cli tts ab --script scripts.json -o ./ab-samples \
+  -v zh-CN-XiaoxiaoNeural,zh-CN-YunxiNeural --target -16</code></pre>
+<p><code>tts ab</code> 会把同一段文本用多个语音合成、响度对齐后放在一起对比，输出时长、LUFS、真峰值统计。<strong>响度对齐这一步是关键</strong>：不做对齐，你选出来的永远是"更响的那个"，而不是"更合适的那个"。</p>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_03_zh.png"><source src="../assets/videos/03_voices_ab_zh.mp4" type="video/mp4"></video><figcaption>多语音 A/B 对照：同一句话五个声音，响度对齐后同位置切换盲听</figcaption></figure>
+<figure><img loading="lazy" src="../assets/img/screens/zh/03_1366x768.png" alt="语音库：318 种声音按语言与性别筛选，试听缓存后直接用于合成"><figcaption>语音库：318 种声音按语言与性别筛选，试听缓存后直接用于合成</figcaption></figure>
+<p>选型时优先看三个指标：<strong>同语言内的语速是否接近</strong>、<strong>句尾是否下沉</strong>（播报类内容句尾下沉更显确定）、<strong>数字与字母的念法是否稳定</strong>。最后一条最容易被忽略，而它恰恰是 IVR 里出现频率最高的内容。</p>
+<h2 id="s4">语义等长：用时长表管，不靠感觉</h2>
+<p>合成完先量一遍，把每种语言每个分支的时长列出来：</p>
+<pre><code>python -m loudpipe.cli analyze -i ./ivr-raw --json &gt; duration.json</code></pre>
+<div class="table-wrap"><table><thead><tr><th>分支</th><th>zh</th><th>en</th><th>ja</th><th>de</th><th>最长/最短</th></tr></thead><tbody>
+<tr><td>0101 欢迎语</td><td>3.1s</td><td>4.2s</td><td>4.8s</td><td>5.6s</td><td>1.8×</td></tr>
+<tr><td>0102 主菜单</td><td>5.4s</td><td>7.1s</td><td>8.0s</td><td>9.3s</td><td>1.7×</td></tr>
+<tr><td>0201 余额</td><td>1.8s</td><td>2.4s</td><td>2.9s</td><td>3.3s</td><td>1.8×</td></tr>
+<tr><td>0901 结束语</td><td>1.6s</td><td>2.0s</td><td>2.4s</td><td>2.9s</td><td>1.8×</td></tr>
+</tbody></table></div>
+<p>看到 1.8 倍的差距，就该做决定了。三种处理方式，按成本从低到高：</p>
+<ol>
+<li><strong>调语速</strong>。给德语 <code>--rate "+12%"</code>，给日语 <code>+8%</code>，把差距压到 1.2 倍以内。这是最省事的办法，代价是语速略快，但播报类内容通常能接受。</li>
+<li><strong>改写文案</strong>。中文"按 1 查询余额"翻译成德语是四个词，改写成"余额：按 1"就短了一半。播报文案允许不完整句式。</li>
+<li><strong>改菜单结构</strong>。把长分支拆成两级，让每个按键窗口只需要听一句短句。</li>
+</ol>
+<p><strong>按键窗口要按最长的语言留余量</strong>。中文 5 秒的菜单，德语要 9 秒，如果系统固定 5 秒超时，德语用户永远按不进去。</p>
+<h2 id="s5">音色统一：跨语言的"同一个人"</h2>
+<p>跨语言不存在真正的"同一个人"，但可以让五种语言听起来像<strong>同一个品牌</strong>。可操作的三个约束：</p>
+<ul>
+<li><strong>性别与年龄段一致</strong>。五种语言都选女声、都选中青年，别混。</li>
+<li><strong>语速接近</strong>。上面那张时长表已经给了依据，按它调。</li>
+<li><strong>处理链一致</strong>。五种语言走同一条 <code>run</code> 命令、同一个目标响度、同一套降噪参数。<strong>不要</strong>给某种语言单独"优化"，那会立刻听出差异。</li>
+</ul>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./ivr-raw -o ./ivr-final \
+  --sample-rate 8000 --channels mono --target-lufs -23 --trim -j 4</code></pre>
+<p><code>-j 4</code> 并行处理四个文件，五种语言一共几百条，串行跑会等很久。</p>
+<h2 id="s6">版本管理：把"改了哪一句"变成可查的差异</h2>
+<p>播报文案应该和代码一样进版本库。最小的可行做法：</p>
+<pre><code>ivr-scripts/          # 文案（进 git）
+ivr-raw/              # 合成产物（不进 git）
+ivr-final/v3/         # 交付产物（带版本号）</code></pre>
+<p>每次改动走同一套流程：</p>
+<ol>
+<li>改文案 → <code>git diff</code> 看清改了哪几句；</li>
+<li>只重跑改动涉及的文件（<code>run</code> 支持指定单个文件）；</li>
+<li>全量验收（<code>stats</code> / <code>analyze</code> 出表，对比上一版）；</li>
+<li>输出到新版本目录，整体切换。</li>
+</ol>
+<p><strong>不要原地覆盖</strong>。多语言 IVR 最典型的事故是：德语上传了新版，中文还是旧版，用户切语言后听到两套不同的菜单措辞。</p>
+<h2 id="s7">一个具体的更新场景</h2>
+<p>假设产品改名，五种语言的欢迎语都要改。流程是这样的：</p>
+<pre><code># 1. 改五份文案
+# 2. 只重跑欢迎语这五条
+for lang in zh en ja de; do
+  python -m loudpipe.cli tts synth -d ./ivr-scripts/$lang/0101_greet.txt \
+    -o ./ivr-raw/$lang --voice $(jq -r ".$lang" voices.json)
+done
+# 3. 五条一起过管线，保证处理链一致
+python -m loudpipe.cli run -p game_vo_lufs -i ./ivr-raw -o ./ivr-final/v4 \
+  --sample-rate 8000 --channels mono --target-lufs -23 --trim
+# 4. 量一遍，确认五条的响度与长度都落在预期区间
+python -m loudpipe.cli analyze -i ./ivr-final/v4 --target -23</code></pre>
+<p>如果只是改了一个词，也可以更省：<strong>保留其余四条旧文件，只替换变化的那一条</strong>。前提是处理链没变——处理链一变，新旧音频的响度基线就不同，混在一起会听出"这一句怎么突然响了一点"。</p>
+<h2 id="s8">常见错误清单</h2>
+<ul>
+<li><strong>给每种语言用不同的目标响度</strong>。听起来"各自都正常"，切语言时音量突变。统一 -23 LUFS。</li>
+<li><strong>忽略按键窗口</strong>。按中文时长定超时，长语言用户按不进去。</li>
+<li><strong>用音乐平台的 -14 LUFS 做电话播报</strong>。电话链路会把动态压掉，越做越糊。</li>
+<li><strong>只改文案不改词典</strong>。品牌名在五种语言里念错五种方式。</li>
+<li><strong>五种语言各自跑一条参数不同的命令</strong>。差异会累积到能听出来的程度。</li>
+</ul>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="24.html"><span>← 上一篇</span><strong>号码、金额、日期怎么念：播报文本的正则改写与发音词典</strong></a><a class="post-nav-item next" href="26.html"><span>下一篇 →</span><strong>展馆导览音频：200 个展项从文案到二维码，一次做完</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">多语言 IVR 的三个真问题</a></li><li><a href="#s2">目录约定：语言是一层，不是后缀</a></li><li><a href="#s3">一次合成五种语言</a></li><li><a href="#s4">语义等长：用时长表管，不靠感觉</a></li><li><a href="#s5">音色统一：跨语言的"同一个人"</a></li><li><a href="#s6">版本管理：把"改了哪一句"变成可查的差异</a></li><li><a href="#s7">一个具体的更新场景</a></li><li><a href="#s8">常见错误清单</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

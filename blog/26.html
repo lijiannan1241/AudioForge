@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>展馆导览音频：200 个展项从文案到二维码，一次做完 — LoudPipe</title>
+<meta name="description" content="博物馆、展馆、景区的语音导览，本质是 200 条 60 秒短音频的批量生产与交付。给出一套编号、命名、响度、验收和二维码挂接的做法，避免"录了一半发现编号乱了"。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/26">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/26">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/26">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="展馆导览音频：200 个展项从文案到二维码，一次做完 — LoudPipe">
+<meta property="og:description" content="博物馆、展馆、景区的语音导览，本质是 200 条 60 秒短音频的批量生产与交付。给出一套编号、命名、响度、验收和二维码挂接的做法，避免"录了一半发现编号乱了"。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/26">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="展馆导览音频：200 个展项从文案到二维码，一次做完 — LoudPipe">
+<meta name="twitter:description" content="博物馆、展馆、景区的语音导览，本质是 200 条 60 秒短音频的批量生产与交付。给出一套编号、命名、响度、验收和二维码挂接的做法，避免"录了一半发现编号乱了"。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/26#article","headline":"展馆导览音频：200 个展项从文案到二维码，一次做完","description":"博物馆、展馆、景区的语音导览，本质是 200 条 60 秒短音频的批量生产与交付。给出一套编号、命名、响度、验收和二维码挂接的做法，避免\"录了一半发现编号乱了\"。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"无障碍","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/26","url":"https://audioforge-2b2.pages.dev/blog/26","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"展馆导览音频：200 个展项从文案到二维码，一次做完","item":"https://audioforge-2b2.pages.dev/blog/26"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/26.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">无障碍 · LoudPipe</p>
+    <h1>展馆导览音频：200 个展项从文案到二维码，一次做完</h1>
+    <p class="post-sub">导览音频最怕的不是念得不好，是第 87 号展项和第 78 号接反了。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 2835 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/26.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">导览音频是一门"批发生意"</h2>
+<p>单个展项的导览音频，任何人都能做：写 200 字，合成，导出。真正的工程量在数量上：</p>
+<ul>
+<li>一个中型展馆 80–200 个展项，每个 60–120 秒；</li>
+<li>通常还要出中英双语，热门展项再加日韩；</li>
+<li>上线后每季度会改 5–15 个展项的内容；</li>
+<li>每个展项对应一个二维码，编号错一个，游客就听错一段。</li>
+</ul>
+<p>所以导览音频的正确做法不是"做音频"，是<strong>建一条从文案到二维码的流水线</strong>。下面按这条流水线的顺序讲。</p>
+<h2 id="s2">第一步：编号规则定死，再动手</h2>
+<p>编号必须满足两个条件：<strong>和展馆的空间顺序一致</strong>、<strong>允许插队</strong>。</p>
+<div class="table-wrap"><table><thead><tr><th>方案</th><th>示例</th><th>优点</th><th>缺点</th></tr></thead><tbody>
+<tr><td>按参观动线</td><td><code>A-010</code>、<code>A-020</code>、<code>A-030</code></td><td>游客按顺序走，编号连贯</td><td>改展陈就要重排</td></tr>
+<tr><td>按展厅+序号</td><td><code>H2-007</code></td><td>定位清楚</td><td>跨展厅时编号跳跃</td></tr>
+<tr><td>纯流水号</td><td><code>001</code>–<code>200</code></td><td>简单</td><td>无法插队，加展项只能接尾巴</td></tr>
+</tbody></table></div>
+<p>推荐"<strong>展厅码 + 三位流水 + 预留间隔</strong>"：<code>H2-010</code>、<code>H2-020</code>、<code>H2-030</code>。中间留 10 个空号，加展项时用 <code>H2-015</code>，不用动别人。</p>
+<p>编号一旦确定，它就是文件名、二维码内容、后台记录的唯一键。<strong>不要用展项名称做文件名</strong>——名称会改，编号不该改。</p>
+<pre><code>tour-scripts/
+├── zh/
+│   ├── H1-010_序厅.txt
+│   ├── H1-020_青铜器.txt
+│   └── H2-010_丝路.txt
+└── en/
+    ├── H1-010_prologue.txt
+    └── ...</code></pre>
+<p>中英文文件名前缀（编号）相同，只有描述部分不同。这样"哪个展项缺英文"用 <code>diff</code> 就能查出来。</p>
+<h2 id="s3">第二步：文案有固定结构，别写成散文</h2>
+<p>导览音频有它的收听场景：游客站在展品前，一只手可能拿着手机，注意力只有 60 秒。所以文案结构要固定：</p>
+<div class="table-wrap"><table><thead><tr><th>段落</th><th>字数</th><th>作用</th></tr></thead><tbody>
+<tr><td>一句定位</td><td>15–25 字</td><td>告诉游客"你现在看的是什么"</td></tr>
+<tr><td>两到三个看点</td><td>80–150 字</td><td>每点一句，不展开</td></tr>
+<tr><td>一个收尾钩子</td><td>15–30 字</td><td>引导去看细节或走向下一个展项</td></tr>
+</tbody></table></div>
+<p>超过 120 秒，游客会走开。这不是内容质量问题，是动线问题。</p>
+<p>文案里要避免三样东西：<strong>生僻字不加注音</strong>、<strong>年代只写数字</strong>、<strong>专业术语不解释</strong>。这三样在纸上没问题，念出来就废了。</p>
+<h2 id="s4">第三步：批量合成</h2>
+<pre><code>python -m loudpipe.cli tts synth -d ./tour-scripts/zh -o ./tour-raw/zh \
+  --voice zh-CN-XiaoxiaoNeural --rate "-3%"</code></pre>
+<p>几个和展馆场景相关的细节：</p>
+<ul>
+<li><strong>语速略慢</strong>。导览不是播客，游客在走动、在看展品，信息密度要降。<code>-3%</code> 到 <code>-8%</code> 是常见区间，具体看文案密度。</li>
+<li><strong>一条一个文件</strong>。别把整个展厅合成成一条，那样改一个展项要重做整厅。</li>
+<li><strong>专名先建词典</strong>。青铜器名、少数民族语地名、外文人名，几乎必错。用 <code>dict check</code> 预检比事后返工便宜得多。</li>
+</ul>
+<pre><code>python -m loudpipe.cli dict init -o tour.json
+python -m loudpipe.cli dict check -f tour.json -d ./tour-scripts/zh/H2-010_丝路.txt</code></pre>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_02_zh.png"><source src="../assets/videos/02_tts_zh.mp4" type="video/mp4"></video><figcaption>文档转语音：整目录批量合成，章节切分与断点续传都在这一步</figcaption></figure>
+<figure><img loading="lazy" src="../assets/img/screens/zh/02_1366x768.png" alt="文档转语音面板：一条文档进去，章节音频与 QA 报告一起出来"><figcaption>文档转语音面板：一条文档进去，章节音频与 QA 报告一起出来</figcaption></figure>
+<h2 id="s5">第四步：统一响度与格式</h2>
+<p>导览音频的播放环境很糟糕：手机外放、骨传导耳机、展厅里其他人的说话声、空调噪声。这种情况下<strong>响度一致性比音质更重要</strong>。</p>
+<pre><code>python -m loudpipe.cli run -p podcast_16_lufs -i ./tour-raw/zh -o ./tour-final/zh \
+  --format mp3 --audio-bitrate 128k --channels stereo --target-lufs -16 --trim -j 4</code></pre>
+<p>参数理由：</p>
+<ul>
+<li><strong>-16 LUFS</strong>：移动端外放的通用目标。低于 -20，在嘈杂展厅里听不清；高于 -14，安静展区会显得吵。</li>
+<li><strong>真峰值 -1 dBTP</strong>：手机小喇叭对过载很敏感，超过就破音。</li>
+<li><strong>MP3 128k</strong>：二维码扫码即播，文件要小。200 条 90 秒的音频，128k 一共约 300 MB，可接受；无损会是它的 5 倍以上。</li>
+<li><strong><code>--trim</code></strong>：去掉首尾静音。扫码后立刻出声，比"等 0.5 秒"体验好很多。</li>
+</ul>
+<p><code>-j 4</code> 并行：200 个文件串行跑要等十几分钟，四路并行能压到三四分钟。</p>
+<h2 id="s6">第五步：验收看离群，不听全部</h2>
+<pre><code>python -m loudpipe.cli analyze -i ./tour-final/zh --target -16 --json &gt; qa.json
+python -m loudpipe.cli stats -i ./tour-final/zh --json &gt; stats.json</code></pre>
+<p>200 条不可能逐条听，按三个维度筛：</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>阈值</th><th>异常含义</th></tr></thead><tbody>
+<tr><td>时长</td><td>45–130 秒之外</td><td>文案漏了段落，或混进了注释</td></tr>
+<tr><td>响度</td><td>偏离 -16 LUFS 超 ±0.5</td><td>素材有长静音或直流偏移</td></tr>
+<tr><td>真峰值</td><td>高于 -1 dBTP</td><td>有爆破音，必须回炉</td></tr>
+<tr><td>削波样本</td><td>大于 0</td><td>直接退回重做</td></tr>
+</tbody></table></div>
+<p>筛出来的离群项才逐条听。经验上 200 条里会有 5–15 条被筛出来，这个比例是正常的——它恰好说明筛选是有效的，而不是"全部都合格"。</p>
+<h2 id="s7">第六步：二维码与交付</h2>
+<p>音频文件本身不是交付物，<strong>"扫码能听到正确的那一段"</strong>才是。所以交付前要过一遍映射校验：</p>
+<pre><code># 生成编号 → 文件 的清单，交给二维码生成工具
+ls ./tour-final/zh | sed 's/\.mp3$//' &gt; manifest.txt</code></pre>
+<p>三个必须验证的点：</p>
+<ol>
+<li><strong>每个编号都有音频</strong>。清单条数 = 展项数。</li>
+<li><strong>二维码指向的文件名与音频文件名一致</strong>。这一条最容易错，因为二维码常常是外包做的。</li>
+<li><strong>扫码后能直接播放</strong>，不需要下载、不需要点第二次。</li>
+</ol>
+<p>最后一项是移动端的硬要求：iOS 的 Safari 对自动播放有严格限制，扫码打开的页面必须有一个明确的播放按钮，且按钮足够大。音频本身做成 <code>preload="none"</code>，点了才加载，能显著减少扫码到出声的等待。</p>
+<h2 id="s8">维护：改一个展项的成本应该是 3 分钟</h2>
+<p>上线之后，改动是常态。整个流水线设计得好不好，就看改一个展项要多久：</p>
+<pre><code># 改一条文案后
+python -m loudpipe.cli tts synth -d ./tour-scripts/zh/H2-010_丝路.txt -o ./tour-raw/zh --voice zh-CN-XiaoxiaoNeural
+python -m loudpipe.cli run -p podcast_16_lufs -i ./tour-raw/zh -o ./tour-final/zh --format mp3 --audio-bitrate 128k --target-lufs -16 --trim</code></pre>
+<p>两条命令，三分钟。如果做不到这个速度，说明命名或目录结构有问题——通常是"文案和音频不在同一套编号下"。</p>
+<h2 id="s9">多语言版本：别翻译完就上线</h2>
+<p>中英双语展馆最容易出的问题，是英文版比中文版长了 40%，游客听完英文时人已经走开了。处理方式和 IVR 一样：先量时长，再决定是调语速还是压文案。</p>
+<pre><code>python -m loudpipe.cli analyze -i ./tour-final/en --target -16</code></pre>
+<p>差距在 1.2 倍以内，可以接受；超过 1.5 倍，必须压文案。<strong>展馆导览的时长上限是动线给的，不是文案给的。</strong></p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="25.html"><span>← 上一篇</span><strong>多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段</strong></a><a class="post-nav-item next" href="27.html"><span>下一篇 →</span><strong>无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">导览音频是一门"批发生意"</a></li><li><a href="#s2">第一步：编号规则定死，再动手</a></li><li><a href="#s3">第二步：文案有固定结构，别写成散文</a></li><li><a href="#s4">第三步：批量合成</a></li><li><a href="#s5">第四步：统一响度与格式</a></li><li><a href="#s6">第五步：验收看离群，不听全部</a></li><li><a href="#s7">第六步：二维码与交付</a></li><li><a href="#s8">维护：改一个展项的成本应该是 3 分钟</a></li><li><a href="#s9">多语言版本：别翻译完就上线</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

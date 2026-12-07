@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires — LoudPipe</title>
+<meta name="description" content="Listening with a screen reader is not the same as listening to a podcast. Chapters must be navigable, headings must be spoken, and speed must stay with the user. The EPUB/web pipeline, the relevant WCAG clauses, and the three things TTS cannot read.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/27">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/27">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/27">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires — LoudPipe">
+<meta property="og:description" content="Listening with a screen reader is not the same as listening to a podcast. Chapters must be navigable, headings must be spoken, and speed must stay with the user. The EPUB/web pipeline, the relevant WCAG clauses, and the three things TTS cannot read.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/27">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires — LoudPipe">
+<meta name="twitter:description" content="Listening with a screen reader is not the same as listening to a podcast. Chapters must be navigable, headings must be spoken, and speed must stay with the user. The EPUB/web pipeline, the relevant WCAG clauses, and the three things TTS cannot read.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/27#article","headline":"Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires","description":"Listening with a screen reader is not the same as listening to a podcast. Chapters must be navigable, headings must be spoken, and speed must stay with the user. The EPUB/web pipeline, the relevant WCAG clauses, and the three things TTS cannot read.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Accessibility","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/27","url":"https://audioforge-2b2.pages.dev/blog/en/27","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires","item":"https://audioforge-2b2.pages.dev/blog/en/27"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/27.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Accessibility · LoudPipe</p>
+    <h1>Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires</h1>
+    <p class="post-sub">Accessibility is not a "read aloud" button. It is making content survive when the screen is gone.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~981 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/27.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">Accessible audio is not an audiobook</h2>
+<p>Both produce audio; the requirements differ:</p>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Audiobook</th><th>Accessible reading</th></tr></thead><tbody>
+<tr><td>Chapter structure</td><td>Nice to have</td><td><strong>Required</strong>, or there is no navigation</td></tr>
+<tr><td>Heading narration</td><td>Optional</td><td><strong>Required</strong>, it is the navigation</td></tr>
+<tr><td>Speed</td><td>Chosen by the producer</td><td><strong>Chosen by the user</strong>; ship at normal speed</td></tr>
+<tr><td>Tables and formulas</td><td>Can be skipped</td><td>Must be spoken out</td></tr>
+<tr><td>Images</td><td>Can be omitted</td><td>Must have alternative text, and it must be read</td></tr>
+</tbody></table></div>
+<p>The last row is the crux: an audiobook can ignore figures, accessible reading cannot. A chart without alt text is a blank gap — and in audio, not even a gap that announces itself.</p>
+<h2 id="s2">EPUB to audio: chapters are the only thing that matters</h2>
+<p><code>tts synth</code> reads EPUB, splitting chapters with a three-tier strategy: bookmarks first, then body headings, then page fallback.</p>
+<pre><code>python -m loudpipe.cli tts synth -d book.epub -o ./audiobook \
+  --voice en-US-AriaNeural --m4b --m4b-gap 600 --m4b-cover cover.jpg</code></pre>
+<p>The three flags mean different things here:</p>
+<ul>
+<li><strong><code>--m4b</code></strong> — exports M4B with chapter markers, so players can jump chapters and remember position. <strong>Audio without chapter markers is a cassette tape</strong> for a screen-reader user: to go back one section they drag a slider and guess.</li>
+<li><strong><code>--m4b-gap 600</code></strong> — 600 ms between chapters. Ordinary audiobooks are fine at 300–400 ms; accessibility benefits from 600, because the gap is the auditory cue that a chapter ended.</li>
+<li><strong><code>--m4b-cover</code></strong> — a cover is not decoration. Some players and assistive technologies announce title and author when switching files, and a missing cover often travels with missing metadata.</li>
+</ul>
+<p>Chapter detection is only as good as the source. A scanned-then-converted EPUB, or a "fake EPUB" exported straight from Word (the whole book as one HTML file), degrades the three-tier strategy to page fallback and every chapter is called "page 1". Fix heading levels in the source; that is far cheaper than patching at the audio end.</p>
+<h2 id="s3">Web pages to audio: strip the chrome first</h2>
+<p><code>tts synth</code> also reads HTML, but feeding it a live page yields "Home Products About Contact". Extract the body first:</p>
+<ul>
+<li>drop <code>nav</code>, <code>footer</code>, <code>aside</code>, cookie banners, related-articles blocks;</li>
+<li>keep <code>h1</code>–<code>h3</code> — they are the auditory outline;</li>
+<li>rewrite tables as sentences; do not expect TTS to read <code>&lt;table&gt;</code>;</li>
+<li>turn <code>alt</code> text into speakable sentences, not "figure 1".</li>
+</ul>
+<p>The pragmatic route: get clean body text via reader mode or an extraction library, save as markdown, then hand that to <code>tts synth</code>. <strong>One extra conversion step removes roughly 30% of the junk audio.</strong></p>
+<h2 id="s4">The WCAG clauses that actually apply</h2>
+<p>You do not need the whole specification. These are the audio-relevant ones:</p>
+<div class="table-wrap"><table><thead><tr><th>Clause</th><th>Requirement</th><th>In practice</th></tr></thead><tbody>
+<tr><td>1.4.2 Audio control</td><td>Audio playing automatically for more than 3 seconds needs pause/stop/volume</td><td>A read-aloud player must not autoplay; controls must be obvious</td></tr>
+<tr><td>1.2.1 Prerecorded audio-only</td><td>Provide a text alternative</td><td>Audio and source text must correspond</td></tr>
+<tr><td>1.2.2 Prerecorded captions</td><td>Captions for prerecorded video</td><td>Video content needs its own SRT</td></tr>
+<tr><td>1.2.5 Audio description</td><td>Provide audio description for video</td><td>On-screen information must be spoken</td></tr>
+<tr><td>2.2.1 Timing adjustable</td><td>Time limits can be turned off or extended</td><td>Do not auto-advance pages on a timeout</td></tr>
+</tbody></table></div>
+<p>1.4.2 is the most frequently violated. Plenty of "accessible read-aloud" pages autoplay on entry and give the user no visible pause control — which is worse than having no read-aloud feature at all.</p>
+<h2 id="s5">Speed: the source must be normal speed</h2>
+<p>This is the most common mistake in accessibility audio. To make it "comfortable", producers render at -10%, and the first thing a screen-reader user does is push playback to 2× — at which point pitch and timbre have already degraded.</p>
+<p>The correct approach:</p>
+<ul>
+<li><strong>Ship at normal speed</strong> (or at most -3%); leave rate control to the player.</li>
+<li>Do not use a <code>tempo</code> effect to slow the render; that is irreversible quality loss.</li>
+<li>If a slow version is genuinely needed, <strong>ship it separately and label it</strong>; never replace the normal version.</li>
+</ul>
+<pre><code># Normal speed (default deliverable)
+python -m loudpipe.cli tts synth -d book.epub -o ./audiobook --voice en-US-AriaNeural --m4b
+
+# Slow version (separate deliverable, for older or beginner listeners)
+python -m loudpipe.cli tts synth -d book.epub -o ./audiobook-slow --voice en-US-AriaNeural --rate "-15%" --m4b</code></pre>
+<p><code>--rate</code> is a synthesis-engine parameter: it re-times the articulation rather than stretching a finished waveform. That is exactly why the slow version must be re-synthesized instead of run through <code>tempo</code>.</p>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_02_en.png"><source src="../../assets/videos/02_tts_en.mp4" type="video/mp4"></video><figcaption>Document to speech: EPUB chapter detection, resumable synthesis and M4B packaging in one command</figcaption></figure>
+<figure><img loading="lazy" src="../../assets/img/screens/en/02_1366x768.png" alt="Document-to-speech panel: a document in, chapter audio and a QA report out"><figcaption>Document-to-speech panel: a document in, chapter audio and a QA report out</figcaption></figure>
+<h2 id="s6">Three things TTS cannot read</h2>
+<p>State the limits, or you ship something that fails its users:</p>
+<ol>
+<li><strong>Tables.</strong> TTS flattens a table into an unstructured string. Rewrite in the source: "120,000 in 2020, 180,000 in 2021, up 50 percent."</li>
+<li><strong>Formulas and symbols.</strong> <code>E=mc²</code> becomes "E equals mc squared" or worse. Write the spoken form by hand.</li>
+<li><strong>Information carried by images.</strong> Flowcharts, maps, interface screenshots: even good alt text describes *what it is*, not *how it relates*. That needs dedicated audio description.</li>
+</ol>
+<p>An honest test: <strong>if removing the figure would let a reader misunderstand the passage, TTS alone cannot deliver it.</strong></p>
+<h2 id="s7">Acceptance: two extra checks</h2>
+<p>Beyond level and duration:</p>
+<pre><code>python -m loudpipe.cli stats -i ./audiobook/chapters --json &gt; qa.json</code></pre>
+<ul>
+<li><strong>Chapter count equals source chapter count.</strong> A missing chapter means a passage was swallowed as a running header.</li>
+<li><strong>Every chapter opens with its heading.</strong> That is the auditory anchor; without it the chapter structure does not exist.</li>
+<li><strong>Silence ratio is not anomalous.</strong> Above 15% usually means a structural error — an empty block promoted to a chapter.</li>
+<li><strong>Per-chapter duration has no outliers.</strong> Eight minutes followed by forty seconds means the split is wrong.</li>
+</ul>
+<h2 id="s8">Delivery checklist</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Requirement</th></tr></thead><tbody>
+<tr><td>Container</td><td>M4B (chapter markers) or MP3 (CHAP chapters)</td></tr>
+<tr><td>Loudness</td><td>-19 LUFS (ACX baseline) or platform spec</td></tr>
+<tr><td>True peak</td><td>no higher than -3 dBTP (audiobook convention)</td></tr>
+<tr><td>Chapter gap</td><td>400–600 ms</td></tr>
+<tr><td>Metadata</td><td>title, author, chapter names, cover</td></tr>
+<tr><td>Transcript</td><td>one-to-one with the audio, searchable</td></tr>
+</tbody></table></div>
+<p>The last row is routinely skipped: <strong>audio must ship with a searchable transcript.</strong> For a screen-reader user, "search the phrase, then jump to the audio" is baseline capability, and audio without text locks the content inside a container that cannot be searched.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="26.html"><span>← Previous</span><strong>Museum audio guides: 200 exhibits from copy to QR code in one pass</strong></a><a class="post-nav-item next" href="28.html"><span>Next →</span><strong>Audio for older listeners: slower speech and longer pauses beat a louder voice</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">Accessible audio is not an audiobook</a></li><li><a href="#s2">EPUB to audio: chapters are the only thing that matters</a></li><li><a href="#s3">Web pages to audio: strip the chrome first</a></li><li><a href="#s4">The WCAG clauses that actually apply</a></li><li><a href="#s5">Speed: the source must be normal speed</a></li><li><a href="#s6">Three things TTS cannot read</a></li><li><a href="#s7">Acceptance: two extra checks</a></li><li><a href="#s8">Delivery checklist</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

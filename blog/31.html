@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采样库交付：格式、位深、元数据与一份能自证的验收单 — LoudPipe</title>
+<meta name="description" content="一个采样库能不能被专业用户接受，取决于三件与音质无关的事：格式统一、元数据齐全、验收数据可查。给出母版与试听包的参数、元数据写法，以及批量出验收表的命令。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/31">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/31">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/31">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="采样库交付：格式、位深、元数据与一份能自证的验收单 — LoudPipe">
+<meta property="og:description" content="一个采样库能不能被专业用户接受，取决于三件与音质无关的事：格式统一、元数据齐全、验收数据可查。给出母版与试听包的参数、元数据写法，以及批量出验收表的命令。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/31">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="采样库交付：格式、位深、元数据与一份能自证的验收单 — LoudPipe">
+<meta name="twitter:description" content="一个采样库能不能被专业用户接受，取决于三件与音质无关的事：格式统一、元数据齐全、验收数据可查。给出母版与试听包的参数、元数据写法，以及批量出验收表的命令。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/31#article","headline":"采样库交付：格式、位深、元数据与一份能自证的验收单","description":"一个采样库能不能被专业用户接受，取决于三件与音质无关的事：格式统一、元数据齐全、验收数据可查。给出母版与试听包的参数、元数据写法，以及批量出验收表的命令。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"音乐制作","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/31","url":"https://audioforge-2b2.pages.dev/blog/31","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"采样库交付：格式、位深、元数据与一份能自证的验收单","item":"https://audioforge-2b2.pages.dev/blog/31"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/31.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">音乐制作 · LoudPipe</p>
+    <h1>采样库交付：格式、位深、元数据与一份能自证的验收单</h1>
+    <p class="post-sub">采样库被退货，很少因为声音不好，多因为"打开发现 48 个文件里有 3 个是 44.1k"。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 2701 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/31.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">专业用户第一眼看什么</h2>
+<p>拿到一个采样包，专业用户不会先听，会先看三样：</p>
+<ol>
+<li><strong>格式是否统一</strong>。采样率、位深、声道数是否一致；</li>
+<li><strong>命名是否有规律</strong>。能不能靠文件名排序、筛选、批量导入；</li>
+<li><strong>元数据是否可读</strong>。DAW 里能不能看到时长、峰值、调性、来源。</li>
+</ol>
+<p>这三样决定"能不能用"，音色决定"愿不愿意用"。而退货理由里，前者占绝大多数。</p>
+<h2 id="s2">母版与试听包：两套参数</h2>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>母版（Master）</th><th>试听包（Preview）</th></tr></thead><tbody>
+<tr><td>容器</td><td>WAV</td><td>MP3</td></tr>
+<tr><td>采样率</td><td>48000 Hz</td><td>44100 Hz</td></tr>
+<tr><td>位深</td><td>24-bit</td><td>—</td></tr>
+<tr><td>码率</td><td>—</td><td>128–192 kbps</td></tr>
+<tr><td>声道</td><td>单声道（one-shot）/ 立体声（loop）</td><td>同母版</td></tr>
+<tr><td>真峰值</td><td>-1 dBTP</td><td>-1 dBTP</td></tr>
+<tr><td>响度</td><td>不做 LUFS 归一</td><td>不做 LUFS 归一</td></tr>
+</tbody></table></div>
+<p>两条容易做错的地方：</p>
+<p><strong>一、不要给 one-shot 做 LUFS 归一。</strong> 400 ms 门限对短采样无效，量出来是 <code>-inf</code>，归一化会给出一个随机增益。采样包统一的是<strong>峰值</strong>，不是响度。</p>
+<p><strong>二、试听包的采样率降到 44.1k 是可以的，母版不要。</strong> 母版必须保留最高规格，因为用户会拿它做变速、变调、重采样；44.1k 的素材在 48k 工程里重采样一次就损失一次。</p>
+<pre><code># 母版：只统一格式，不动增益
+python -m loudpipe.cli run -p game_vo_lufs -i ./samples -o ./master \
+  --sample-rate 48000 --bit-depth 24 --channels mono --true-peak -1
+
+# 试听包：降采样率 + 转 MP3
+python -m loudpipe.cli run -p game_vo_lufs -i ./master -o ./preview \
+  --format mp3 --audio-bitrate 160k --sample-rate 44100</code></pre>
+<h2 id="s3">命名：让文件名本身成为元数据</h2>
+<p>好的命名让用户不用打开表格就能筛选：</p>
+<pre><code>kick_punch_01.wav
+kick_soft_02.wav
+snare_hard_01.wav
+snare_rim_03.wav</code></pre>
+<p>四个字段：<strong>类别_变体_序号</strong>。规则简单到不需要文档，但足以支撑排序与筛选。</p>
+<p><code>--name-pattern</code> 可以把这套规则套用到整批文件：</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./raw -o ./master \
+  --name-pattern "^(?P&lt;category&gt;[a-z]+)_(?P&lt;variant&gt;[a-z]+)_(?P&lt;index&gt;\d+)$" \
+  --sample-rate 48000 --bit-depth 24</code></pre>
+<p>命名里<strong>不要出现空格、中文、大写混用</strong>。空格会让命令行工具出错，中文在部分 DAW 里显示为乱码，大小写混用会让排序在不同系统上不一致。</p>
+<h2 id="s4">元数据：写进文件，而不是写在 README 里</h2>
+<p>README 会丢，文件里的元数据不会。WAV 支持三套：</p>
+<div class="table-wrap"><table><thead><tr><th>结构</th><th>写什么</th><th>谁能读</th></tr></thead><tbody>
+<tr><td>RIFF <code>LIST/INFO</code></td><td>名称、作者、注释、日期</td><td>几乎所有播放器与 DAW</td></tr>
+<tr><td>BWF <code>bext</code></td><td>描述、来源、日期、时间码</td><td>专业音频软件、广播系统</td></tr>
+<tr><td>iXML</td><td>场景、镜头、take、麦克风</td><td>Pro Tools、Nuendo 等</td></tr>
+</tbody></table></div>
+<pre><code>python -m loudpipe.cli run -p game_vo_meta -i ./master -o ./final \
+  --sample-rate 48000 --bit-depth 24</code></pre>
+<p><code>game_vo_meta</code> 预设会写 BWF 与 iXML。这一步的关键优势是<strong>直接改字节、不重编码</strong>——元数据写入不会带来任何音质损失，所以可以在流程最后一步做。</p>
+<p>值得写进元数据的信息：</p>
+<ul>
+<li><strong>来源</strong>：哪台设备、哪个麦克风、什么房间；</li>
+<li><strong>日期</strong>：录制日期，用于版本追溯；</li>
+<li><strong>处理链</strong>：做过哪些处理（降噪多少 dB、有没有压缩）；</li>
+<li><strong>许可</strong>：授权范围。这一条在商用采样库里是硬要求。</li>
+</ul>
+<h2 id="s5">验收单：让数据替你说话</h2>
+<p>一个采样库交付时应该附一份可查的验收数据，而不是一句"已检查"。</p>
+<pre><code>python -m loudpipe.cli stats -i ./final --json &gt; qa-stats.json
+python -m loudpipe.cli analyze -i ./final --json &gt; qa-loudness.json
+python -m loudpipe.cli spectrum -i ./final -o ./spectra</code></pre>
+<p>三份数据分别回答三个问题：</p>
+<div class="table-wrap"><table><thead><tr><th>命令</th><th>回答</th><th>异常信号</th></tr></thead><tbody>
+<tr><td><code>stats</code></td><td>峰值、RMS、波峰因数、削波样本</td><td>削波样本 &gt; 0，直接退回</td></tr>
+<tr><td><code>analyze</code></td><td>时长、LUFS、真峰值</td><td>真峰值 &gt; -1 dBTP</td></tr>
+<tr><td><code>spectrum</code></td><td>分带能量、峰值频率</td><td>高频能量为零（说明被低通滤过）</td></tr>
+</tbody></table></div>
+<p>验收表长这样：</p>
+<div class="table-wrap"><table><thead><tr><th>检查项</th><th>标准</th><th>实际</th><th>结论</th></tr></thead><tbody>
+<tr><td>文件数</td><td>与 mapping 一致</td><td>180/180</td><td>通过</td></tr>
+<tr><td>采样率</td><td>全部 48000</td><td>180/180</td><td>通过</td></tr>
+<tr><td>位深</td><td>全部 24-bit</td><td>180/180</td><td>通过</td></tr>
+<tr><td>真峰值</td><td>≤ -1 dBTP</td><td>最大 -1.2</td><td>通过</td></tr>
+<tr><td>削波样本</td><td>0</td><td>0</td><td>通过</td></tr>
+<tr><td>时长离群</td><td>无</td><td>2 个（见下）</td><td>待确认</td></tr>
+<tr><td>元数据</td><td>全部含 INFO + iXML</td><td>178/180</td><td>返工</td></tr>
+</tbody></table></div>
+<p>"待确认"那一行是有意留的：<strong>验收表的价值不在于全部通过，而在于离群项被明确列出</strong>。两个时长离群的采样可能是刻意的（比如一个长的 crash），但必须由交付方说明，而不是让用户自己发现。</p>
+<figure><img loading="lazy" src="../assets/img/screens/zh/01_1366x768.png" alt="批量任务面板：母版与试听包分两批处理，逐文件状态可见"><figcaption>批量任务面板：母版与试听包分两批处理，逐文件状态可见</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_04_zh.png"><source src="../assets/videos/04_quality_report_zh.mp4" type="video/mp4"></video><figcaption>质检报告：文件数、采样率、峰值与削波一表可查</figcaption></figure>
+<h2 id="s6">目录结构</h2>
+<pre><code>sample-pack-v1/
+├── master/            48k 24bit WAV
+├── preview/           44.1k MP3 试听
+├── spectra/           频谱图（可选，给声音设计师看）
+├── qa-stats.json
+├── qa-loudness.json
+├── mapping.csv        编号 → 类别 → 变体 → 来源
+├── LICENSE.txt
+└── README.md          一段话说明怎么用</code></pre>
+<p><code>mapping.csv</code> 和 <code>LICENSE.txt</code> 是两个不能省的文件。前者让库可检索，后者决定它能不能被商用——<strong>没有明确许可的采样库，专业用户一律不用</strong>，哪怕免费。</p>
+<h2 id="s7">版本化</h2>
+<p>采样库会迭代：加 20 个新采样、修 3 个削波的。用版本号管理，不要覆盖：</p>
+<pre><code>sample-pack-v1/   （已发布，不再改动）
+sample-pack-v2/   （新增 20 个，修复 3 个）</code></pre>
+<p>每次发布附一份 <code>CHANGELOG.md</code>，写清"新增/修改/删除"三类变更。用户升级时能对照，也能解释"为什么这个 kick 听起来变了"。</p>
+<h2 id="s8">一个常见误解</h2>
+<p>很多人以为采样库的核心竞争力是"音色独特"。实际上，<strong>同等音色水平下，能用的那个赢</strong>。格式统一、命名规律、元数据齐全、有验收数据的库，用户拖进工程就能干活；音色再好但需要手动整理两小时的库，大概率躺在下载目录里。</p>
+<p>整理成本是真实成本，而且是<strong>由用户承担的成本</strong>——这就是为什么它值得你在交付前花两小时做完。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="30.html"><span>← 上一篇</span><strong>采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">专业用户第一眼看什么</a></li><li><a href="#s2">母版与试听包：两套参数</a></li><li><a href="#s3">命名：让文件名本身成为元数据</a></li><li><a href="#s4">元数据：写进文件，而不是写在 README 里</a></li><li><a href="#s5">验收单：让数据替你说话</a></li><li><a href="#s6">目录结构</a></li><li><a href="#s7">版本化</a></li><li><a href="#s8">一个常见误解</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

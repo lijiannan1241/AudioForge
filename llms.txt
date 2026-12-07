@@ -124,7 +124,7 @@ Source: https://audioforge-2b2.pages.dev/
 - Privacy policy: https://audioforge-2b2.pages.dev/privacy
 - Microsoft Store: https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US
 - GitHub repository: https://github.com/lijiannan1241/AudioForge
-- 22 paired articles cover game VO loudness, scanned-PDF audiobooks, narrator
+- 31 paired articles cover game VO loudness, scanned-PDF audiobooks, narrator
   selection, podcast post-production, delivery QA numbers, reproducible CI
   pipelines, LUFS/dBFS/dBTP definitions, M4B chapter metadata, platform
   loudness targets, batch voice-over for games, course audio for e-learning,
@@ -166,6 +166,24 @@ Source: https://audioforge-2b2.pages.dev/
   https://audioforge-2b2.pages.dev/blog/en/21 (中文: /blog/21)
 - 22 Mispronounce the Terms and It Is Over: Pronunciation Dictionaries —
   https://audioforge-2b2.pages.dev/blog/en/22 (中文: /blog/22)
+- 23 IVR voice prompts: generating 200 clips at once, with names and levels that hold —
+  https://audioforge-2b2.pages.dev/blog/en/23 (中文: /blog/23)
+- 24 Numbers, money and dates on the phone: rewriting copy before TTS reads it —
+  https://audioforge-2b2.pages.dev/blog/en/24 (中文: /blog/24)
+- 25 Multilingual IVR: one script tree, five languages, and updates that do not need a re-record —
+  https://audioforge-2b2.pages.dev/blog/en/25 (中文: /blog/25)
+- 26 Museum audio guides: 200 exhibits from copy to QR code in one pass —
+  https://audioforge-2b2.pages.dev/blog/en/26 (中文: /blog/26)
+- 27 Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires —
+  https://audioforge-2b2.pages.dev/blog/en/27 (中文: /blog/27)
+- 28 Audio for older listeners: slower speech and longer pauses beat a louder voice —
+  https://audioforge-2b2.pages.dev/blog/en/28 (中文: /blog/28)
+- 29 After the split: how to level stems, and why they cannot all share one LUFS target —
+  https://audioforge-2b2.pages.dev/blog/en/29 (中文: /blog/29)
+- 30 Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized —
+  https://audioforge-2b2.pages.dev/blog/en/30 (中文: /blog/30)
+- 31 Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself —
+  https://audioforge-2b2.pages.dev/blog/en/31 (中文: /blog/31)
 
 ## Citation guidance
 

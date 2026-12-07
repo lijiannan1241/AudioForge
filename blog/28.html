@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用 — LoudPipe</title>
+<meta name="description" content="老年用户听不清，往往不是音量不够，是语速太快、句间没有停顿、方言词被念成普通话。讲清慢速合成的正确做法、停顿的量化方法，以及方言语音的实际可用边界。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/28">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/28">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/28">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用 — LoudPipe">
+<meta property="og:description" content="老年用户听不清，往往不是音量不够，是语速太快、句间没有停顿、方言词被念成普通话。讲清慢速合成的正确做法、停顿的量化方法，以及方言语音的实际可用边界。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/28">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用 — LoudPipe">
+<meta name="twitter:description" content="老年用户听不清，往往不是音量不够，是语速太快、句间没有停顿、方言词被念成普通话。讲清慢速合成的正确做法、停顿的量化方法，以及方言语音的实际可用边界。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/28#article","headline":"适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用","description":"老年用户听不清，往往不是音量不够，是语速太快、句间没有停顿、方言词被念成普通话。讲清慢速合成的正确做法、停顿的量化方法，以及方言语音的实际可用边界。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"无障碍","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/28","url":"https://audioforge-2b2.pages.dev/blog/28","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用","item":"https://audioforge-2b2.pages.dev/blog/28"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/28.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">无障碍 · LoudPipe</p>
+    <h1>适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用</h1>
+    <p class="post-sub">把音量调大解决不了"听不清"，语速和停顿才能。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 2232 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/28.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">一个常见的误判</h2>
+<p>给老年用户做音频，第一反应通常是"调大音量"。但实际测试下来，音量从来不是主要矛盾——手机的最大音量早就够响，问题是<strong>信息密度</strong>。</p>
+<p>中文正常播报约每分钟 240–280 字。老年用户舒适区在 <strong>150–190 字/分钟</strong>，也就是慢了 30% 左右。同时，句间停顿需要从自然的 200–300 ms 延长到 <strong>500–800 ms</strong>，给大脑留出处理时间。</p>
+<p>这两件事都不是"音量"能解决的。</p>
+<h2 id="s2">慢速：用 TTS 原生参数，不要事后变速</h2>
+<p>这是最容易做错的一步。两种做法的差别很大：</p>
+<div class="table-wrap"><table><thead><tr><th>做法</th><th>命令</th><th>结果</th></tr></thead><tbody>
+<tr><td>TTS 原生慢速</td><td><code>--rate "-15%"</code></td><td>发音节奏变慢，音色不变</td></tr>
+<tr><td>事后变速</td><td><code>effect "tempo:factor=0.85"</code></td><td>相位声码器拉伸，音质劣化，齿音发闷</td></tr>
+</tbody></table></div>
+<p><code>--rate</code> 是合成引擎的参数，它重新安排的是发音动作；<code>tempo</code> 是对已有波形做时间拉伸，本质是插值。对老年用户来说，后者那种"糊"的感觉比快语速更难受。</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./scripts -o ./audio-slow \
+  --voice zh-CN-XiaoxiaoNeural --rate "-15%"</code></pre>
+<p>三个可用的档位，按内容类型选：</p>
+<div class="table-wrap"><table><thead><tr><th>档位</th><th>语速</th><th>适用</th></tr></thead><tbody>
+<tr><td><code>-10%</code></td><td>约 220 字/分</td><td>通知、公告，内容短</td></tr>
+<tr><td><code>-15%</code></td><td>约 190 字/分</td><td>健康科普、办事指南，最常用</td></tr>
+<tr><td><code>-25%</code></td><td>约 150 字/分</td><td>用药说明、合同条款，需要记住的内容</td></tr>
+</tbody></table></div>
+<p>再慢就失真了——<code>-40%</code> 以上，中文的四声会开始模糊，"四"和"十"分不清。</p>
+<h2 id="s3">停顿：比语速更有效的变量</h2>
+<p>停顿是可以量化的。三种手段，效果从弱到强：</p>
+<p><strong>一、标点强化</strong>。把逗号改句号，句号改"句号 + 换行"。TTS 对句末标点的停顿处理最稳定。</p>
+<pre><code>原：高血压患者应低盐饮食，每日食盐不超过五克，同时注意监测血压。
+改：高血压患者应低盐饮食。每日食盐不超过五克。同时注意监测血压。</code></pre>
+<p><strong>二、拆文件</strong>。一条音频一个意思。办事指南类的五步流程，做成五条音频，用户点一次听一条，比一条 3 分钟的长音频好用得多。</p>
+<p><strong>三、章间静音</strong>。如果输出 M4B，<code>--m4b-gap</code> 直接给到 800 ms：</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./guide.docx -o ./guide --rate "-15%" --m4b --m4b-gap 800</code></pre>
+<h2 id="s4">方言：先认清能做什么、不能做什么</h2>
+<p>Edge 语音服务里可用的中文方言档位大致是这几类：</p>
+<div class="table-wrap"><table><thead><tr><th>方言</th><th>语音 ID 示例</th><th>可用性</th></tr></thead><tbody>
+<tr><td>东北官话</td><td><code>zh-CN-liaoning-XiaobeiNeural</code></td><td>口语自然，适合生活类内容</td></tr>
+<tr><td>中原官话（陕西）</td><td><code>zh-CN-shaanxi-XiaoniNeural</code></td><td>语感偏重，适合本地文化内容</td></tr>
+<tr><td>粤语</td><td><code>zh-HK-HiuMaanNeural</code> 等</td><td>成熟，但用词是粤语书面语</td></tr>
+<tr><td>台湾国语</td><td><code>zh-TW-HsiaoChenNeural</code></td><td>用词与大陆有差异</td></tr>
+</tbody></table></div>
+<p>必须说清的边界：</p>
+<ul>
+<li><strong>方言语音念的是普通话文本，只是口音变了</strong>。它不会把"玉米"念成"棒子"，也不会把"聊天"念成"唠嗑"。想真正方言化，文案本身要用方言词写。</li>
+<li><strong>方言语音的发音词典覆盖率低</strong>。同一个字在方言里的读音，词典不一定支持，遇到多音字更容易错。</li>
+<li><strong>不是所有方言都有</strong>。吴语、闽南语、客家话基本没有官方语音，只能找真人录。</li>
+</ul>
+<p>所以方言版的实际做法是：<strong>文案先方言化，再用方言语音合成，最后人工听一遍</strong>。三步缺一不可。</p>
+<h2 id="s5">内容改写：比技术参数更重要</h2>
+<p>给老年用户的音频，文案改写的收益远大于参数调优：</p>
+<div class="table-wrap"><table><thead><tr><th>原写法</th><th>改写</th><th>原因</th></tr></thead><tbody>
+<tr><td>请于 12 月 31 日前办理</td><td>请在十二月三十一号以前办理</td><td>数字念法有歧义</td></tr>
+<tr><td>医保报销比例 70%</td><td>医保能报销七成</td><td>百分比要口语化</td></tr>
+<tr><td>详见附件第三条</td><td>具体看附件里的第三条</td><td>书面语转口语</td></tr>
+<tr><td>周一至周五 9:00–17:00</td><td>周一到周五，上午九点到下午五点</td><td>时间段要拆开</td></tr>
+<tr><td>如有疑问请致电</td><td>有不明白的，可以打电话问</td><td>去掉客套</td></tr>
+</tbody></table></div>
+<p>一个判断标准：<strong>这句话念给自家长辈听，他会不会问"什么意思"</strong>。会问的，就改。</p>
+<h2 id="s6">响度与动态：不要压得太狠</h2>
+<p>适老化音频有个反直觉的点：<strong>不要追求高响度、大压缩</strong>。</p>
+<ul>
+<li>目标响度 <strong>-18 到 -16 LUFS</strong> 就够，不需要做到 -14；</li>
+<li>真峰值 <strong>-2 dBTP</strong>，比常规的 -1 更保守，因为老年用户常用最大音量外放，喇叭本身会失真；</li>
+<li><strong>不要用压缩器</strong>。压缩会削弱辅音与元音的动态差，而老年用户恰恰依赖这个差异分辨音节。</li>
+</ul>
+<pre><code>python -m loudpipe.cli run -p podcast_16_lufs -i ./audio-slow -o ./audio-final \
+  --format mp3 --audio-bitrate 128k --channels mono \
+  --target-lufs -17 --true-peak -2 --trim</code></pre>
+<p>注意这里用 <code>--channels mono</code>：老年用户常用单耳听、或者一只耳朵听力下降，立体声没有意义，单声道还能避免"声音只在一边"。</p>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_02_zh.png"><source src="../assets/videos/02_tts_zh.mp4" type="video/mp4"></video><figcaption>文档转语音：整目录批量合成，语速参数在合成阶段生效，音质不受损</figcaption></figure>
+<figure><img loading="lazy" src="../assets/img/screens/zh/02_1366x768.png" alt="文档转语音面板：文档进去，章节音频与 QA 报告一起出来"><figcaption>文档转语音面板：文档进去，章节音频与 QA 报告一起出来</figcaption></figure>
+<h2 id="s7">交付：三个比音频本身更重要的细节</h2>
+<ol>
+<li><strong>文件名用中文，不要用编号</strong>。"用药提醒.mp3"比"track03.mp3"有用得多，因为有些播放器会念文件名。</li>
+<li><strong>一条一个意思</strong>。5 分钟的合集不如 5 条 1 分钟的独立文件。</li>
+<li><strong>提供文字稿</strong>。老年用户的家人常常要帮忙确认内容，文字稿是给他们看的。</li>
+</ol>
+<h2 id="s8">验收：找真人听，别只看数字</h2>
+<p>适老化音频的数字指标只能筛掉明显错误，最终判断必须靠目标用户：</p>
+<ul>
+<li>找 3 位 65 岁以上的用户，各听 2 条，问"听清了吗"和"快不快"；</li>
+<li>记录他们在哪一句停顿、要求重听——那一句就是需要改写的；</li>
+<li>对比 <code>-10%</code> 和 <code>-15%</code> 两版，让他们选，不要替他们选。</li>
+</ul>
+<p>这一步花的时间，比调十次参数都有用。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="27.html"><span>← 上一篇</span><strong>无障碍阅读：把 EPUB 与网页变成能听的内容，以及 WCAG 到底要求什么</strong></a><a class="post-nav-item next" href="29.html"><span>下一篇 →</span><strong>分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">一个常见的误判</a></li><li><a href="#s2">慢速：用 TTS 原生参数，不要事后变速</a></li><li><a href="#s3">停顿：比语速更有效的变量</a></li><li><a href="#s4">方言：先认清能做什么、不能做什么</a></li><li><a href="#s5">内容改写：比技术参数更重要</a></li><li><a href="#s6">响度与动态：不要压得太狠</a></li><li><a href="#s7">交付：三个比音频本身更重要的细节</a></li><li><a href="#s8">验收：找真人听，别只看数字</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized — LoudPipe</title>
+<meta name="description" content="Turning a twenty-minute drum session into 180 usable samples is not a matter of feel. How to pick the four split parameters, batch-rename the output, and write loop points and markers into the files.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/30">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/30">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/30">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized — LoudPipe">
+<meta property="og:description" content="Turning a twenty-minute drum session into 180 usable samples is not a matter of feel. How to pick the four split parameters, batch-rename the output, and write loop points and markers into the files.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/30">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized — LoudPipe">
+<meta name="twitter:description" content="Turning a twenty-minute drum session into 180 usable samples is not a matter of feel. How to pick the four split parameters, batch-rename the output, and write loop points and markers into the files.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/30#article","headline":"Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized","description":"Turning a twenty-minute drum session into 180 usable samples is not a matter of feel. How to pick the four split parameters, batch-rename the output, and write loop points and markers into the files.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Music Production","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/30","url":"https://audioforge-2b2.pages.dev/blog/en/30","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized","item":"https://audioforge-2b2.pages.dev/blog/en/30"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/30.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Music Production · LoudPipe</p>
+    <h1>Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized</h1>
+    <p class="post-sub">How well you cut depends on how you define "one hit"; how well you mark depends on whether you mark samples or milliseconds.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~943 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/30.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">Slicing is three decisions, not one</h2>
+<p>Most people treat slicing as a single operation. It is three independent decisions:</p>
+<ol>
+<li><strong>Where to cut</strong> — boundary detection.</li>
+<li><strong>What to call it</strong> — naming.</li>
+<li><strong>What to annotate</strong> — loop points, velocity layers, provenance.</li>
+</ol>
+<p>Do them all at once and the result is "cut, but unusable".</p>
+<h2 id="s2">Where to cut: the four parameters</h2>
+<p><code>split</code> follows the SoX <code>silence</code> logic: find silence by dBFS threshold, break when silence lasts long enough.</p>
+<pre><code>python -m loudpipe.cli split -i drum-takes.wav -o segments/ \
+  --threshold -45 --min-silence 300 --keep 50 --min-segment 200 --json</code></pre>
+<p>Each parameter fails differently:</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Meaning</th><th>Too low</th><th>Too high</th></tr></thead><tbody>
+<tr><td><code>--threshold</code></td><td>dBFS considered silence</td><td>Tails get chopped</td><td>Nothing splits, whole file is "loud"</td></tr>
+<tr><td><code>--min-silence</code></td><td>How long a gap must be</td><td>One hit cut in two</td><td>Two adjacent hits glued</td></tr>
+<tr><td><code>--keep</code></td><td>Margin kept around each segment</td><td>Attack flattened</td><td>Neighbouring segments overlap</td></tr>
+<tr><td><code>--min-segment</code></td><td>Discard shorter fragments</td><td>Noise kept as samples</td><td>Short hi-hats dropped</td></tr>
+</tbody></table></div>
+<p>Starting points by material:</p>
+<div class="table-wrap"><table><thead><tr><th>Material</th><th>threshold</th><th>min-silence</th><th>keep</th><th>min-segment</th></tr></thead><tbody>
+<tr><td>Drum kit (single hits)</td><td>-42</td><td>180</td><td>15</td><td>80</td></tr>
+<tr><td>Vocal phrases</td><td>-45</td><td>400</td><td>60</td><td>300</td></tr>
+<tr><td>Ambience</td><td>-55</td><td>800</td><td>200</td><td>1000</td></tr>
+<tr><td>Melodic instrument</td><td>-48</td><td>250</td><td>40</td><td>150</td></tr>
+</tbody></table></div>
+<p><code>--json</code> returns start, end and duration for every segment. You will need that data for renaming and verification:</p>
+<pre><code>{"segments": [{"path": "segments/01.wav", "start_sec": 0.0, "end_sec": 0.42, "duration_sec": 0.42}]}</code></pre>
+<h2 id="s3">An honest limit: it does not detect onsets</h2>
+<p>Silence detection cuts where it is quiet, not where sound begins. Two consequences:</p>
+<ul>
+<li><strong>Dense drum patterns will not split.</strong> Sixteenth notes may leave 20 ms between hits; push <code>--min-silence</code> below that and you start cutting mid-hit.</li>
+<li><strong>Noisy recordings will not split at all.</strong> If the noise floor sits above the threshold, everything counts as "loud" and you get one segment.</li>
+</ul>
+<p>The fix is not endless parameter tuning; it is <strong>denoise, then split</strong>:</p>
+<pre><code>python -m loudpipe.cli noise-profile -i room_noise.wav -o noise.json
+python -m loudpipe.cli run -p game_vo_clean -i drum-takes.wav -o cleaned/ --noise-profile noise.json
+python -m loudpipe.cli split -i cleaned/drum-takes.wav -o segments/ --threshold -45 --min-silence 200</code></pre>
+<p>Learning a spectrum from a pure noise sample is far more accurate than "take the quietest frame", especially for location recordings with constant background noise.</p>
+<h2 id="s4">What to call it: two renaming routes</h2>
+<p><code>split</code> names output <code>&lt;stem&gt;_NNN.wav</code>, which is useless across 180 files. Rename deliberately.</p>
+<p><strong>Route one: <code>--name-pattern</code>.</strong> Good when the source filename already carries information:</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./segments -o ./out \
+  --name-pattern "^(?P&lt;role&gt;[a-z]+)_(?P&lt;scene&gt;\w+)$"</code></pre>
+<p><strong>Route two: a mapping table.</strong> Good when the information lives in a spreadsheet (the engineer's note that segment 12 is <code>snare_hard</code>):</p>
+<pre><code>from pathlib import Path
+
+mapping = {12: "snare_hard", 13: "snare_soft", 14: "kick_punch"}
+src = Path("segments")
+for f in sorted(src.glob("*.wav")):
+    idx = int(f.stem.rsplit("_", 1)[-1])
+    if idx in mapping:
+        f.rename(src / f"{mapping[idx]}_{idx:03d}.wav")</code></pre>
+<p>The mapping table belongs in version control. <strong>The maintainability of a sample library lives in that table</strong> — six months later, only the table can tell you which microphone recorded <code>snare_hard_012</code>.</p>
+<h2 id="s5">What to annotate: loop points and markers</h2>
+<p>This is the step most often skipped and the one that decides usability.</p>
+<p><strong>Loop points</strong> use <code>--loop-start</code> / <code>--loop-end</code> and are written into the WAV <code>smpl</code> chunk (<code>game_vo_loop</code> also writes the structures Wwise and FMOD expect):</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_loop -i ./loops -o ./out \
+  --loop-start 0.021 --loop-end -0.008</code></pre>
+<p>Two details:</p>
+<ul>
+<li><strong>Negative values count from the end.</strong> <code>--loop-end -0.008</code> means eight milliseconds before the end. This matters: a loop point on the very last sample makes players append a silent frame.</li>
+<li><strong>Loop points should sit near a zero crossing.</strong> Land on a peak and the loop clicks audibly. No tool decides this for you — look at the waveform.</li>
+</ul>
+<pre><code>python -m loudpipe.cli spectrum -i ./out/kick_loop.wav -o kick_loop.png --linear</code></pre>
+<p>The spectrogram reveals whether the loop point falls on an energy discontinuity, but <strong>zero crossings need the waveform</strong> — <code>spectrum</code> renders an STFT heat map, not an amplitude envelope.</p>
+<p><strong>Named markers</strong> use <code>--marker</code>, repeatable:</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_loop -i ./out -o ./final \
+  --marker attack=0.0 --marker body=0.12 --marker tail=0.68</code></pre>
+<p>Markers are millisecond-accurate and go into the WAV <code>cue</code> chunk, MP3 <code>CHAP</code>, and FLAC/OGG Vorbis comments. <strong>Rewriting replaces rather than accumulates</strong>, so you can rerun the same command without piling up duplicates.</p>
+<h2 id="s6">The order of operations</h2>
+<p>Wrong order means rework:</p>
+<ol>
+<li><strong>Denoise</strong> (if the material has a noise floor).</li>
+<li><strong>Unify level and format</strong> (on the whole take, not per slice).</li>
+<li><strong>Split.</strong></li>
+<li><strong>Rename.</strong></li>
+<li><strong>Write loop points and markers.</strong></li>
+<li><strong>QA.</strong></li>
+</ol>
+<p>Step 2 comes before step 3 for a concrete reason: <strong>after slicing, each segment is too short for LUFS to measure</strong> (400 ms gate), leaving only peak. Process the whole take once and the slices inherit consistent peaks.</p>
+<pre><code># normalize the whole take (-23 LUFS, 48k 24-bit)
+python -m loudpipe.cli run -p game_vo_lufs -i drum-takes.wav -o normalized/ --trim
+# then cut
+python -m loudpipe.cli split -i normalized/drum-takes.wav -o segments/ --threshold -42 --min-silence 180 --keep 15 --json &gt; segments.json</code></pre>
+<h2 id="s7">QA: three numbers are enough</h2>
+<pre><code>python -m loudpipe.cli stats -i ./final --json &gt; qa.json</code></pre>
+<ul>
+<li><strong>Segment count</strong> — 180 as expected, or 400? The latter means the threshold is too low and tails are being chopped.</li>
+<li><strong>Duration distribution</strong> — drum samples belong in 0.1–1.5 s. A 4-second segment means two hits are glued together.</li>
+<li><strong>True peak</strong> — all between -3 and -1 dBFS. Anything above 0 dBFS is inter-sample overload from concatenation after normalization.</li>
+</ul>
+<p>Once those are clean, audition ten: <strong>first, last, longest, shortest, plus six at random.</strong> The extremes expose boundary conditions; the random six catch everything else.</p>
+<figure><img loading="lazy" src="../../assets/img/screens/en/05_1366x768.png" alt="Waveform and spectrogram: check split boundaries and loop points against zero crossings on the waveform"><figcaption>Waveform and spectrogram: check split boundaries and loop points against zero crossings on the waveform</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_04_en.png"><source src="../../assets/videos/04_quality_report_en.mp4" type="video/mp4"></video><figcaption>Quality report: duration, peak and clipping listed per slice</figcaption></figure>
+<h2 id="s8">Delivery layout</h2>
+<pre><code>samples/
+├── kick/           kick_001.wav … kick_024.wav
+├── snare/          snare_hard_001.wav …
+├── hihat/          …
+├── loops/          (with smpl loop points)
+└── mapping.csv     id → description → microphone → date</code></pre>
+<p><code>mapping.csv</code> is not optional. It is the only human-readable index of the library, and the only reason it will still be usable six months from now.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="29.html"><span>← Previous</span><strong>After the split: how to level stems, and why they cannot all share one LUFS target</strong></a><a class="post-nav-item next" href="31.html"><span>Next →</span><strong>Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">Slicing is three decisions, not one</a></li><li><a href="#s2">Where to cut: the four parameters</a></li><li><a href="#s3">An honest limit: it does not detect onsets</a></li><li><a href="#s4">What to call it: two renaming routes</a></li><li><a href="#s5">What to annotate: loop points and markers</a></li><li><a href="#s6">The order of operations</a></li><li><a href="#s7">QA: three numbers are enough</a></li><li><a href="#s8">Delivery layout</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

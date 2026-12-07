@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multilingual IVR: one script tree, five languages, and updates that do not need a re-record — LoudPipe</title>
+<meta name="description" content="Building the same menu tree in five languages is not a translation problem. It is semantic length, consistent voice and version control. A directory convention, a batch pass and a duration table make it maintainable.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/25">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/25">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/25">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Multilingual IVR: one script tree, five languages, and updates that do not need a re-record — LoudPipe">
+<meta property="og:description" content="Building the same menu tree in five languages is not a translation problem. It is semantic length, consistent voice and version control. A directory convention, a batch pass and a duration table make it maintainable.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/25">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multilingual IVR: one script tree, five languages, and updates that do not need a re-record — LoudPipe">
+<meta name="twitter:description" content="Building the same menu tree in five languages is not a translation problem. It is semantic length, consistent voice and version control. A directory convention, a batch pass and a duration table make it maintainable.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/25#article","headline":"Multilingual IVR: one script tree, five languages, and updates that do not need a re-record","description":"Building the same menu tree in five languages is not a translation problem. It is semantic length, consistent voice and version control. A directory convention, a batch pass and a duration table make it maintainable.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Enterprise IVR","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/25","url":"https://audioforge-2b2.pages.dev/blog/en/25","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Multilingual IVR: one script tree, five languages, and updates that do not need a re-record","item":"https://audioforge-2b2.pages.dev/blog/en/25"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/25.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Enterprise IVR · LoudPipe</p>
+    <h1>Multilingual IVR: one script tree, five languages, and updates that do not need a re-record</h1>
+    <p class="post-sub">Translation takes a day. Maintenance takes three years — and maintenance is where multilingual prompts fail.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~971 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/25.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">The three real problems</h2>
+<p>Anyone who has shipped this once knows translation is the easy part. The work is in these three:</p>
+<ol>
+<li><strong>Semantic length.</strong> "Press 1 for your balance" is five words in English and eleven in German. With a fixed keypress window, the English caller finishes while the German caller is still mid-sentence, and the keypress is swallowed.</li>
+<li><strong>Voice consistency.</strong> Hire five voice actors and the styles diverge. Pick five TTS voices and the ages and timbres fight each other.</li>
+<li><strong>Version drift.</strong> You change the English line and forget the other four — or change all five and only three go live.</li>
+</ol>
+<p>Everything below is aimed at those three.</p>
+<h2 id="s2">Directory convention: language is a level, not a suffix</h2>
+<pre><code>ivr-scripts/
+├── en/
+│   ├── 0101_greet.txt
+│   ├── 0102_menu.txt
+│   └── 0201_balance.txt
+├── de/
+│   ├── 0101_greet.txt
+│   ├── 0102_menu.txt
+│   └── 0201_balance.txt
+├── ja/
+└── pt/</code></pre>
+<p>The filenames (<code>0101_greet</code>) are identical across languages; only the directory differs. The payoff is immediate:</p>
+<ul>
+<li>change one branch and the corresponding file in every language is one <code>ls</code> away;</li>
+<li>a missing translation shows up in a directory <code>diff</code>;</li>
+<li>output paths are predictable, so the IVR backend is configured once.</li>
+</ul>
+<p>Flattening to <code>0101_greet_en.txt</code>, <code>0101_greet_de.txt</code> in one folder turns into a 200-file list where nobody can see what is missing.</p>
+<h2 id="s3">Synthesizing five languages</h2>
+<p><code>tts synth</code> takes a directory, so run it once per language with a voice chosen from a shared table:</p>
+<pre><code>for lang in en de ja pt; do
+  python -m loudpipe.cli tts synth -d ./ivr-scripts/$lang -o ./ivr-raw/$lang \
+    --voice $(python -c "import json;print(json.load(open('voices.json'))['$lang'])")
+done</code></pre>
+<p>Choose the voice by comparison, not by name:</p>
+<pre><code>python -m loudpipe.cli tts ab --script scripts.json -o ./ab-samples \
+  -v en-US-AriaNeural,en-GB-SoniaNeural --target -16</code></pre>
+<p><code>tts ab</code> renders the same text with several voices, loudness-aligns them, and reports duration, LUFS and true peak. <strong>The alignment step is what makes it useful</strong>: without it you always pick the louder voice rather than the better one.</p>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_03_en.png"><source src="../../assets/videos/03_voices_ab_en.mp4" type="video/mp4"></video><figcaption>Multi-voice A/B: five voices, loudness-aligned, switched in place for blind comparison</figcaption></figure>
+<figure><img loading="lazy" src="../../assets/img/screens/en/03_1366x768.png" alt="Voice library: 318 voices filtered by language and gender, cached previews, one click to use"><figcaption>Voice library: 318 voices filtered by language and gender, cached previews, one click to use</figcaption></figure>
+<p>Three criteria matter for prompts: <strong>comparable pace within a language</strong>, <strong>falling sentence endings</strong> (they read as certainty), and <strong>stable handling of digits and letters</strong>. The last one is the most overlooked and, on an IVR, the most frequent content.</p>
+<h2 id="s4">Semantic length: measure it, do not feel it</h2>
+<p>Measure right after synthesis:</p>
+<pre><code>python -m loudpipe.cli analyze -i ./ivr-raw --json &gt; duration.json</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Branch</th><th>en</th><th>de</th><th>ja</th><th>pt</th><th>max/min</th></tr></thead><tbody>
+<tr><td>0101 greeting</td><td>3.1s</td><td>5.6s</td><td>4.8s</td><td>4.4s</td><td>1.8×</td></tr>
+<tr><td>0102 main menu</td><td>5.4s</td><td>9.3s</td><td>8.0s</td><td>7.6s</td><td>1.7×</td></tr>
+<tr><td>0201 balance</td><td>1.8s</td><td>3.3s</td><td>2.9s</td><td>2.7s</td><td>1.8×</td></tr>
+<tr><td>0901 goodbye</td><td>1.6s</td><td>2.9s</td><td>2.4s</td><td>2.2s</td><td>1.8×</td></tr>
+</tbody></table></div>
+<p>A 1.8× spread forces a decision. Three options, cheapest first:</p>
+<ol>
+<li><strong>Adjust rate.</strong> Give German <code>--rate "+12%"</code>, Japanese <code>+8%</code>, and squeeze the spread under 1.2×. Cheapest fix; prompts tolerate a slightly faster read.</li>
+<li><strong>Rewrite the copy.</strong> "Press 1 for your balance" becomes "Balance: press 1" — half the syllables. Prompt copy is allowed to be elliptical.</li>
+<li><strong>Restructure the menu.</strong> Split a long branch into two levels so each keypress window only carries one short sentence.</li>
+</ol>
+<p><strong>Size the keypress window for the longest language.</strong> A menu that takes 5 seconds in English and 9 in German will never accept a German keypress if the timeout is fixed at 5.</p>
+<h2 id="s5">Voice consistency: "the same person" across languages</h2>
+<p>There is no literal same person across languages, but five languages can sound like <strong>one brand</strong>. Three enforceable constraints:</p>
+<ul>
+<li><strong>Same gender and age band.</strong> All female, all mid-adult, no mixing.</li>
+<li><strong>Comparable pace.</strong> The duration table above is your evidence; adjust against it.</li>
+<li><strong>Same processing chain.</strong> One <code>run</code> command, one target level, one denoise setting for all five. Do <strong>not</strong> "optimize" one language separately — the difference becomes audible immediately.</li>
+</ul>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./ivr-raw -o ./ivr-final \
+  --sample-rate 8000 --channels mono --target-lufs -23 --trim -j 4</code></pre>
+<p><code>-j 4</code> processes four files in parallel; five languages means hundreds of files, and serial runs take a long time.</p>
+<h2 id="s6">Version control: make "what changed" a diff</h2>
+<p>Prompt copy belongs in version control, like code. The minimum viable layout:</p>
+<pre><code>ivr-scripts/          # copy (committed)
+ivr-raw/              # synthesis output (not committed)
+ivr-final/v3/         # deliverables (versioned)</code></pre>
+<p>Every change follows the same path:</p>
+<ol>
+<li>edit copy → <code>git diff</code> shows exactly which sentences changed;</li>
+<li>re-render only the affected files (<code>run</code> accepts individual files);</li>
+<li>run the full acceptance pass (<code>stats</code> / <code>analyze</code>), compare with the previous version;</li>
+<li>render into a new version directory, then switch over.</li>
+</ol>
+<p><strong>Never overwrite in place.</strong> The classic multilingual IVR incident: German is updated, English is not, and a caller who switches language hears two different menu wordings.</p>
+<h2 id="s7">A concrete update</h2>
+<p>Say the product is renamed and the greeting changes in all five languages.</p>
+<pre><code># 1. edit the five copy files
+# 2. re-render only the greetings
+for lang in en de ja pt; do
+  python -m loudpipe.cli tts synth -d ./ivr-scripts/$lang/0101_greet.txt \
+    -o ./ivr-raw/$lang --voice $(jq -r ".$lang" voices.json)
+done
+# 3. push all five through one identical pipeline
+python -m loudpipe.cli run -p game_vo_lufs -i ./ivr-raw -o ./ivr-final/v4 \
+  --sample-rate 8000 --channels mono --target-lufs -23 --trim
+# 4. measure, confirm level and duration are inside the expected band
+python -m loudpipe.cli analyze -i ./ivr-final/v4 --target -23</code></pre>
+<p>If only one word changed, you can keep the other four files and replace one. That works <strong>only if the processing chain is unchanged</strong> — change the chain and the new clip sits at a different level baseline, and the listener hears "why did that sentence get louder".</p>
+<h2 id="s8">Failure checklist</h2>
+<ul>
+<li><strong>Different target level per language.</strong> Each sounds fine alone; switching language produces a volume jump. Normalize all to -23 LUFS.</li>
+<li><strong>Keypress window sized on the shortest language.</strong> Long-language callers cannot get in.</li>
+<li><strong>Music-platform -14 LUFS on a phone line.</strong> The carrier squashes the dynamics and it turns to mud.</li>
+<li><strong>Copy updated, dictionary not.</strong> The brand name is mispronounced five different ways.</li>
+<li><strong>Five separate commands with five different parameters.</strong> The differences accumulate until they are audible.</li>
+</ul>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="24.html"><span>← Previous</span><strong>Numbers, money and dates on the phone: rewriting copy before TTS reads it</strong></a><a class="post-nav-item next" href="26.html"><span>Next →</span><strong>Museum audio guides: 200 exhibits from copy to QR code in one pass</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">The three real problems</a></li><li><a href="#s2">Directory convention: language is a level, not a suffix</a></li><li><a href="#s3">Synthesizing five languages</a></li><li><a href="#s4">Semantic length: measure it, do not feel it</a></li><li><a href="#s5">Voice consistency: "the same person" across languages</a></li><li><a href="#s6">Version control: make "what changed" a diff</a></li><li><a href="#s7">A concrete update</a></li><li><a href="#s8">Failure checklist</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

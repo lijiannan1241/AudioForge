@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>号码、金额、日期怎么念：播报文本的正则改写与发音词典 — LoudPipe</title>
+<meta name="description" content="TTS 把 13800138000 念成"十三亿"，把 2026-12-07 念成减法。播报类内容必须在合成前做文本改写，再用发音词典兜住多音字与品牌名，附可复用的规则表与预检方法。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/24">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/24">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/24">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="号码、金额、日期怎么念：播报文本的正则改写与发音词典 — LoudPipe">
+<meta property="og:description" content="TTS 把 13800138000 念成"十三亿"，把 2026-12-07 念成减法。播报类内容必须在合成前做文本改写，再用发音词典兜住多音字与品牌名，附可复用的规则表与预检方法。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/24">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="号码、金额、日期怎么念：播报文本的正则改写与发音词典 — LoudPipe">
+<meta name="twitter:description" content="TTS 把 13800138000 念成"十三亿"，把 2026-12-07 念成减法。播报类内容必须在合成前做文本改写，再用发音词典兜住多音字与品牌名，附可复用的规则表与预检方法。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/24#article","headline":"号码、金额、日期怎么念：播报文本的正则改写与发音词典","description":"TTS 把 13800138000 念成\"十三亿\"，把 2026-12-07 念成减法。播报类内容必须在合成前做文本改写，再用发音词典兜住多音字与品牌名，附可复用的规则表与预检方法。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"企业播报","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/24","url":"https://audioforge-2b2.pages.dev/blog/24","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"号码、金额、日期怎么念：播报文本的正则改写与发音词典","item":"https://audioforge-2b2.pages.dev/blog/24"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/24.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">企业播报 · LoudPipe</p>
+    <h1>号码、金额、日期怎么念：播报文本的正则改写与发音词典</h1>
+    <p class="post-sub">播报错一个字，用户就要重听一遍；而错的往往不是声音，是你交给它的那串字符。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 2649 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/24.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">错在文本，不在语音</h2>
+<p>把 <code>13800138000</code> 丢给任何 TTS，得到的都是"十三亿八千万…"。这不是模型笨，是它按数值解析了这串数字。同理，<code>2026-12-07</code> 会被当成减法，<code>¥1,280.50</code> 里的逗号会被忽略、小数被念成"点五零"。</p>
+<p>所以播报类内容的正确顺序是：</p>
+<ol>
+<li><strong>文本改写</strong>：把机器看不懂的写法，改成口语里真实会说的写法；</li>
+<li><strong>发音词典</strong>：处理改写解决不了的多音字、缩写、品牌名；</li>
+<li><strong>合成</strong>；</li>
+<li><strong>验收</strong>：量响度、量长度、抽听离群项。</li>
+</ol>
+<p>第 1 步做不扎实，后面三步全是白费。</p>
+<h2 id="s2">一张改写规则表，覆盖 90% 的播报</h2>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>原文</th><th>改写后</th><th>说明</th></tr></thead><tbody>
+<tr><td>手机号</td><td><code>13800138000</code></td><td><code>一三八 零零一三 八零零零</code></td><td>分段 + 空格强制断开，按位念</td></tr>
+<tr><td>座机</td><td><code>010-88886666</code></td><td><code>零一零 八八八八 六六六六</code></td><td>区号与号码分开</td></tr>
+<tr><td>短号</td><td><code>95588</code></td><td><code>九五五八八</code></td><td>客服短号一律按位</td></tr>
+<tr><td>日期</td><td><code>2026-12-07</code></td><td><code>二零二六年十二月七日</code></td><td>不能按减法解析</td></tr>
+<tr><td>时间</td><td><code>09:30</code></td><td><code>九点三十分</code></td><td>冒号必须换掉</td></tr>
+<tr><td>金额</td><td><code>¥1,280.50</code></td><td><code>一千二百八十元五角</code></td><td>千分位与小数都要处理</td></tr>
+<tr><td>百分比</td><td><code>3.5%</code></td><td><code>百分之三点五</code></td><td>中文语序要前移</td></tr>
+<tr><td>区间</td><td><code>1-3 个工作日</code></td><td><code>一到三个工作日</code></td><td>连字符在数字间是"到"</td></tr>
+<tr><td>房号</td><td><code>A101</code></td><td><code>A 一零一</code></td><td>字母保留，数字按位</td></tr>
+<tr><td>编号</td><td><code>No.2026-001</code></td><td><code>编号 二零二六 零零一</code></td><td>前缀词化，数字按位</td></tr>
+</tbody></table></div>
+<p>注意"按位念"和"按数值念"是两套规则，混用就会出错：<strong>余额、金额、数量按数值念；号码、编号、房号按位念</strong>。判断依据是这串数字<strong>有没有数学含义</strong>。</p>
+<h2 id="s3">用正则批量改写，而不是逐条手改</h2>
+<p>200 条播报逐条手改，一定会漏。写一次规则，跑一遍：</p>
+<pre><code>import re
+
+RULES = [
+    # 手机号：3-4-4 分段
+    (r"(?&lt;!\d)(1[3-9]\d)(\d{4})(\d{4})(?!\d)", r"\1 \2 \3"),
+    # 日期：YYYY-MM-DD
+    (r"(\d{4})-(\d{1,2})-(\d{1,2})", r"\1年\2月\3日"),
+    # 时间：HH:MM
+    (r"(?&lt;!\d)(\d{1,2}):(\d{2})(?!\d)", r"\1点\2分"),
+    # 金额：¥1,280.50
+    (r"[¥￥]\s*([\d,]+)\.(\d{2})", r"\1元\2角"),
+    # 百分比
+    (r"(\d+(?:\.\d+)?)\s*%", r"百分之\1"),
+    # 数字区间
+    (r"(?&lt;=\d)\s*-\s*(?=\d)", "到"),
+]
+
+def rewrite(text: str) -&gt; str:
+    for pat, rep in RULES:
+        text = re.sub(pat, rep, text)
+    return text</code></pre>
+<p>规则顺序有讲究：<strong>先处理带上下文的（日期、金额），再处理裸露的数字</strong>。反过来的话，<code>2026-12-07</code> 会先被"区间"规则改成 <code>2026到12到07</code>，再想按日期解析已经晚了。</p>
+<p>千分位逗号（<code>1,280</code>）也别急着删——先把它当金额处理掉，再统一去逗号。删早了，<code>¥1,280.50</code> 会变成 <code>¥1280.50</code>，虽然还能念对，但你就失去了"这是金额"的线索。</p>
+<h2 id="s4">改写解决不了的，交给发音词典</h2>
+<p>改写只管格式，管不了读音。这几类必须进词典：</p>
+<ul>
+<li><strong>品牌名</strong>：<code>LoudPipe</code> 会被念成"劳德皮佩"，<code>Wwise</code> 会被拆成"W-wise"。</li>
+<li><strong>多音字</strong>：<code>重</code>（chóng/zhòng）、<code>行</code>（háng/xíng）、<code>长</code>（cháng/zhǎng）、<code>差</code>（chā/chà）。"重听请按 9"里的"重"必须念 chóng。</li>
+<li><strong>缩写与术语</strong>：<code>IVR</code>、<code>LUFS</code>、<code>API</code>、<code>SKU</code>，念字母还是念词，得指定。</li>
+<li><strong>生僻专名</strong>：地名、人名、少数民族语。</li>
+</ul>
+<pre><code>python -m loudpipe.cli dict init -o ivr.json</code></pre>
+<p>生成的 JSON 里每条包含原词与 <code>say</code> 字段，改 <code>say</code> 即可。词典支持正则与大小写控制，所以"重听"这种上下文相关的词可以精确锁定：</p>
+<pre><code>{
+  "name": "ivr",
+  "entries": [
+    { "match": "重听", "say": "虫听" },
+    { "match": "LoudPipe", "say": "劳德派普" },
+    { "match": "IVR", "say": "I V R" }
+  ]
+}</code></pre>
+<p>用汉字标注读音是刻意的：TTS 对拼音标注的支持各家不一，写汉字最稳，代价是可读性差一点——所以词典一定要进版本管理，别只留在某个人的桌面。</p>
+<h2 id="s5">预检：不合成也能知道改对没改对</h2>
+<pre><code>python -m loudpipe.cli dict check -f ivr.json -t "欢迎致电 LoudPipe，重听请按 9，挂机请直接断开"
+python -m loudpipe.cli dict check -f ivr.json -d ./ivr-scripts/0102_menu_zh.txt</code></pre>
+<p><code>dict check</code> 不联网、不出音频，只输出"命中了哪几条规则、替换成了什么"。它的价值在于<strong>抓误伤</strong>：</p>
+<ul>
+<li>一条 <code>重</code> → <code>虫</code> 的规则如果没有词边界，会把"重要通知"也改掉；</li>
+<li><code>行</code> 的规则会把"银行"和"行为"一起改；</li>
+<li>正则写得太宽，会把"重启"改成"虫启"。</li>
+</ul>
+<p>这类错误在 200 条音频里靠耳朵是听不出来的——你听到的是"这句话有点怪"，但说不出哪里怪。预检把它变成一行可读的差异。</p>
+<h2 id="s6">合成与验收</h2>
+<pre><code>python -m loudpipe.cli tts synth -d ./ivr-scripts -o ./ivr-raw \
+  --voice zh-CN-XiaoxiaoNeural --dict ivr.json
+python -m loudpipe.cli run -p game_vo_lufs -i ./ivr-raw -o ./ivr-final \
+  --sample-rate 8000 --channels mono --target-lufs -23 --trim</code></pre>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_02_zh.png"><source src="../assets/videos/02_tts_zh.mp4" type="video/mp4"></video><figcaption>文档转语音：整目录批量合成，输出文件名继承源文件名，改一条只需重跑一条</figcaption></figure>
+<figure><img loading="lazy" src="../assets/img/screens/zh/02_1366x768.png" alt="文档转语音面板：一条文档进去，章节音频与 QA 报告一起出来"><figcaption>文档转语音面板：一条文档进去，章节音频与 QA 报告一起出来</figcaption></figure>
+<p>验收不用逐条听，看数字更有效：</p>
+<pre><code>python -m loudpipe.cli stats -i ./ivr-final --json &gt; stats.json</code></pre>
+<p>重点看两列：</p>
+<ul>
+<li><strong>时长</strong>：同一层级的播报应该彼此接近。一条明显变长的，通常是改写后多出了一段数字（比如手机号没被分段，被念成了一个大数）。</li>
+<li><strong>峰值</strong>：出现异常高的峰值，说明某处数字被念成了很长的连续语音，或者句尾有爆破音。</li>
+</ul>
+<h2 id="s7">一条容易忽略的规则：别让 TTS 念标点</h2>
+<p>播报文案里常见的 <code>（停顿）</code>、<code>【提示音】</code>、<code>...</code>、<code>//</code>，TTS 会照着念出来，或者用奇怪的停顿替代。<strong>停顿用标点表达</strong>：句号给一个句间停顿，逗号给半个。需要更长的间隔，用空行或者单独一条音频拼——不要指望文本里的括号。</p>
+<p>这一点在 IVR 里格外明显：一句"请稍候"后面如果跟了 <code>...</code>，用户会听到一段莫名其妙的沉默，然后以为掉线了。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="23.html"><span>← 上一篇</span><strong>IVR 语音菜单：200 条播报怎么一次生成、命名不乱、响度一致</strong></a><a class="post-nav-item next" href="25.html"><span>下一篇 →</span><strong>多语言 IVR：一套脚本管 5 种语言，改一句话不用重录整段</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">错在文本，不在语音</a></li><li><a href="#s2">一张改写规则表，覆盖 90% 的播报</a></li><li><a href="#s3">用正则批量改写，而不是逐条手改</a></li><li><a href="#s4">改写解决不了的，交给发音词典</a></li><li><a href="#s5">预检：不合成也能知道改对没改对</a></li><li><a href="#s6">合成与验收</a></li><li><a href="#s7">一条容易忽略的规则：别让 TTS 念标点</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

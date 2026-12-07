@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself — LoudPipe</title>
+<meta name="description" content="Whether a sample library gets accepted has little to do with timbre and everything to do with three things: consistent format, complete metadata, and verifiable acceptance data. Parameters for master and preview, how to write metadata, and the commands that produce the sheet.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/31">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/31">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/31">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself — LoudPipe">
+<meta property="og:description" content="Whether a sample library gets accepted has little to do with timbre and everything to do with three things: consistent format, complete metadata, and verifiable acceptance data. Parameters for master and preview, how to write metadata, and the commands that produce the sheet.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/31">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself — LoudPipe">
+<meta name="twitter:description" content="Whether a sample library gets accepted has little to do with timbre and everything to do with three things: consistent format, complete metadata, and verifiable acceptance data. Parameters for master and preview, how to write metadata, and the commands that produce the sheet.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/31#article","headline":"Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself","description":"Whether a sample library gets accepted has little to do with timbre and everything to do with three things: consistent format, complete metadata, and verifiable acceptance data. Parameters for master and preview, how to write metadata, and the commands that produce the sheet.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Music Production","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/31","url":"https://audioforge-2b2.pages.dev/blog/en/31","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself","item":"https://audioforge-2b2.pages.dev/blog/en/31"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/31.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Music Production · LoudPipe</p>
+    <h1>Shipping a sample pack: format, bit depth, metadata and an acceptance sheet that proves itself</h1>
+    <p class="post-sub">Sample packs rarely get returned for bad sound. They get returned because 3 of 48 files are 44.1k.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~871 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/31.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">What a professional looks at first</h2>
+<p>Given a new pack, a professional does not listen first. They look at three things:</p>
+<ol>
+<li><strong>Format consistency</strong> — sample rate, bit depth, channel count all identical.</li>
+<li><strong>Naming discipline</strong> — can it be sorted, filtered and batch-imported by filename alone?</li>
+<li><strong>Metadata readability</strong> — does the DAW show duration, peak, key, provenance?</li>
+</ol>
+<p>Those three decide "can I use this"; timbre decides "do I want to". And the overwhelming majority of returns are about the first three.</p>
+<h2 id="s2">Master and preview: two parameter sets</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Master</th><th>Preview</th></tr></thead><tbody>
+<tr><td>Container</td><td>WAV</td><td>MP3</td></tr>
+<tr><td>Sample rate</td><td>48000 Hz</td><td>44100 Hz</td></tr>
+<tr><td>Bit depth</td><td>24-bit</td><td>—</td></tr>
+<tr><td>Bitrate</td><td>—</td><td>128–192 kbps</td></tr>
+<tr><td>Channels</td><td>mono (one-shots) / stereo (loops)</td><td>same as master</td></tr>
+<tr><td>True peak</td><td>-1 dBTP</td><td>-1 dBTP</td></tr>
+<tr><td>Loudness</td><td>no LUFS normalization</td><td>no LUFS normalization</td></tr>
+</tbody></table></div>
+<p>Two places people go wrong:</p>
+<p><strong>One: do not LUFS-normalize one-shots.</strong> The 400 ms gate is meaningless on a short sample — the reading is <code>-inf</code>, and normalization applies an arbitrary gain. Sample packs unify <strong>peak</strong>, not loudness.</p>
+<p><strong>Two: dropping the preview to 44.1k is fine; the master is not.</strong> The master must keep the highest spec, because users will pitch-shift, time-stretch and resample it; 44.1k material resampled into a 48k project loses something every time.</p>
+<pre><code># master: unify format only, no gain change
+python -m loudpipe.cli run -p game_vo_lufs -i ./samples -o ./master \
+  --sample-rate 48000 --bit-depth 24 --channels mono --true-peak -1
+
+# preview: lower rate + MP3
+python -m loudpipe.cli run -p game_vo_lufs -i ./master -o ./preview \
+  --format mp3 --audio-bitrate 160k --sample-rate 44100</code></pre>
+<h2 id="s3">Naming: make the filename carry the metadata</h2>
+<p>Good naming lets a user filter without opening a spreadsheet:</p>
+<pre><code>kick_punch_01.wav
+kick_soft_02.wav
+snare_hard_01.wav
+snare_rim_03.wav</code></pre>
+<p>Four fields: <strong>category_variant_index</strong>. Simple enough to need no documentation, structured enough to support sorting and filtering.</p>
+<p><code>--name-pattern</code> applies the scheme to a whole batch:</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./raw -o ./master \
+  --name-pattern "^(?P&lt;category&gt;[a-z]+)_(?P&lt;variant&gt;[a-z]+)_(?P&lt;index&gt;\d+)$" \
+  --sample-rate 48000 --bit-depth 24</code></pre>
+<p>Keep <strong>spaces, non-ASCII characters and mixed case</strong> out of filenames. Spaces break command-line tools, non-ASCII shows as mojibake in some DAWs, and mixed case sorts differently across operating systems.</p>
+<h2 id="s4">Metadata: inside the file, not in the README</h2>
+<p>READMEs get lost; embedded metadata does not. WAV supports three structures:</p>
+<div class="table-wrap"><table><thead><tr><th>Structure</th><th>What goes in</th><th>Who reads it</th></tr></thead><tbody>
+<tr><td>RIFF <code>LIST/INFO</code></td><td>name, artist, comment, date</td><td>Almost every player and DAW</td></tr>
+<tr><td>BWF <code>bext</code></td><td>description, origin, date, timecode</td><td>Pro audio software, broadcast systems</td></tr>
+<tr><td>iXML</td><td>scene, take, microphone, notes</td><td>Pro Tools, Nuendo and similar</td></tr>
+</tbody></table></div>
+<pre><code>python -m loudpipe.cli run -p game_vo_meta -i ./master -o ./final \
+  --sample-rate 48000 --bit-depth 24</code></pre>
+<p>The <code>game_vo_meta</code> preset writes BWF and iXML. Its key advantage: <strong>it edits bytes directly without re-encoding</strong>, so metadata can be added as the final step with zero quality cost.</p>
+<p>Worth recording:</p>
+<ul>
+<li><strong>Provenance</strong> — device, microphone, room.</li>
+<li><strong>Date</strong> — recording date, for version archaeology.</li>
+<li><strong>Processing chain</strong> — what was done (how much denoise, any compression).</li>
+<li><strong>Licence</strong> — the scope of permitted use. For commercial packs this is a hard requirement.</li>
+</ul>
+<h2 id="s5">The acceptance sheet: let the data speak</h2>
+<p>A pack should ship with verifiable acceptance data, not a sentence saying "checked".</p>
+<pre><code>python -m loudpipe.cli stats -i ./final --json &gt; qa-stats.json
+python -m loudpipe.cli analyze -i ./final --json &gt; qa-loudness.json
+python -m loudpipe.cli spectrum -i ./final -o ./spectra</code></pre>
+<p>Each answers a different question:</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Answers</th><th>Red flag</th></tr></thead><tbody>
+<tr><td><code>stats</code></td><td>peak, RMS, crest factor, clipped samples</td><td>clipped samples &gt; 0, send back</td></tr>
+<tr><td><code>analyze</code></td><td>duration, LUFS, true peak</td><td>true peak above -1 dBTP</td></tr>
+<tr><td><code>spectrum</code></td><td>band energy, peak frequency</td><td>zero high-band energy (low-passed by accident)</td></tr>
+</tbody></table></div>
+<p>The sheet looks like this:</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Standard</th><th>Actual</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>File count</td><td>matches mapping</td><td>180/180</td><td>pass</td></tr>
+<tr><td>Sample rate</td><td>all 48000</td><td>180/180</td><td>pass</td></tr>
+<tr><td>Bit depth</td><td>all 24-bit</td><td>180/180</td><td>pass</td></tr>
+<tr><td>True peak</td><td>≤ -1 dBTP</td><td>max -1.2</td><td>pass</td></tr>
+<tr><td>Clipped samples</td><td>0</td><td>0</td><td>pass</td></tr>
+<tr><td>Duration outliers</td><td>none</td><td>2 (see below)</td><td>to confirm</td></tr>
+<tr><td>Metadata</td><td>INFO + iXML on all</td><td>178/180</td><td>rework</td></tr>
+</tbody></table></div>
+<p>The "to confirm" row is intentional: <strong>the value of an acceptance sheet is not that everything passes, it is that outliers are named.</strong> Two duration outliers may be deliberate (a long crash, say) — but the shipper should say so, rather than leave the user to discover it.</p>
+<figure><img loading="lazy" src="../../assets/img/screens/en/01_1366x768.png" alt="Batch job panel: master and preview processed as two passes, per-file status visible"><figcaption>Batch job panel: master and preview processed as two passes, per-file status visible</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_04_en.png"><source src="../../assets/videos/04_quality_report_en.mp4" type="video/mp4"></video><figcaption>Quality report: file count, sample rate, peak and clipping in one table</figcaption></figure>
+<h2 id="s6">Directory layout</h2>
+<pre><code>sample-pack-v1/
+├── master/            48k 24-bit WAV
+├── preview/           44.1k MP3
+├── spectra/           spectrograms (optional, for sound designers)
+├── qa-stats.json
+├── qa-loudness.json
+├── mapping.csv        id → category → variant → source
+├── LICENSE.txt
+└── README.md          one paragraph on how to use it</code></pre>
+<p><code>mapping.csv</code> and <code>LICENSE.txt</code> cannot be skipped. The first makes the library searchable; the second determines whether it can be used commercially — <strong>a pack without a clear licence is unusable to professionals, even if it is free.</strong></p>
+<h2 id="s7">Versioning</h2>
+<p>Packs iterate: twenty new samples, three clipped ones fixed. Version them; do not overwrite:</p>
+<pre><code>sample-pack-v1/   (released, frozen)
+sample-pack-v2/   (20 added, 3 fixed)</code></pre>
+<p>Ship a <code>CHANGELOG.md</code> with each release, separating added / changed / removed. Users can then diff on upgrade, and you have an answer for "why does this kick sound different".</p>
+<h2 id="s8">A common misconception</h2>
+<p>Many people believe a pack's competitive edge is a unique timbre. In practice, <strong>at equal timbre quality, the one that is usable wins.</strong> A pack with consistent format, disciplined naming, complete metadata and acceptance data goes straight into a session. A pack with better sounds that needs two hours of manual tidying tends to stay in the downloads folder.</p>
+<p>Tidying is a real cost, and it is <strong>paid by the user</strong> — which is exactly why it is worth two hours of your time before shipping.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="30.html"><span>← Previous</span><strong>Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">What a professional looks at first</a></li><li><a href="#s2">Master and preview: two parameter sets</a></li><li><a href="#s3">Naming: make the filename carry the metadata</a></li><li><a href="#s4">Metadata: inside the file, not in the README</a></li><li><a href="#s5">The acceptance sheet: let the data speak</a></li><li><a href="#s6">Directory layout</a></li><li><a href="#s7">Versioning</a></li><li><a href="#s8">A common misconception</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

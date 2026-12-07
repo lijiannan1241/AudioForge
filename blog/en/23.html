@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IVR voice prompts: generating 200 clips at once, with names and levels that hold — LoudPipe</title>
+<meta name="description" content="The hard part of an IVR prompt set is not synthesis — it is that changing one sentence means regenerating a batch. One clip per file, one batch pass, one naming scheme, plus the 8 kHz parameters and the acceptance checks.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/23">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/23">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/23">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="IVR voice prompts: generating 200 clips at once, with names and levels that hold — LoudPipe">
+<meta property="og:description" content="The hard part of an IVR prompt set is not synthesis — it is that changing one sentence means regenerating a batch. One clip per file, one batch pass, one naming scheme, plus the 8 kHz parameters and the acceptance checks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/23">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IVR voice prompts: generating 200 clips at once, with names and levels that hold — LoudPipe">
+<meta name="twitter:description" content="The hard part of an IVR prompt set is not synthesis — it is that changing one sentence means regenerating a batch. One clip per file, one batch pass, one naming scheme, plus the 8 kHz parameters and the acceptance checks.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/23#article","headline":"IVR voice prompts: generating 200 clips at once, with names and levels that hold","description":"The hard part of an IVR prompt set is not synthesis — it is that changing one sentence means regenerating a batch. One clip per file, one batch pass, one naming scheme, plus the 8 kHz parameters and the acceptance checks.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Enterprise IVR","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/23","url":"https://audioforge-2b2.pages.dev/blog/en/23","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"IVR voice prompts: generating 200 clips at once, with names and levels that hold","item":"https://audioforge-2b2.pages.dev/blog/en/23"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/23.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Enterprise IVR · LoudPipe</p>
+    <h1>IVR voice prompts: generating 200 clips at once, with names and levels that hold</h1>
+    <p class="post-sub">Nobody on the phone can hear your microphone. They can hear whether every prompt is at the same level.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~1,171 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/23.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">Start with the physics of the phone line</h2>
+<p>IVR audio ends up on the telephone band: G.711 coding, 8 kHz sampling, 300–3400 Hz passband. That single fact rewrites your processing checklist.</p>
+<ul>
+<li><strong>De-essing is pointless.</strong> Sibilance lives at 5–8 kHz, outside the passband. It is already gone before the caller hears anything.</li>
+<li><strong>Low-frequency rumble does not need fixing either.</strong> Everything below 300 Hz is cut too.</li>
+<li><strong>What actually matters:</strong> consistent loudness, clean heads and tails, predictable length.</li>
+</ul>
+<p>Conversely, if the same prompts also appear in a mobile app, on a website, or on a lobby screen, keep a 48 kHz master and derive the telephone version from it. Two versions is more work than one, and far less work than one version that fits neither.</p>
+<h2 id="s2">One prompt per file, and the filename is the branch</h2>
+<p>The most common failure is not bad synthesis. It is <strong>not knowing which files to regenerate after you change the balance-enquiry sentence.</strong> So step one is not writing copy, it is fixing the directory layout and naming.</p>
+<div class="table-wrap"><table><thead><tr><th>Filename</th><th>Branch code</th><th>Language</th><th>Content</th></tr></thead><tbody>
+<tr><td><code>0101_greet_en.txt</code></td><td>0101</td><td>en</td><td>Welcome. Dial an extension, or press 1 for your balance.</td></tr>
+<tr><td><code>0102_menu_en.txt</code></td><td>0102</td><td>en</td><td>Press 1 for balance, 2 for services, 0 for an agent.</td></tr>
+<tr><td><code>0201_balance_en.txt</code></td><td>0201</td><td>en</td><td>Your current balance is</td></tr>
+<tr><td><code>0202_balance_unit_en.txt</code></td><td>0202</td><td>en</td><td>dollars. Press star to return to the main menu.</td></tr>
+<tr><td><code>0901_bye_en.txt</code></td><td>0901</td><td>en</td><td>Thank you for calling. Goodbye.</td></tr>
+</tbody></table></div>
+<p>Number by <strong>menu hierarchy</strong>, never by recording order. Hierarchical numbering leaves room to insert <code>0103</code> later without renaming everything.</p>
+<p>Splitting <code>0201</code> and <code>0202</code> is deliberate: <strong>the amount is injected at runtime</strong>, so "your current balance is" and "dollars" must be separate audio files with a slot for a number between them. Teams that synthesize the whole sentence as one clip discover after launch that the balance is always the example value.</p>
+<h2 id="s3">Copy to speech</h2>
+<p>One command renders the whole directory:</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./ivr-scripts -o ./ivr-raw --voice en-US-AriaNeural</code></pre>
+<p>Output filenames inherit the source names, so <code>0101_greet_en.txt</code> becomes <code>0101_greet_en.wav</code>. This step only handles pronunciation; format and level are normalized in the next pass, because <code>tts synth</code> has no sample-rate option and will hand you 48 kHz files.</p>
+<h2 id="s4">Three parameters for the telephone band</h2>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./ivr-raw -o ./ivr-final \
+  --sample-rate 8000 --channels mono --format wav --target-lufs -23 --trim</code></pre>
+<p>None of these is arbitrary:</p>
+<ul>
+<li><code>--sample-rate 8000</code> — the telephone band. <strong>Order matters</strong>: the pipeline resamples first, then measures loudness and normalizes. The final -23 LUFS is measured on 8 kHz audio, not on a 48 kHz reading. Do it the other way round (normalize, then downsample) and you lose 0.5–1.5 dB — you deliver -23 and the platform measures -24.x forever.</li>
+<li><code>--channels mono</code> — the phone line is mono. If the two channels are out of phase, summing them cancels the voice; the phase QA rule catches that here instead of on a customer call.</li>
+<li><code>--trim</code> — removes head and tail silence. TTS leaves a little air at the start, which on an IVR sounds like "the keypress did nothing" and makes callers press again.</li>
+</ul>
+<p><code>-p game_vo_lufs</code> is only a starting point (-23 LUFS / -1 dBTP / 48k 24-bit mono); the flags above override sample rate, channels and target. Freeze it as a macro:</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./ivr-raw -o ./ivr-final \
+  --sample-rate 8000 --channels mono --target-lufs -23 --trim \
+  --save-preset ivr_8k.json</code></pre>
+<p>From then on, <code>-p ivr_8k.json</code> is the whole command.</p>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_01_en.png"><source src="../../assets/videos/01_batch_en.mp4" type="video/mp4"></video><figcaption>Batch processing: a whole directory queued, failures isolated and retried, 200 prompts in one pass</figcaption></figure>
+<figure><img loading="lazy" src="../../assets/img/screens/en/01_1366x768.png" alt="Batch job panel: per-file status, in-place retry for failures, report output"><figcaption>Batch job panel: per-file status, in-place retry for failures, report output</figcaption></figure>
+<h2 id="s5">Loudness: ask the platform first, otherwise -23</h2>
+<div class="table-wrap"><table><thead><tr><th>Carrier</th><th>Typical requirement</th><th>Suggested</th></tr></thead><tbody>
+<tr><td>Legacy PBX / Asterisk</td><td>8 kHz, 16-bit PCM or 8-bit µ-law, no loudness spec</td><td>-23 LUFS / -1 dBTP as baseline</td></tr>
+<tr><td>Cloud contact centre (Twilio, Alibaba Cloud, Tencent Cloud…)</td><td>8k or 16k mono WAV upload, peak under -3 dBFS</td><td>Read the upload page spec before choosing a rate</td></tr>
+<tr><td>Broadcast-style IVR</td><td>EBU R128</td><td>-23 LUFS, true peak -1 dBTP</td></tr>
+</tbody></table></div>
+<p>The rule: <strong>follow the platform if it specifies, otherwise start at -23 LUFS and adjust after listening on a real handset.</strong> Do not carry a music-platform -14 over to a phone line; the carrier band limits and compresses the dynamics for you, and pushing louder just makes it muddier.</p>
+<p>One detail that bites: <strong>short cues ("beep", "please hold") cannot share the same LUFS target.</strong> Anything under 400 ms falls below the integration gate, so the reading is <code>-inf</code> or jumps around. Set those by peak (say -6 dBFS), keep them in their own folder, and give them their own command.</p>
+<h2 id="s6">Numbers, money, dates: rewrite before synthesis</h2>
+<p>Any TTS reads <code>13800138000</code> as a single huge number, because that is what it is. Prompt copy needs a text rewrite pass before synthesis:</p>
+<div class="table-wrap"><table><thead><tr><th>Raw</th><th>Rewritten</th><th>Why</th></tr></thead><tbody>
+<tr><td><code>13800138000</code></td><td><code>1 3 8 0 0 1 3 8 0 0 0</code></td><td>Phone numbers are read digit by digit</td></tr>
+<tr><td><code>2026-12-07</code></td><td><code>December seventh, twenty twenty-six</code></td><td>A hyphen reads as subtraction</td></tr>
+<tr><td><code>$1,280.50</code></td><td><code>one thousand two hundred eighty dollars and fifty cents</code></td><td>Thousands separators and cents</td></tr>
+<tr><td><code>Room A101</code></td><td><code>Room A one oh one</code></td><td>Room numbers are digits, not values</td></tr>
+<tr><td><code>95588</code></td><td><code>nine five five eight eight</code></td><td>Short codes are digit-by-digit</td></tr>
+</tbody></table></div>
+<p>A regex table is more reliable than editing 200 files by hand:</p>
+<pre><code>import re
+
+RULES = [
+    (r"(?&lt;!\d)(\d{3})(\d{4})(\d{4})(?!\d)", r"\1 \2 \3"),   # phone number groups
+    (r"(\d{4})-(\d{1,2})-(\d{1,2})", r"\1-\2-\3 (spell out)"),
+    (r"[$€£]\s*([\d,]+)\.(\d{2})", r"\1 dollars \2 cents"),
+]
+
+def rewrite(text: str) -&gt; str:
+    for pat, rep in RULES:
+        text = re.sub(pat, rep, text)
+    return text</code></pre>
+<p>Then run a pronunciation dictionary for brand names and heteronyms:</p>
+<pre><code>python -m loudpipe.cli dict init -o ivr.json
+python -m loudpipe.cli dict check -f ivr.json -t "Thank you for calling LoudPipe. To hear that again, press 9."</code></pre>
+<p><code>dict check</code> does not synthesize anything; it reports which rules matched and what they produced. That matters because it catches <strong>over-replacement</strong>: a rule for <code>read</code> (past tense) will also hit <code>read</code> (present), and you will never hear which of 200 clips is wrong.</p>
+<h2 id="s7">Acceptance: do not listen to 200 clips</h2>
+<pre><code>python -m loudpipe.cli stats -i ./ivr-final --json &gt; stats.json
+python -m loudpipe.cli analyze -i ./ivr-final --target -23</code></pre>
+<p><code>stats</code> gives RMS, peak and clipped-sample counts per file; <code>analyze</code> gives LUFS, true peak and duration. Filter on three axes:</p>
+<ul>
+<li><strong>Loudness outliers</strong> — more than ±0.5 LU off -23 usually means long silence or DC offset skewed the gate.</li>
+<li><strong>Duration outliers</strong> — menu prompts should be 2–8 seconds. A 25-second clip usually means a comment line slipped into the copy.</li>
+<li><strong>Clipping</strong> — anything above -1 dBTP goes back to the oven; the carrier chain is unforgiving.</li>
+</ul>
+<p>Then listen to two sets only: the outliers (to find errors) and the first branch of each menu level (to set the tone).</p>
+<h2 id="s8">After launch: change one sentence, re-render one file</h2>
+<p>Once the layout is fixed, maintenance collapses. Edit <code>0201_balance_en.txt</code>, push that single file through <code>run</code>, done. Stable filenames mean the IVR backend references never change and the key mapping does not need reconfiguring.</p>
+<p>The real hazard is <strong>version skew</strong>: old audio still on the server, new audio half uploaded. Render into a versioned directory (<code>ivr-final/v3/</code>), run the full acceptance pass, then switch over. That is the payoff of batch processing — a full re-render costs less than hand-replacing files one by one.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="22.html"><span>← Previous</span><strong>Mispronounce the Terms and It Is Over: Pronunciation Dictionaries</strong></a><a class="post-nav-item next" href="24.html"><span>Next →</span><strong>Numbers, money and dates on the phone: rewriting copy before TTS reads it</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">Start with the physics of the phone line</a></li><li><a href="#s2">One prompt per file, and the filename is the branch</a></li><li><a href="#s3">Copy to speech</a></li><li><a href="#s4">Three parameters for the telephone band</a></li><li><a href="#s5">Loudness: ask the platform first, otherwise -23</a></li><li><a href="#s6">Numbers, money, dates: rewrite before synthesis</a></li><li><a href="#s7">Acceptance: do not listen to 200 clips</a></li><li><a href="#s8">After launch: change one sentence, re-render one file</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IVR 语音菜单：200 条播报怎么一次生成、命名不乱、响度一致 — LoudPipe</title>
+<meta name="description" content="电话语音菜单真正的难点不是合成，而是"改一句话要重做一批"。把每条播报当一个文件、一次批处理、一套命名，附 8 kHz 电话带宽下的参数与验收方法。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/23">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/23">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/23">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="IVR 语音菜单：200 条播报怎么一次生成、命名不乱、响度一致 — LoudPipe">
+<meta property="og:description" content="电话语音菜单真正的难点不是合成，而是"改一句话要重做一批"。把每条播报当一个文件、一次批处理、一套命名，附 8 kHz 电话带宽下的参数与验收方法。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/23">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IVR 语音菜单：200 条播报怎么一次生成、命名不乱、响度一致 — LoudPipe">
+<meta name="twitter:description" content="电话语音菜单真正的难点不是合成，而是"改一句话要重做一批"。把每条播报当一个文件、一次批处理、一套命名，附 8 kHz 电话带宽下的参数与验收方法。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/23#article","headline":"IVR 语音菜单：200 条播报怎么一次生成、命名不乱、响度一致","description":"电话语音菜单真正的难点不是合成，而是\"改一句话要重做一批\"。把每条播报当一个文件、一次批处理、一套命名，附 8 kHz 电话带宽下的参数与验收方法。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"企业播报","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/23","url":"https://audioforge-2b2.pages.dev/blog/23","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"IVR 语音菜单：200 条播报怎么一次生成、命名不乱、响度一致","item":"https://audioforge-2b2.pages.dev/blog/23"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/23.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">企业播报 · LoudPipe</p>
+    <h1>IVR 语音菜单：200 条播报怎么一次生成、命名不乱、响度一致</h1>
+    <p class="post-sub">电话那头听不出你用的什么麦克风，只听得出一件事——每条播报的音量是不是一样。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 3265 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/23.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">先认清电话这条链路</h2>
+<p>IVR 的音频最终走的是电话带宽：G.711 编码、8 kHz 采样、300–3400 Hz 通带。这个事实会直接改掉你的处理清单。</p>
+<ul>
+<li><strong>去齿音基本没有意义</strong>。齿音集中在 5–8 kHz，这一段在电话通带之外，早就被切掉了。花时间调去齿音参数，听众一个字节都收不到。</li>
+<li><strong>低频隆隆也不用修</strong>。300 Hz 以下同样被截掉。</li>
+<li><strong>真正要控制的是三件事</strong>：响度一致、首尾干净、长度可控。</li>
+</ul>
+<p>反过来说，如果你的播报还要在<strong>手机 App、网页、营业厅大屏</strong>上复用同一批素材，那就得留一版 48 kHz 的母版，再降采样给电话用。两版共存比一版通吃靠谱得多。</p>
+<h2 id="s2">一条播报一个文件，文件名即分支</h2>
+<p>最常见的失败不是合成质量差，而是<strong>改了"余额查询"那一句，不知道要重做哪几个文件</strong>。所以第一步不是写文案，是定目录和命名。</p>
+<div class="table-wrap"><table><thead><tr><th>文件名</th><th>分支码</th><th>语言</th><th>内容</th></tr></thead><tbody>
+<tr><td><code>0101_greet_zh.txt</code></td><td>0101</td><td>zh</td><td>欢迎致电，请直拨分机号，或按 1 查询余额</td></tr>
+<tr><td><code>0102_menu_zh.txt</code></td><td>0102</td><td>zh</td><td>按 1 查询余额，按 2 办理业务，按 0 转人工</td></tr>
+<tr><td><code>0201_balance_zh.txt</code></td><td>0201</td><td>zh</td><td>您的账户余额为</td></tr>
+<tr><td><code>0202_balance_unit_zh.txt</code></td><td>0202</td><td>zh</td><td>元，返回主菜单请按星号键</td></tr>
+<tr><td><code>0901_bye_zh.txt</code></td><td>0901</td><td>zh</td><td>感谢来电，再见</td></tr>
+</tbody></table></div>
+<p>编号按"菜单层级"编，不要按录制顺序编。层级编号的好处是：加一个新分支时，编号还能插进去（<code>0103</code>），不用把所有文件重命名。</p>
+<p><code>0201</code> 和 <code>0202</code> 这种拆法是有意的：<strong>金额是运行时拼进去的</strong>，所以"您的账户余额为"和"元"必须是两条独立音频，中间留给 IVR 引擎插 TTS 或数字音。很多人把整句合成成一条，结果上线后发现余额永远是示例里的那个数。</p>
+<h2 id="s3">从文案到语音</h2>
+<p>一条命令把整个目录合成：</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./ivr-scripts -o ./ivr-raw --voice zh-CN-XiaoxiaoNeural</code></pre>
+<p>输出文件名继承源文件名，所以 <code>0101_greet_zh.txt</code> 出来就是 <code>0101_greet_zh.wav</code>。这一步只负责"把字念对"，格式和响度留到下一步统一处理——因为 <code>tts synth</code> 没有采样率参数，硬塞会得到 48 kHz 的文件。</p>
+<h2 id="s4">电话带宽下的三个参数</h2>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./ivr-raw -o ./ivr-final \
+  --sample-rate 8000 --channels mono --format wav --target-lufs -23 --trim</code></pre>
+<p>三个参数都不是随手填的：</p>
+<ul>
+<li><code>--sample-rate 8000</code>：电话带宽。<strong>顺序很重要</strong>——管线的做法是先把音频重采样到目标采样率，再测响度并归一。所以最终那 -23 LUFS 是在 8 kHz 音频上量出来的，不是 48 kHz 上的读数。反过来做（先归一后降采样）会掉 0.5–1.5 dB，你按 -23 交上去，平台一量是 -24.x，永远对不上。</li>
+<li><code>--channels mono</code>：电话是单声道。立体声混成单声道时如果两个声道相位相反，人声会直接消失；这一步顺手把相位问题暴露在 QA 里。</li>
+<li><code>--trim</code>：去掉首尾静音。TTS 默认会在句首留一点空白，进 IVR 后表现为"按键后要等一下才有人说话"，用户会以为没反应又按一次。</li>
+</ul>
+<p><code>-p game_vo_lufs</code> 只是个起点（-23 LUFS / -1 dBTP / 48k 24bit mono），后面四个参数把它的采样率、声道、目标响度全部覆盖掉。想固定下来，就存成自己的宏：</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./ivr-raw -o ./ivr-final \
+  --sample-rate 8000 --channels mono --target-lufs -23 --trim \
+  --save-preset ivr_8k.json</code></pre>
+<p>以后 <code>-p ivr_8k.json</code> 一行就够。</p>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_01_zh.png"><source src="../assets/videos/01_batch_zh.mp4" type="video/mp4"></video><figcaption>批量处理：整目录入队、失败隔离与自动重试，200 条播报一次跑完</figcaption></figure>
+<figure><img loading="lazy" src="../assets/img/screens/zh/01_1366x768.png" alt="批量任务面板：逐文件状态、失败项原地重试与报告输出"><figcaption>批量任务面板：逐文件状态、失败项原地重试与报告输出</figcaption></figure>
+<h2 id="s5">响度目标：先问平台，没有就用 -23</h2>
+<div class="table-wrap"><table><thead><tr><th>承载方式</th><th>常见要求</th><th>建议</th></tr></thead><tbody>
+<tr><td>传统 PBX / Asterisk</td><td>8 kHz、16-bit PCM 或 8-bit μ-law，无响度标准</td><td>-23 LUFS / -1 dBTP 作基线</td></tr>
+<tr><td>云呼叫中心（Twilio、阿里云、腾讯云等）</td><td>上传 8k 或 16k 单声道 wav，峰值不超 -3 dBFS</td><td>先看控制台上传页的格式说明，再定采样率</td></tr>
+<tr><td>对外广播类 IVR</td><td>按 EBU R128</td><td>-23 LUFS，真峰值 -1 dBTP</td></tr>
+</tbody></table></div>
+<p>原则是：<strong>平台有规定就照做，没规定就 -23 LUFS 起步，然后拿一条真实播报在终端上试听再微调</strong>。别拿"音乐平台 -14"这种数字往电话上套，电话链路本身会把动态压掉，越做越糊。</p>
+<p>一个容易被忽略的细节：<strong>短提示音（"滴"、"请稍候"）不能用同一套 LUFS 目标</strong>。小于 400 ms 的音频进不了 LUFS 的积分门限，量出来是 <code>-inf</code> 或乱跳的数。这类音效按峰值定（比如 -6 dBFS），单独放一个目录、单独一条命令。</p>
+<h2 id="s6">号码、金额、日期：先改写，再合成</h2>
+<p>TTS 念 <code>13800138000</code> 会念成"十三亿八千万…"，因为它在按数值解析。播报文案必须在合成前做一遍文本改写：</p>
+<div class="table-wrap"><table><thead><tr><th>原文</th><th>改写成</th><th>原因</th></tr></thead><tbody>
+<tr><td><code>13800138000</code></td><td><code>一三八 零零一三 八零零零</code></td><td>手机号按位念，加空格强制断开</td></tr>
+<tr><td><code>2026-12-07</code></td><td><code>二零二六年十二月七日</code></td><td>日期不能按减法解析</td></tr>
+<tr><td><code>¥1,280.50</code></td><td><code>一千二百八十元五角</code></td><td>千分位逗号和"点五"都要处理</td></tr>
+<tr><td><code>A101 分机</code></td><td><code>A 一零一 分机</code></td><td>房间/分机号按位念</td></tr>
+<tr><td><code>95588</code></td><td><code>九五五八八</code></td><td>客服短号按位念</td></tr>
+</tbody></table></div>
+<p>这些规则用正则批量跑一遍比逐条手改可靠：</p>
+<pre><code>import re
+
+RULES = [
+    (r"(\d{3})(\d{4})(\d{4})", r"\1 \2 \3"),      # 手机号分段
+    (r"(\d{4})-(\d{1,2})-(\d{1,2})", r"\1年\2月\3日"),
+    (r"[¥￥]([\d,]+)\.(\d{2})", r"\1元\2角"),
+]
+
+def rewrite(text: str) -&gt; str:
+    for pat, rep in RULES:
+        text = re.sub(pat, rep, text)
+    return text</code></pre>
+<p>改完之后还要过一道发音词典，专治品牌名和多音字：</p>
+<pre><code>python -m loudpipe.cli dict init -o ivr.json
+python -m loudpipe.cli dict check -f ivr.json -t "欢迎致电 LoudPipe 客服，重听请按 9"</code></pre>
+<p><code>dict check</code> 不联网、不合成，只告诉你哪几条规则命中、替换成了什么。这一步的意义是<strong>防止误伤</strong>：一条 <code>重</code> → <code>chóng</code> 的规则如果没加词边界，会把"重要"也改掉，而你在 200 条播报里根本听不出来是哪一条错了。</p>
+<h2 id="s7">验收：不要靠耳朵过 200 条</h2>
+<pre><code>python -m loudpipe.cli stats -i ./ivr-final --json &gt; stats.json
+python -m loudpipe.cli analyze -i ./ivr-final --target -23</code></pre>
+<p><code>stats</code> 给每个文件的 RMS、峰值、削波样本数；<code>analyze</code> 给 LUFS、真峰值、时长。拿这三个维度筛：</p>
+<ul>
+<li><strong>响度离群</strong>：偏离 -23 LUFS 超过 ±0.5 的，通常是素材本身有长静音或直流偏移，被门限判成了"无声"。</li>
+<li><strong>时长离群</strong>：菜单播报应该在 2–8 秒。出现 25 秒的文件，八成是文案里混进了注释行。</li>
+<li><strong>削波</strong>：真峰值超过 -1 dBTP 的必须回炉，电话链路对过载非常敏感，会直接爆音。</li>
+</ul>
+<p>筛完之后只抽听两类：<strong>离群的那几条</strong>，和<strong>每个菜单层级的第一个分支</strong>。前者找错，后者定调。</p>
+<h2 id="s8">上线之后：改一句话只重跑一条</h2>
+<p>目录结构定好之后，维护成本就降下来了：改 <code>0201_balance_zh.txt</code> 一个文件，只把这一个文件丢进 <code>run</code>，其余文件不动。命名稳定意味着 IVR 后台的引用路径不变，不用重新配置按键映射。</p>
+<p>真正的坑在<strong>版本对照</strong>：老版本音频还在服务器上、新版本已经上传了一半。稳妥做法是输出到带版本号的目录（<code>ivr-final/v3/</code>），全量跑完、验收通过后再整体切换。批量处理的好处就在这里——重跑一次全量的成本，比逐条手工替换低得多。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="22.html"><span>← 上一篇</span><strong>术语念错就废了：发音词典与正则替换</strong></a><a class="post-nav-item next" href="24.html"><span>下一篇 →</span><strong>号码、金额、日期怎么念：播报文本的正则改写与发音词典</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">先认清电话这条链路</a></li><li><a href="#s2">一条播报一个文件，文件名即分支</a></li><li><a href="#s3">从文案到语音</a></li><li><a href="#s4">电话带宽下的三个参数</a></li><li><a href="#s5">响度目标：先问平台，没有就用 -23</a></li><li><a href="#s6">号码、金额、日期：先改写，再合成</a></li><li><a href="#s7">验收：不要靠耳朵过 200 条</a></li><li><a href="#s8">上线之后：改一句话只重跑一条</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

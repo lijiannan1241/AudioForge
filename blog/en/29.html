@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the split: how to level stems, and why they cannot all share one LUFS target — LoudPipe</title>
+<meta name="description" content="Normalize vocals, drums, bass and guitars each to -16 LUFS and the mix is ruined. Why the LUFS integration gate does not suit individual tracks, what to measure instead, and how a small plugin covers peak normalization.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/29">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/29">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/29">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="After the split: how to level stems, and why they cannot all share one LUFS target — LoudPipe">
+<meta property="og:description" content="Normalize vocals, drums, bass and guitars each to -16 LUFS and the mix is ruined. Why the LUFS integration gate does not suit individual tracks, what to measure instead, and how a small plugin covers peak normalization.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/29">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="After the split: how to level stems, and why they cannot all share one LUFS target — LoudPipe">
+<meta name="twitter:description" content="Normalize vocals, drums, bass and guitars each to -16 LUFS and the mix is ruined. Why the LUFS integration gate does not suit individual tracks, what to measure instead, and how a small plugin covers peak normalization.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/29#article","headline":"After the split: how to level stems, and why they cannot all share one LUFS target","description":"Normalize vocals, drums, bass and guitars each to -16 LUFS and the mix is ruined. Why the LUFS integration gate does not suit individual tracks, what to measure instead, and how a small plugin covers peak normalization.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Music Production","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/29","url":"https://audioforge-2b2.pages.dev/blog/en/29","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"After the split: how to level stems, and why they cannot all share one LUFS target","item":"https://audioforge-2b2.pages.dev/blog/en/29"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/29.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Music Production · LoudPipe</p>
+    <h1>After the split: how to level stems, and why they cannot all share one LUFS target</h1>
+    <p class="post-sub">Every stem is "standardized" and the mix still sounds wrong — because you standardized the thing that must not be standardized.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~975 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/29.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">The trap almost everyone falls into</h2>
+<p>You get stems. The obvious move: normalize each one to the same loudness so they are "consistent".</p>
+<p>Then you mix, and the vocal steamrolls everything, the drums go flabby, the bass is inaudible. The operation was correct; the concept was wrong. <strong>LUFS measures the perceived loudness of a programme, not the appropriate level of a single instrument.</strong></p>
+<h2 id="s2">Why LUFS does not apply to a single track</h2>
+<p>ITU-R BS.1770 integrated loudness makes three assumptions that all break on individual stems:</p>
+<ol>
+<li><strong>400 ms integration blocks plus a gate.</strong> Anything shorter than 400 ms never enters the integration — a 200 ms snare sample measures <code>-inf</code> or a number that jumps around.</li>
+<li><strong>The gate discards quiet passages.</strong> A bass line with long sustains and rests gets its rests thrown away, so "sparse bass" and "dense bass" normalize to the same figure and sound completely different.</li>
+<li><strong>It assumes programme material.</strong> Vocals, drums and bass have very different perceived-loudness curves (equal-loudness contours diverge sharply in the low end). The same LUFS number is not the same impression.</li>
+</ol>
+<p>The correct statement: <strong>LUFS normalization suits finished mixes, podcasts and audiobooks. It does not suit stems.</strong></p>
+<h2 id="s3">What to measure instead</h2>
+<p>Depends on the destination:</p>
+<div class="table-wrap"><table><thead><tr><th>Use</th><th>Metric</th><th>Target</th></tr></thead><tbody>
+<tr><td>Handing to a mix engineer</td><td>Preserve relative level, unify format only</td><td>Same sample rate / bit depth, <strong>no gain change</strong></td></tr>
+<tr><td>Sample pack (one-shots)</td><td>True peak</td><td>Around -3 dBFS per sample, consistent peak</td></tr>
+<tr><td>Loops</td><td>Peak + length</td><td>Consistent peak, length exact to the sample</td></tr>
+<tr><td>Remix stems</td><td>Peak + relative level</td><td>Peak -1 dBTP, inter-track relationship preserved</td></tr>
+<tr><td>Film/TV score delivery</td><td>Integrated LUFS (on the mix, not per stem)</td><td>-23 LUFS (broadcast) or platform spec</td></tr>
+</tbody></table></div>
+<p>The distinction that matters: <strong>"consistent peak" and "consistent loudness" are different goals.</strong> A sample pack wants the former — you want 200 kicks to land at a similar volume when dragged into a DAW, not to have similar perceived loudness.</p>
+<h2 id="s4">The practical constraint: LUFS target only, no peak mode</h2>
+<p>LoudPipe's normalization target is integrated LUFS (<code>target_lufs</code> in a preset); there is no peak-normalization switch. That is a deliberate trade-off — its home ground is podcast, audiobook and game VO material, all of which is programme content.</p>
+<p>So for a sample pack, use the tools separately:</p>
+<ul>
+<li><code>analyze</code> / <code>stats</code> to measure peak and RMS per file;</li>
+<li><code>split</code> to slice, <code>run</code> to unify format and sample rate;</li>
+<li>leave gain changes to the DAW, or write a fifteen-line plugin.</li>
+</ul>
+<h2 id="s5">Filling the gap with a Python plugin</h2>
+<p>LoudPipe loads <code>.py</code> files from <code>%LOCALAPPDATA%\LoudPipe\plugins</code> and exposes them as <code>plugin:&lt;name&gt;</code> in the same pipeline. A peak-normalize plugin beats dragging 200 samples by hand:</p>
+<pre><code># %LOCALAPPDATA%/LoudPipe/plugins/peak_norm.py
+import numpy as np
+
+NAME = "peak_norm"
+DESCRIPTION = "Normalize peak to a target dBFS (sample packs)"
+PARAMS = {"ceiling_db": -3.0}
+
+def apply(data, sr, ceiling_db=-3.0):
+    arr = np.asarray(data, dtype=np.float32)
+    peak = float(np.max(np.abs(arr))) if arr.size else 0.0
+    if peak &lt;= 0:
+        return arr
+    target = 10.0 ** (ceiling_db / 20.0)
+    return arr * (target / peak)</code></pre>
+<p>Wire it in:</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./samples -o ./samples-out \
+  --effect "plugin:peak_norm:ceiling_db=-3" --sample-rate 48000 --bit-depth 24 --channels mono</code></pre>
+<p>Be aware of the ordering: <strong><code>--effect</code> runs before the loudness step</strong>, and the loudness step still pulls everything toward -23 LUFS. For a pure sample pack the cleaner path is to set <code>--target-lufs</code> close to the material's own measured loudness so the loudness step applies near-0 dB gain and leaves the plugin's result intact:</p>
+<pre><code>python -m loudpipe.cli analyze -i ./samples --json          # measure first
+python -m loudpipe.cli run -p game_vo_lufs -i ./samples -o ./samples-out \
+  --target-lufs -23 --true-peak -0.5 --effect "plugin:peak_norm:ceiling_db=-3" --channels mono</code></pre>
+<p>Honestly: that is a bit roundabout. <strong>If your goal is literally "every sample peaks at -3 dBFS", a ten-line script is simpler.</strong> The plugin mechanism earns its keep by riding the same pipeline as format conversion, naming and QA reports — not by saving those ten lines.</p>
+<h2 id="s6">First, find out what your stems actually are</h2>
+<pre><code>python -m loudpipe.cli separate -i mix.wav -o stems/ --mode demucs</code></pre>
+<p>Know what each mode does:</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Principle</th><th>Good for</th><th>Bad for</th></tr></thead><tbody>
+<tr><td><code>karaoke</code></td><td>Centre-channel cancellation</td><td>Quickly stripping a lead vocal</td><td>Stereo mixes, vocals not centred</td></tr>
+<tr><td><code>hpss</code></td><td>Harmonic/percussive separation</td><td>Pulling a percussion layer, sound design</td><td>Separating vocals from instruments</td></tr>
+<tr><td><code>demucs</code></td><td>Neural network (install separately)</td><td>Four stems (vocals/drums/bass/other)</td><td>Weak hardware, real-time needs</td></tr>
+</tbody></table></div>
+<p>The built-in <code>karaoke</code> and <code>hpss</code> modes are <strong>signal-processing approximations</strong>, not neural quality. Fine for reference stems; not fine for release-grade stems — <code>hpss</code> output in particular still carries drum bleed in the harmonic layer.</p>
+<p>Measure before deciding anything:</p>
+<pre><code>python -m loudpipe.cli stats -i stems --json &gt; stems-stats.json</code></pre>
+<p>Watch <strong>crest factor</strong>: drums are high (transient-heavy), vocals medium, bass low (nearly sinusoidal). A stem whose crest factor is far from expectation has bleed — do not normalize it, fix the separation first.</p>
+<figure><img loading="lazy" src="../../assets/img/screens/en/05_1366x768.png" alt="Waveform and spectrogram: post-separation energy distribution and transients, crest-factor outliers visible at a glance"><figcaption>Waveform and spectrogram: post-separation energy distribution and transients, crest-factor outliers visible at a glance</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_04_en.png"><source src="../../assets/videos/04_quality_report_en.mp4" type="video/mp4"></video><figcaption>Quality report: clipping, silence, DC offset and loudness outliers listed per file</figcaption></figure>
+<h2 id="s7">Delivery: format consistency matters more than loudness</h2>
+<p>The most common stem-delivery defect is <strong>format inconsistency</strong>:</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./stems -o ./stems-48k \
+  --sample-rate 48000 --bit-depth 24 --channels stereo --target-lufs -23 --true-peak -1</code></pre>
+<p>Here <code>--target-lufs -23</code> changes inter-track balance, so <strong>only use it when the stems are independent material</strong>. If they are the four tracks of one mix, disable loudness normalization — set the target to the material's own level so it does not move, and let the pass do only resampling and format work.</p>
+<p>An operational test: <strong>do the four stems sum back to the original mix?</strong> If yes, relative level survived. If no, normalization broke the proportions.</p>
+<h2 id="s8">A real workflow</h2>
+<ol>
+<li><code>separate --mode demucs</code> → four stems.</li>
+<li><code>stats</code> for crest factor; check for bleed.</li>
+<li>Unify format only (sample rate, bit depth, channels); <strong>no gain changes</strong>.</li>
+<li>Hand to the mix engineer.</li>
+<li>After mixing, normalize the <strong>finished mix</strong> to -23 LUFS — this is where LUFS belongs.</li>
+</ol>
+<p>The distinction between step 3 and step 5 is the whole point: <strong>LUFS belongs to the finished programme; peak belongs to the raw material.</strong></p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="28.html"><span>← Previous</span><strong>Audio for older listeners: slower speech and longer pauses beat a louder voice</strong></a><a class="post-nav-item next" href="30.html"><span>Next →</span><strong>Sample slicing: how to cut on silence, mark loop points, and keep 180 files organized</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">The trap almost everyone falls into</a></li><li><a href="#s2">Why LUFS does not apply to a single track</a></li><li><a href="#s3">What to measure instead</a></li><li><a href="#s4">The practical constraint: LUFS target only, no peak mode</a></li><li><a href="#s5">Filling the gap with a Python plugin</a></li><li><a href="#s6">First, find out what your stems actually are</a></li><li><a href="#s7">Delivery: format consistency matters more than loudness</a></li><li><a href="#s8">A real workflow</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

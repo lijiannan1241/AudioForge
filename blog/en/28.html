@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio for older listeners: slower speech and longer pauses beat a louder voice — LoudPipe</title>
+<meta name="description" content="When older users cannot follow, the problem is rarely volume — it is pace, missing pauses, and dialect words read in standard pronunciation. The right way to slow synthesis, how to quantify pauses, and where dialect voices actually stop.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/en/28">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/28">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/28">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="Audio for older listeners: slower speech and longer pauses beat a louder voice — LoudPipe">
+<meta property="og:description" content="When older users cannot follow, the problem is rarely volume — it is pace, missing pauses, and dialect words read in standard pronunciation. The right way to slow synthesis, how to quantify pauses, and where dialect voices actually stop.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/en/28">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audio for older listeners: slower speech and longer pauses beat a louder voice — LoudPipe">
+<meta name="twitter:description" content="When older users cannot follow, the problem is rarely volume — it is pace, missing pauses, and dialect words read in standard pronunciation. The right way to slow synthesis, how to quantify pauses, and where dialect voices actually stop.">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Batch loudness normalisation, document-to-audiobook and QA reporting for Windows.","inLanguage":"en","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/en/28#article","headline":"Audio for older listeners: slower speech and longer pauses beat a louder voice","description":"When older users cannot follow, the problem is rarely volume — it is pace, missing pauses, and dialect words read in standard pronunciation. The right way to slow synthesis, how to quantify pauses, and where dialect voices actually stop.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"Accessibility","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/en/28","url":"https://audioforge-2b2.pages.dev/blog/en/28","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/en/"},{"@type":"ListItem","position":3,"name":"Audio for older listeners: slower speech and longer pauses beat a louder voice","item":"https://audioforge-2b2.pages.dev/blog/en/28"}]}]}</script>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">Core features</a><a href="#demos">Demos</a><a href="#gallery">Screenshots</a><a href="../../en/alternatives.html">Alternatives</a><a href="../../blog/en/">Blog</a><a href="#download">Download</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../../blog/28.html" hreflang="zh-Hans" title="中文">中文</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Microsoft Store — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>Store</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">Accessibility · LoudPipe</p>
+    <h1>Audio for older listeners: slower speech and longer pauses beat a louder voice</h1>
+    <p class="post-sub">Turning the volume up does not fix "I cannot follow it". Pace and pauses do.</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · ~870 words</p>
+    <p class="lang-inline">中文版 → <a href="../../blog/28.html">中文</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">The usual misdiagnosis</h2>
+<p>The reflex when producing audio for older listeners is "make it louder". In practice volume is almost never the bottleneck — phone speakers are already loud enough. The bottleneck is <strong>information density</strong>.</p>
+<p>Normal Chinese announcement pace is roughly 240–280 characters per minute. The comfortable band for listeners over 65 is <strong>150–190</strong>, about 30% slower. Sentence gaps need to extend from a natural 200–300 ms to <strong>500–800 ms</strong>, giving the brain time to process.</p>
+<p>Neither of those is a volume problem.</p>
+<h2 id="s2">Slowing down: use the engine, not a time-stretcher</h2>
+<p>This is the step most often done wrong, and the two approaches are not equivalent:</p>
+<div class="table-wrap"><table><thead><tr><th>Approach</th><th>Command</th><th>Result</th></tr></thead><tbody>
+<tr><td>Native slow synthesis</td><td><code>--rate "-15%"</code></td><td>Slower articulation, same timbre</td></tr>
+<tr><td>Post-hoc time-stretch</td><td><code>effect "tempo:factor=0.85"</code></td><td>Phase-vocoder stretching, smeared consonants</td></tr>
+</tbody></table></div>
+<p><code>--rate</code> is a synthesis parameter: it re-times the articulation. <code>tempo</code> stretches an existing waveform by interpolation. For older listeners the second sounds "mushy", which is worse than the faster original.</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./scripts -o ./audio-slow \
+  --voice en-US-AriaNeural --rate "-15%"</code></pre>
+<p>Three usable settings, by content type:</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Pace</th><th>Use</th></tr></thead><tbody>
+<tr><td><code>-10%</code></td><td>~150 wpm</td><td>Notices, short announcements</td></tr>
+<tr><td><code>-15%</code></td><td>~130 wpm</td><td>Health information, how-to guides — the workhorse</td></tr>
+<tr><td><code>-25%</code></td><td>~105 wpm</td><td>Medication instructions, contracts, anything to be memorized</td></tr>
+</tbody></table></div>
+<p>Past -40% articulation itself degrades and words start to blur together. There is a floor.</p>
+<h2 id="s3">Pauses: a stronger lever than pace</h2>
+<p>Pauses can be quantified. Three techniques, weakest to strongest:</p>
+<p><strong>One — punctuation.</strong> Turn commas into full stops, and full stops into "full stop plus line break". TTS handles sentence-final punctuation most consistently.</p>
+<pre><code>Before: Take your blood pressure daily, keep salt under five grams, and record the readings.
+After:  Take your blood pressure daily. Keep salt under five grams. Record the readings.</code></pre>
+<p><strong>Two — split the files.</strong> One idea per clip. A five-step procedure becomes five clips the user plays one at a time, which beats one three-minute file.</p>
+<p><strong>Three — chapter gaps.</strong> If the output is M4B, set <code>--m4b-gap</code> to 800 ms:</p>
+<pre><code>python -m loudpipe.cli tts synth -d ./guide.docx -o ./guide --rate "-15%" --m4b --m4b-gap 800</code></pre>
+<h2 id="s4">Dialect voices: what they can and cannot do</h2>
+<p>Available dialect options in the Edge voice service fall into roughly these categories:</p>
+<div class="table-wrap"><table><thead><tr><th>Dialect</th><th>Example voice ID</th><th>Usability</th></tr></thead><tbody>
+<tr><td>Northeastern Mandarin</td><td><code>zh-CN-liaoning-XiaobeiNeural</code></td><td>Natural colloquial feel, good for everyday content</td></tr>
+<tr><td>Shaanxi Mandarin</td><td><code>zh-CN-shaanxi-XiaoniNeural</code></td><td>Heavier accent, suits regional cultural content</td></tr>
+<tr><td>Cantonese</td><td><code>zh-HK-HiuMaanNeural</code> and siblings</td><td>Mature, but reads written Cantonese</td></tr>
+<tr><td>Taiwanese Mandarin</td><td><code>zh-TW-HsiaoChenNeural</code></td><td>Vocabulary differs from mainland usage</td></tr>
+</tbody></table></div>
+<p>The limits must be stated plainly:</p>
+<ul>
+<li><strong>A dialect voice reads standard written text with an accent.</strong> It will not convert "corn" into a regional word, and it will not swap vocabulary. Real dialect writing means writing the copy in dialect first.</li>
+<li><strong>Dictionary coverage is thin.</strong> A character's dialect reading may not be supported, and heteronyms get riskier, not safer.</li>
+<li><strong>Not every dialect exists.</strong> Wu, Hokkien and Hakka have no official voices; those need human recording.</li>
+</ul>
+<p>So the practical recipe is: <strong>write the copy in dialect, synthesize with the dialect voice, then listen to every clip.</strong> All three steps.</p>
+<h2 id="s5">Rewriting beats parameter tuning</h2>
+<p>For older listeners, copy changes pay off more than any technical setting:</p>
+<div class="table-wrap"><table><thead><tr><th>Before</th><th>After</th><th>Why</th></tr></thead><tbody>
+<tr><td>Apply before 31 Dec</td><td>Apply before the thirty-first of December</td><td>Numeric dates are ambiguous when spoken</td></tr>
+<tr><td>Reimbursement rate 70%</td><td>It covers seven out of ten</td><td>Percentages need spoken form</td></tr>
+<tr><td>See clause 3 of the annex</td><td>Look at the third item in the attachment</td><td>Written register to spoken</td></tr>
+<tr><td>Mon–Fri 9:00–17:00</td><td>Monday to Friday, nine in the morning to five in the afternoon</td><td>Split the range</td></tr>
+<tr><td>For enquiries please call</td><td>If you are not sure, give us a call</td><td>Drop the formality</td></tr>
+</tbody></table></div>
+<p>The test: <strong>would your own grandparent ask "what does that mean"?</strong> If yes, rewrite.</p>
+<h2 id="s6">Level and dynamics: do not push hard</h2>
+<p>There is a counter-intuitive point here: <strong>do not chase high loudness or heavy compression.</strong></p>
+<ul>
+<li>A target of <strong>-18 to -16 LUFS</strong> is enough; -14 is unnecessary.</li>
+<li>True peak <strong>-2 dBTP</strong>, more conservative than the usual -1, because older listeners often run the phone at maximum volume where the speaker itself distorts.</li>
+<li><strong>Do not use a compressor.</strong> Compression narrows the gap between consonants and vowels, and that gap is exactly what older listeners rely on to separate syllables.</li>
+</ul>
+<pre><code>python -m loudpipe.cli run -p podcast_16_lufs -i ./audio-slow -o ./audio-final \
+  --format mp3 --audio-bitrate 128k --channels mono \
+  --target-lufs -17 --true-peak -2 --trim</code></pre>
+<p>Note <code>--channels mono</code>: many older listeners use one earbud, or have asymmetric hearing loss. Stereo adds nothing and can put the voice on the wrong side.</p>
+<figure><video controls preload="none" playsinline poster="../../assets/img/poster_02_en.png"><source src="../../assets/videos/02_tts_en.mp4" type="video/mp4"></video><figcaption>Document to speech: whole-directory batch, rate applied at synthesis so timbre is preserved</figcaption></figure>
+<figure><img loading="lazy" src="../../assets/img/screens/en/02_1366x768.png" alt="Document-to-speech panel: a document in, chapter audio and a QA report out"><figcaption>Document-to-speech panel: a document in, chapter audio and a QA report out</figcaption></figure>
+<h2 id="s7">Delivery: three details that matter more than the audio</h2>
+<ol>
+<li><strong>Name files in words, not numbers.</strong> "Medication reminder.mp3" beats "track03.mp3", because some players announce the filename.</li>
+<li><strong>One idea per file.</strong> Five one-minute clips beat one five-minute compilation.</li>
+<li><strong>Ship the transcript.</strong> Family members often confirm content on the listener's behalf; the transcript is for them.</li>
+</ol>
+<h2 id="s8">Acceptance: test with real listeners</h2>
+<p>Numeric checks only catch obvious errors. The final judgement needs the target audience:</p>
+<ul>
+<li>Ask three listeners over 65 to hear two clips each; ask "could you follow it" and "was it too fast".</li>
+<li>Note which sentence they stop at or ask to repeat — that sentence needs rewriting.</li>
+<li>Play them the <code>-10%</code> and <code>-15%</code> versions and let them choose. Do not choose for them.</li>
+</ul>
+<p>That session is worth more than ten rounds of parameter tuning.</p>
+      <div class="post-end">— End —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="27.html"><span>← Previous</span><strong>Accessible reading: turning EPUB and web pages into audio, and what WCAG actually requires</strong></a><a class="post-nav-item next" href="29.html"><span>Next →</span><strong>After the split: how to level stems, and why they cannot all share one LUFS target</strong></a></nav>
+      <p class="post-back"><a href="../../blog/en/">← Back to all posts</a></p>
+    </div>
+    <aside class="post-toc"><h3>Contents</h3><ol><li><a href="#s1">The usual misdiagnosis</a></li><li><a href="#s2">Slowing down: use the engine, not a time-stretcher</a></li><li><a href="#s3">Pauses: a stronger lever than pace</a></li><li><a href="#s4">Dialect voices: what they can and cannot do</a></li><li><a href="#s5">Rewriting beats parameter tuning</a></li><li><a href="#s6">Level and dynamics: do not push hard</a></li><li><a href="#s7">Delivery: three details that matter more than the audio</a></li><li><a href="#s8">Acceptance: test with real listeners</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">Batch audio processing and document-to-audiobook, built for Windows.</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="Microsoft Store — LoudPipe" aria-label="Get it from Microsoft Store"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>Get it from</small><strong>Microsoft Store</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>Product</h3>
+      <a href="../../#features">Core features</a>
+      <a href="../../#demos">Demos</a>
+      <a href="../../#download">Download</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="../../blog/en/">Blog</a>
+      <a href="../../privacy.html">Privacy policy</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

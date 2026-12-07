@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱 — LoudPipe</title>
+<meta name="description" content="一段 20 分钟的鼓组录音切成 180 个采样，靠的不是手感。讲清 split 的四个参数怎么取、切完怎么批量重命名、循环点与标记怎么写进文件。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/30">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/30">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/30">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱 — LoudPipe">
+<meta property="og:description" content="一段 20 分钟的鼓组录音切成 180 个采样，靠的不是手感。讲清 split 的四个参数怎么取、切完怎么批量重命名、循环点与标记怎么写进文件。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/30">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱 — LoudPipe">
+<meta name="twitter:description" content="一段 20 分钟的鼓组录音切成 180 个采样，靠的不是手感。讲清 split 的四个参数怎么取、切完怎么批量重命名、循环点与标记怎么写进文件。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/30#article","headline":"采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱","description":"一段 20 分钟的鼓组录音切成 180 个采样，靠的不是手感。讲清 split 的四个参数怎么取、切完怎么批量重命名、循环点与标记怎么写进文件。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"音乐制作","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/30","url":"https://audioforge-2b2.pages.dev/blog/30","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱","item":"https://audioforge-2b2.pages.dev/blog/30"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/30.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">音乐制作 · LoudPipe</p>
+    <h1>采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱</h1>
+    <p class="post-sub">切得准不准，取决于你怎么定义"一段"；标得对不对，取决于你标的是采样点还是毫秒。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 3220 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/30.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">切片是三个动作，不是一个</h2>
+<p>很多人把"切片"当成一个操作，实际上它包含三个独立决定：</p>
+<ol>
+<li><strong>切在哪</strong>——边界判定；</li>
+<li><strong>叫什么</strong>——命名规则；</li>
+<li><strong>标什么</strong>——循环点、力度层、来源标记。</li>
+</ol>
+<p>三个动作混在一起做，结果是"切完了，但没法用"。</p>
+<h2 id="s2">切在哪：静音检测的四个参数</h2>
+<p><code>split</code> 用的是 SoX <code>silence</code> 那套逻辑：按 dBFS 阈值找静音段，静音超过一定时长就断开。</p>
+<pre><code>python -m loudpipe.cli split -i drum-takes.wav -o segments/ \
+  --threshold -45 --min-silence 300 --keep 50 --min-segment 200 --json</code></pre>
+<p>四个参数的取值逻辑不一样：</p>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>含义</th><th>取小了会怎样</th><th>取大了会怎样</th></tr></thead><tbody>
+<tr><td><code>--threshold</code></td><td>判定为静音的 dBFS</td><td>尾音被切断</td><td>切不开，整段算有声</td></tr>
+<tr><td><code>--min-silence</code></td><td>多长的静音才算分隔</td><td>一个音被切成两半</td><td>相邻两个音粘成一段</td></tr>
+<tr><td><code>--keep</code></td><td>片段前后保留余量</td><td>起音被削平</td><td>相邻片段重复</td></tr>
+<tr><td><code>--min-segment</code></td><td>丢弃更短的片段</td><td>噪声被当采样</td><td>短促的 hi-hat 被丢掉</td></tr>
+</tbody></table></div>
+<p>按素材类型的经验值：</p>
+<div class="table-wrap"><table><thead><tr><th>素材</th><th>threshold</th><th>min-silence</th><th>keep</th><th>min-segment</th></tr></thead><tbody>
+<tr><td>鼓组（单音）</td><td>-42</td><td>180</td><td>15</td><td>80</td></tr>
+<tr><td>人声语句</td><td>-45</td><td>400</td><td>60</td><td>300</td></tr>
+<tr><td>环境音</td><td>-55</td><td>800</td><td>200</td><td>1000</td></tr>
+<tr><td>乐器旋律</td><td>-48</td><td>250</td><td>40</td><td>150</td></tr>
+</tbody></table></div>
+<p><code>--json</code> 会输出每段的起止时间与时长，这份数据后面做重命名和校验都要用：</p>
+<pre><code>{"segments": [{"path": "segments/01.wav", "start_sec": 0.0, "end_sec": 0.42, "duration_sec": 0.42}]}</code></pre>
+<h2 id="s3">一个必须承认的边界：它不识别起音</h2>
+<p>静音检测切的是"安静的地方"，不是"声音开始的地方"。这带来两个后果：</p>
+<ul>
+<li><strong>密集鼓点切不开</strong>。连续十六分音符之间的静音可能只有 20 ms，<code>--min-silence</code> 调到 20 以下就开始误切。</li>
+<li><strong>有底噪的录音切不准</strong>。底噪高于阈值，整段都被判为"有声"，一个片段切不出来。</li>
+</ul>
+<p>遇到这两种情况，正确做法不是死调参数，而是<strong>先降噪再切</strong>：</p>
+<pre><code>python -m loudpipe.cli noise-profile -i room_noise.wav -o noise.json
+python -m loudpipe.cli run -p game_vo_clean -i drum-takes.wav -o cleaned/ --noise-profile noise.json
+python -m loudpipe.cli split -i cleaned/drum-takes.wav -o segments/ --threshold -45 --min-silence 200</code></pre>
+<p>用一段纯噪声样本学谱，比"取最安静帧"准得多——尤其适合现场录音这种全程有底噪的素材。</p>
+<h2 id="s4">叫什么：批量重命名的两种方式</h2>
+<p><code>split</code> 输出的默认命名是 <code>&lt;stem&gt;_NNN.wav</code>。这个命名在 180 个文件里没法用，必须重命名。</p>
+<p><strong>方式一：<code>--name-pattern</code> 正则解析</strong>。适合源文件名本身带信息的情况：</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./segments -o ./out \
+  --name-pattern "^(?P&lt;role&gt;[a-z]+)_(?P&lt;scene&gt;\w+)$"</code></pre>
+<p><strong>方式二：映射表重命名</strong>。适合信息在外部表格里的情况（比如录音师给了一张"第 12 段是 snare_hard"的表）：</p>
+<pre><code>from pathlib import Path
+import json
+
+mapping = {12: "snare_hard", 13: "snare_soft", 14: "kick_punch"}
+src = Path("segments")
+for f in sorted(src.glob("*.wav")):
+    idx = int(f.stem.rsplit("_", 1)[-1])
+    if idx in mapping:
+        f.rename(src / f"{mapping[idx]}_{idx:03d}.wav")</code></pre>
+<p>映射表一定要进版本库。<strong>采样库的可维护性，全在这张表里</strong>——半年后你想知道"snare_hard_012 是哪个麦克风录的"，只有表能回答。</p>
+<h2 id="s5">标什么：循环点与标记</h2>
+<p>这是最容易被跳过、又最影响可用性的一步。</p>
+<p><strong>循环点</strong>用 <code>--loop-start</code> / <code>--loop-end</code> 指定，写进 WAV 的 <code>smpl</code> 块（<code>game_vo_loop</code> 预设会同时写 Wwise 与 FMOD 需要的结构）：</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_loop -i ./loops -o ./out \
+  --loop-start 0.021 --loop-end -0.008</code></pre>
+<p>两个细节：</p>
+<ul>
+<li><strong>负值从末尾算</strong>。<code>--loop-end -0.008</code> 表示"结尾前 8 毫秒"。这是必要的，因为循环点不能落在最后一个采样上，否则播放器会补一个静音。</li>
+<li><strong>循环点要落在零交叉附近</strong>。落在波形峰值上，循环时会有明显的"咔"声。这一点工具帮不了你，得看波形。</li>
+</ul>
+<pre><code>python -m loudpipe.cli spectrum -i ./out/kick_loop.wav -o kick_loop.png --linear</code></pre>
+<p>频谱图能看出循环点是否落在能量突变处，但<strong>零交叉要看波形</strong>——<code>spectrum</code> 出的是 STFT 热力图，不是波形包络。</p>
+<p><strong>具名标记</strong>用 <code>--marker</code>，可以重复：</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_loop -i ./out -o ./final \
+  --marker attack=0.0 --marker body=0.12 --marker tail=0.68</code></pre>
+<p>标记精度是毫秒，写进 WAV 的 <code>cue</code> 块、MP3 的 <code>CHAP</code>、FLAC/OGG 的 Vorbis Comment。<strong>重复写入是替换，不是叠加</strong>——所以可以反复跑同一条命令，不会攒出一堆重复标记。</p>
+<h2 id="s6">批量切片的顺序</h2>
+<p>顺序错了会返工。正确的顺序是：</p>
+<ol>
+<li><strong>降噪</strong>（如果素材有底噪）；</li>
+<li><strong>统一响度与格式</strong>（整段处理，不是切片后处理）；</li>
+<li><strong>切片</strong>；</li>
+<li><strong>重命名</strong>；</li>
+<li><strong>写循环点与标记</strong>；</li>
+<li><strong>QA</strong>。</li>
+</ol>
+<p>第 2 步放在切片前是有原因的：<strong>切片后每个片段都太短，LUFS 量不出来</strong>（400 ms 门限），只能按峰值处理。整段处理一次，切片后峰值自然一致。</p>
+<pre><code># 整段先归一（-23 LUFS，48k 24bit）
+python -m loudpipe.cli run -p game_vo_lufs -i drum-takes.wav -o normalized/ --trim
+# 再切
+python -m loudpipe.cli split -i normalized/drum-takes.wav -o segments/ --threshold -42 --min-silence 180 --keep 15 --json &gt; segments.json</code></pre>
+<h2 id="s7">QA：三个数就够</h2>
+<pre><code>python -m loudpipe.cli stats -i ./final --json &gt; qa.json</code></pre>
+<ul>
+<li><strong>片段数</strong>：180 个符合预期，还是切出了 400 个？后者说明阈值太低，把尾音切碎了。</li>
+<li><strong>时长分布</strong>：鼓组采样应该在 0.1–1.5 秒。出现 4 秒的片段，说明有两个音粘在一起。</li>
+<li><strong>真峰值</strong>：全部落在 -3 到 -1 dBFS 之间。个别超过 0 dBFS 的，是归一之后又被拼接产生的样本间过载。</li>
+</ul>
+<p>三个数都正常，再抽听 10 个：<strong>第一个、最后一个、最长的、最短的、以及随机六个</strong>。首尾两个最容易出问题（边界条件），最长最短两个能暴露参数是否合适。</p>
+<figure><img loading="lazy" src="../assets/img/screens/zh/05_1366x768.png" alt="波形与频谱：切分边界与循环点是否落在零交叉附近，在波形上核对"><figcaption>波形与频谱：切分边界与循环点是否落在零交叉附近，在波形上核对</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_04_zh.png"><source src="../assets/videos/04_quality_report_zh.mp4" type="video/mp4"></video><figcaption>质检报告：切片后的时长、峰值与削波逐项列出</figcaption></figure>
+<h2 id="s8">交付目录</h2>
+<pre><code>samples/
+├── kick/           kick_001.wav … kick_024.wav
+├── snare/          snare_hard_001.wav …
+├── hihat/          …
+├── loops/          （带 smpl 循环点）
+└── mapping.csv     编号 → 描述 → 麦克风 → 日期</code></pre>
+<p><code>mapping.csv</code> 不是可选项。它是这个采样库唯一的人类可读索引，也是半年后还能用它的唯一原因。</p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="29.html"><span>← 上一篇</span><strong>分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS</strong></a><a class="post-nav-item next" href="31.html"><span>下一篇 →</span><strong>采样库交付：格式、位深、元数据与一份能自证的验收单</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">切片是三个动作，不是一个</a></li><li><a href="#s2">切在哪：静音检测的四个参数</a></li><li><a href="#s3">一个必须承认的边界：它不识别起音</a></li><li><a href="#s4">叫什么：批量重命名的两种方式</a></li><li><a href="#s5">标什么：循环点与标记</a></li><li><a href="#s6">批量切片的顺序</a></li><li><a href="#s7">QA：三个数就够</a></li><li><a href="#s8">交付目录</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

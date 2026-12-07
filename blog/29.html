@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="google62978c85f5e67e5d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS — LoudPipe</title>
+<meta name="description" content="把人声、鼓、贝斯、吉他分别归一到 -16 LUFS，混出来一定是废的。讲清 LUFS 的积分门限为什么不适合单轨，stem 交付该量什么，以及用插件补上峰值归一这一环。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://audioforge-2b2.pages.dev/blog/29">
+<link rel="alternate" hreflang="en" href="https://audioforge-2b2.pages.dev/blog/en/29">
+<link rel="alternate" hreflang="zh-Hans" href="https://audioforge-2b2.pages.dev/blog/29">
+<link rel="alternate" hreflang="x-default" href="https://audioforge-2b2.pages.dev/">
+<meta property="og:title" content="分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS — LoudPipe">
+<meta property="og:description" content="把人声、鼓、贝斯、吉他分别归一到 -16 LUFS，混出来一定是废的。讲清 LUFS 的积分门限为什么不适合单轨，stem 交付该量什么，以及用插件补上峰值归一这一环。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://audioforge-2b2.pages.dev/blog/29">
+<meta property="og:site_name" content="LoudPipe">
+<meta property="og:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoudPipe interface showing batch audio processing">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS — LoudPipe">
+<meta name="twitter:description" content="把人声、鼓、贝斯、吉他分别归一到 -16 LUFS，混出来一定是废的。讲清 LUFS 的积分门限为什么不适合单轨，stem 交付该量什么，以及用插件补上峰值归一这一环。">
+<meta name="twitter:image" content="https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://audioforge-2b2.pages.dev/#website","url":"https://audioforge-2b2.pages.dev/","name":"LoudPipe","description":"Windows 平台的批量音频响度归一、文档转有声书与质检报告工具。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"}},{"@type":"BlogPosting","@id":"https://audioforge-2b2.pages.dev/blog/29#article","headline":"分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS","description":"把人声、鼓、贝斯、吉他分别归一到 -16 LUFS，混出来一定是废的。讲清 LUFS 的积分门限为什么不适合单轨，stem 交付该量什么，以及用插件补上峰值归一这一环。","inLanguage":"zh-CN","datePublished":"2026-12-07","dateModified":"2026-12-07","articleSection":"音乐制作","mainEntityOfPage":"https://audioforge-2b2.pages.dev/blog/29","url":"https://audioforge-2b2.pages.dev/blog/29","author":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"publisher":{"@type":"Organization","name":"LoudPipe","sameAs":["https://github.com/lijiannan1241/AudioForge","https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"],"url":"https://audioforge-2b2.pages.dev/"},"about":{"@type":"SoftwareApplication","name":"LoudPipe","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10 19041+ (x64)","installUrl":"https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US"},"image":["https://audioforge-2b2.pages.dev/assets/img/og_1200x630.png"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LoudPipe","item":"https://audioforge-2b2.pages.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://audioforge-2b2.pages.dev/blog/"},{"@type":"ListItem","position":3,"name":"分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS","item":"https://audioforge-2b2.pages.dev/blog/29"}]}]}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3cdd4eb31fef4cf384ee29c26fc4364d"}'></script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="LoudPipe home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main"><a href="#features">核心功能</a><a href="#demos">视频演示</a><a href="#gallery">界面截图</a><a href="../alternatives.html">替代品对比</a><a href="../blog/">博客</a><a href="#download">下载</a></nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../blog/en/29.html" hreflang="en" title="EN">EN</a>
+      <a class="store-badge store-badge-sm" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="微软商店 — LoudPipe"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span>商店</span></a>
+      <a class="btn btn-sm btn-ghost header-github" href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head"><div class="container narrow">
+    <p class="kicker">音乐制作 · LoudPipe</p>
+    <h1>分轨之后：stem 的响度怎么统一，以及为什么不能都归到同一个 LUFS</h1>
+    <p class="post-sub">每一轨都"标准化"了，混起来却不对——因为你标准化的是不该被标准化的东西。</p>
+    <p class="post-meta"><time datetime="2026-12-07">2026-12-07</time> · 约 2923 字符</p>
+    <p class="lang-inline">English version → <a href="../blog/en/29.html">English</a></p>
+  </div></header>
+  <div class="container post-layout">
+    <div class="post-body"><h2 id="s1">一个几乎所有人都会踩的坑</h2>
+<p>拿到分轨（stems），很自然地想：每一轨都归一到同一个响度，不就整齐了吗？</p>
+<p>结果一混，人声压过一切、鼓软得像纸、贝斯几乎听不见。原因不在操作，在概念：<strong>LUFS 是"整段节目的感知响度"，它衡量的是混音后的整体，不是单个乐器的合适电平。</strong></p>
+<h2 id="s2">LUFS 为什么不能用在单轨上</h2>
+<p>ITU-R BS.1770 的积分响度有三个前提，全部与单轨冲突：</p>
+<ol>
+<li><strong>400 ms 积分块 + 门限</strong>。低于 400 ms 的素材根本进不了积分，一个 200 ms 的军鼓采样量出来是 <code>-inf</code> 或乱跳的数。</li>
+<li><strong>门限会丢弃"安静"的部分</strong>。一段贝斯有长延音、有休止，门限会把休止段丢掉，只算有声段——于是"安静的贝斯"和"密集的贝斯"会被归一到同一个数字，听起来完全不同。</li>
+<li><strong>它假设素材是"节目"</strong>。人声、鼓、贝斯的感知响度曲线完全不同（等响曲线在低频段差异极大），同一个 LUFS 值不代表同一个听感。</li>
+</ol>
+<p>所以正确的说法是：<strong>LUFS 归一适用于成品混音、播客、有声书；不适用于分轨。</strong></p>
+<h2 id="s3">stem 交付到底该量什么</h2>
+<p>按用途分，标准不一样：</p>
+<div class="table-wrap"><table><thead><tr><th>用途</th><th>该量的指标</th><th>目标</th></tr></thead><tbody>
+<tr><td>交给混音师</td><td>保持相对电平，只统一格式</td><td>采样率/位深一致，<strong>不做任何增益</strong></td></tr>
+<tr><td>用于采样包（one-shot）</td><td>真峰值</td><td>每个采样 -3 dBFS 左右，峰值一致</td></tr>
+<tr><td>用于循环（loop）</td><td>峰值 + 时长</td><td>峰值一致，长度精确到采样点</td></tr>
+<tr><td>用于再混音（remix）</td><td>峰值 + 相对电平</td><td>峰值 -1 dBTP，轨间相对关系保留</td></tr>
+<tr><td>用于影视配乐交付</td><td>整体 LUFS（对混音，不对单轨）</td><td>-23 LUFS（广播）或按平台</td></tr>
+</tbody></table></div>
+<p>关键区别在<strong>"峰值一致"和"响度一致"是两件事</strong>。采样包要的是前者：你希望用户把 200 个 kick 拖进 DAW 时，它们音量接近，而不是"感知响度"接近。</p>
+<h2 id="s4">现实约束：只有 LUFS 目标，没有峰值模式</h2>
+<p>LoudPipe 的归一化目标是 integrated LUFS（预设里的 <code>target_lufs</code>），没有"峰值归一"的开关。这是有意的取舍——它的主场是播客、有声书、游戏 VO 这类"节目"素材。</p>
+<p>所以做采样包时，正确姿势是<strong>分开用</strong>：</p>
+<ul>
+<li>用 <code>analyze</code> / <code>stats</code> 量出每个文件的峰值与 RMS；</li>
+<li>用 <code>split</code> 切片、用 <code>run</code> 统一格式与采样率；</li>
+<li>增益调整交给 DAW，或者写一个十几行的插件。</li>
+</ul>
+<h2 id="s5">用 Python 插件补上峰值归一</h2>
+<p>LoudPipe 支持把 <code>.py</code> 放进 <code>%LOCALAPPDATA%\LoudPipe\plugins</code>，用 <code>plugin:&lt;name&gt;</code> 挂进同一条管线。写一个峰值归一插件，比在 DAW 里手动拖 200 个采样靠谱：</p>
+<pre><code># %LOCALAPPDATA%/LoudPipe/plugins/peak_norm.py
+import numpy as np
+
+NAME = "peak_norm"
+DESCRIPTION = "把峰值归一到指定 dBFS（采样包用）"
+PARAMS = {"ceiling_db": -3.0}
+
+def apply(data, sr, ceiling_db=-3.0):
+    arr = np.asarray(data, dtype=np.float32)
+    peak = float(np.max(np.abs(arr))) if arr.size else 0.0
+    if peak &lt;= 0:
+        return arr
+    target = 10.0 ** (ceiling_db / 20.0)
+    return arr * (target / peak)</code></pre>
+<p>挂进管线：</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./samples -o ./samples-out \
+  --effect "plugin:peak_norm:ceiling_db=-3" --sample-rate 48000 --bit-depth 24 --channels mono</code></pre>
+<p>注意这里的 <code>-p game_vo_lufs</code> 只借用它的容器与位深设置——<strong><code>--effect</code> 在响度归一之前执行</strong>，而响度归一那一步仍会按 -23 LUFS 拉一遍。所以做纯采样包时，更干净的做法是先把预设的 <code>target_lufs</code> 与素材的实际响度对齐，让增益接近 0 dB：</p>
+<pre><code># 先量一下这批素材的整体响度
+python -m loudpipe.cli analyze -i ./samples --json
+# 再把 target-lufs 设成测出来的中位数，这样响度步骤几乎不动，插件的结果被保留
+python -m loudpipe.cli run -p game_vo_lufs -i ./samples -o ./samples-out \
+  --target-lufs -23 --true-peak -0.5 --effect "plugin:peak_norm:ceiling_db=-3" --channels mono</code></pre>
+<p>说实话，这条路有点绕。<strong>如果你的目标就是"每个采样峰值 -3 dBFS"，最省事的还是写个十行脚本直接批处理</strong>——插件机制的价值在于它能跟格式转换、命名、QA 报告走同一条流水线，而不是省掉那十行代码。</p>
+<h2 id="s6">分离出来的 stem，先看它是什么</h2>
+<pre><code>python -m loudpipe.cli separate -i mix.wav -o stems/ --mode demucs</code></pre>
+<p>三种模式的定位要分清：</p>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>原理</th><th>适合</th><th>不适合</th></tr></thead><tbody>
+<tr><td><code>karaoke</code></td><td>中置消除</td><td>快速去掉主唱做人声伴奏</td><td>立体声混音、人声不在中置</td></tr>
+<tr><td><code>hpss</code></td><td>谐波/冲击分离</td><td>提取打击乐层、做音效</td><td>分离人声与乐器</td></tr>
+<tr><td><code>demucs</code></td><td>神经网络（需自行安装）</td><td>四轨分离（人声/鼓/贝斯/其他）</td><td>硬件弱、要求实时</td></tr>
+</tbody></table></div>
+<p>内置的 <code>karaoke</code> 与 <code>hpss</code> 是<strong>信号处理近似</strong>，不冒充神经网络音质。用它做"参考分轨"没问题，做"发行级分轨"会露馅——尤其是 <code>hpss</code> 分离出来的"谐波层"里仍然有鼓的余韵。</p>
+<p>分离完之后先量一遍再决定处理：</p>
+<pre><code>python -m loudpipe.cli stats -i stems --json &gt; stems-stats.json</code></pre>
+<p>看<strong>波峰因数（crest factor）</strong>这一列：鼓的波峰因数高（瞬态多），人声中等，贝斯低（接近正弦）。如果某一轨的波峰因数明显偏离预期，说明分离有串音，先别急着归一。</p>
+<figure><img loading="lazy" src="../assets/img/screens/zh/05_1366x768.png" alt="波形与频谱：分轨后的能量分布与瞬态，波峰因数异常一眼可见"><figcaption>波形与频谱：分轨后的能量分布与瞬态，波峰因数异常一眼可见</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="../assets/img/poster_04_zh.png"><source src="../assets/videos/04_quality_report_zh.mp4" type="video/mp4"></video><figcaption>质检报告：削波、静音、DC 偏移与响度离群逐项列出</figcaption></figure>
+<h2 id="s7">交付：格式统一比响度统一重要</h2>
+<p>给混音师的 stem，最容易出问题的是<strong>格式不统一</strong>：</p>
+<pre><code>python -m loudpipe.cli run -p game_vo_lufs -i ./stems -o ./stems-48k \
+  --sample-rate 48000 --bit-depth 24 --channels stereo --target-lufs -23 --true-peak -1</code></pre>
+<p>这里的 <code>--target-lufs -23</code> 会改变轨间比例，所以<strong>只在"这批 stem 本来就是独立素材"时用</strong>。如果是同一首混音拆出来的四轨，正确做法是<strong>关掉响度归一</strong>——把目标设成素材原本的响度，让它不动，只做重采样与格式统一。</p>
+<p>一个可操作的判断：<strong>四轨相加能不能还原原混音？</strong> 能，就说明相对电平保住了；不能，说明归一化破坏了比例。</p>
+<h2 id="s8">一个真实的流程</h2>
+<ol>
+<li><code>separate --mode demucs</code> 得到四轨；</li>
+<li><code>stats</code> 量波峰因数，检查串音；</li>
+<li>只统一格式（采样率、位深、声道），<strong>不动增益</strong>；</li>
+<li>交给混音师；</li>
+<li>混音完成后，对<strong>成品</strong>做一次 -23 LUFS 归一（这一步才是 LUFS 的正确用法）。</li>
+</ol>
+<p>第 3 步和第 5 步的区分，就是本文的全部要点：<strong>LUFS 属于成品，峰值属于素材。</strong></p>
+      <div class="post-end">— 全文完 —</div>
+      <nav class="post-nav"><a class="post-nav-item" href="28.html"><span>← 上一篇</span><strong>适老化与方言朗读：慢一点、停久一点，比换个大嗓门有用</strong></a><a class="post-nav-item next" href="30.html"><span>下一篇 →</span><strong>采样切片：静音检测怎么切、循环点怎么标、命名怎么不乱</strong></a></nav>
+      <p class="post-back"><a href="../blog/">← 返回博客列表</a></p>
+    </div>
+    <aside class="post-toc"><h3>本文目录</h3><ol><li><a href="#s1">一个几乎所有人都会踩的坑</a></li><li><a href="#s2">LUFS 为什么不能用在单轨上</a></li><li><a href="#s3">stem 交付到底该量什么</a></li><li><a href="#s4">现实约束：只有 LUFS 目标，没有峰值模式</a></li><li><a href="#s5">用 Python 插件补上峰值归一</a></li><li><a href="#s6">分离出来的 stem，先看它是什么</a></li><li><a href="#s7">交付：格式统一比响度统一重要</a></li><li><a href="#s8">一个真实的流程</a></li></ol></aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="../"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h4l3-9 4 18 4-24 4 20 3-9 3 4h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LoudPipe</span></a>
+      <p class="footer-note">批量音频处理与文档转有声书，为 Windows 而做。</p>
+      <div class="footer-store"><a class="store-badge" href="https://apps.microsoft.com/detail/9pn6cswk4jpz?cid=DevShareMCLPCS&hl=zh-CN&gl=US" target="_blank" rel="noopener noreferrer" title="微软商店 — LoudPipe" aria-label="获取应用，来自 微软商店"><svg class="ms-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg><span class="store-badge-text"><small>获取应用，来自</small><strong>微软商店</strong></span></a></div>
+    </div>
+    <div class="footer-col">
+      <h3>产品</h3>
+      <a href="../#features">核心功能</a>
+      <a href="../#demos">视频演示</a>
+      <a href="../#download">下载</a>
+    </div>
+    <div class="footer-col">
+      <h3>资源</h3>
+      <a href="../blog/">博客</a>
+      <a href="../privacy.html">隐私政策</a>
+      <a href="https://github.com/lijiannan1241/AudioForge" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h3>联系</h3>
+      <a href="mailto:cdljn2022@gmail.com">cdljn2022@gmail.com</a>
+      <span class="footer-note">© 2026 LoudPipe</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
